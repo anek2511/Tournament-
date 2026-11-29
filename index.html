@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Forza 350 Touring Guide: กระบี่ - น่าน - เชียงราย (4-13 ธ.ค.)</title>
+    <title>FORZA 350 TOURING GUIDE: กระบี่ – น่าน – เชียงราย (4 – 13 ธ.ค.)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Prompt & Inter -->
+    <!-- Google Fonts: Prompt & Sarabun -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
@@ -19,7 +19,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Prompt', 'Inter', 'sans-serif'],
+                        sans: ['Prompt', 'Sarabun', 'sans-serif'],
+                        body: ['Sarabun', 'Prompt', 'sans-serif'],
                     },
                     colors: {
                         slate: {
@@ -47,75 +48,66 @@
             scrollbar-width: none;
         }
         .glass-card {
-            background: rgba(22, 31, 51, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            background: rgba(22, 31, 51, 0.92);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
         .visited-card {
             background: rgba(15, 23, 42, 0.65);
-            border-color: rgba(16, 185, 129, 0.35);
+            border-color: rgba(16, 185, 129, 0.4);
         }
         .visited-card .place-title {
             text-decoration: line-through;
             color: #94a3b8;
         }
-        .card-img-zoom {
-            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .place-card:hover .card-img-zoom {
-            transform: scale(1.06);
+        .visited-card img {
+            opacity: 0.6;
+            filter: grayscale(35%);
         }
     </style>
 </head>
 <body class="min-h-screen pb-24 selection:bg-orange-500 selection:text-white">
 
-    <!-- Top Sticky Header -->
+    <!-- 1. Top Sticky Header (Original Compact Layout with Checklist Button Only) -->
     <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/20 flex-shrink-0">
                     <i data-lucide="bike" class="w-5 h-5 text-white"></i>
                 </div>
                 <div>
-                    <div class="flex items-center space-x-2">
-                        <h1 class="font-bold text-sm sm:text-lg text-white leading-tight">FORZA 350 TOURING</h1>
-                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-orange-500/20 text-orange-400 border border-orange-500/30 rounded-full">10 Days</span>
-                    </div>
-                    <p class="text-[11px] sm:text-xs text-slate-400">กระบี่ – น่าน – เชียงราย • 4–13 ธ.ค. (~3,565 กม.)</p>
+                    <h1 class="font-bold text-sm sm:text-base text-white tracking-wide leading-tight">
+                        FORZA 350 TOURING GUIDE
+                    </h1>
+                    <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+                        เหนือคลอง (กระบี่) – น่าน – เชียงราย (4 – 13 ธ.ค.)
+                    </p>
                 </div>
             </div>
             
-            <div class="flex items-center space-x-2">
-                <!-- Gallery Quick Button -->
-                <button onclick="openGalleryModal()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-400 transition active:scale-95 flex items-center space-x-1.5" title="แกลเลอรีภาพสถานที่เที่ยว">
-                    <i data-lucide="images" class="w-4 h-4"></i>
-                    <span class="text-xs font-semibold hidden md:inline">ภาพไฮไลต์</span>
-                </button>
-
-                <!-- Pre-ride Checklist Button -->
-                <button onclick="toggleChecklistModal()" class="relative p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 transition active:scale-95 flex items-center space-x-1.5">
-                    <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                    <span class="text-xs font-semibold hidden sm:inline">เช็กรถ/เตรียมตัว</span>
-                    <span id="checklist-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-orange-500 text-white text-[10px] font-bold flex items-center justify-center shadow">0/8</span>
-                </button>
-            </div>
+            <!-- Pre-ride Checklist Button -->
+            <button onclick="toggleChecklistModal()" class="relative py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 transition active:scale-95 flex items-center space-x-1.5 flex-shrink-0">
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                <span class="text-xs font-semibold">เช็กรถ/เตรียมตัว</span>
+                <span id="checklist-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-bold leading-none shadow">0/8</span>
+            </button>
         </div>
 
-        <!-- Horizontal Day Selector (Day 1 - Day 10) -->
-        <div class="max-w-5xl mx-auto px-2 pb-2.5 pt-1">
+        <!-- 2. Horizontal Day Selector (Day 1 - Day 10) -->
+        <div class="max-w-2xl mx-auto px-2 pb-2.5 pt-1">
             <div id="day-tabs" class="flex space-x-2 overflow-x-auto no-scrollbar px-2 py-1">
                 <!-- Populated by JS -->
             </div>
         </div>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="max-w-5xl mx-auto px-4 pt-4 space-y-5">
+    <!-- Main Content Container (Single Column Mobile-First) -->
+    <main class="max-w-2xl mx-auto px-4 pt-4 space-y-4">
 
-        <!-- Day Summary Hero Card -->
-        <section id="day-summary-card" class="rounded-2xl bg-gradient-to-br from-slate-800 via-slate-850 to-slate-900 border border-slate-700/80 p-4 sm:p-6 shadow-xl relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-40 h-40 bg-orange-500/10 rounded-full blur-3xl -mr-12 -mt-12 pointer-events-none"></div>
+        <!-- 3. Day Summary Card -->
+        <section id="day-summary-card" class="rounded-2xl bg-gradient-to-br from-slate-800 via-slate-850 to-slate-900 border border-slate-700/80 p-4 sm:p-5 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-36 h-36 bg-orange-500/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
             
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span id="summary-date-badge" class="px-3 py-1 rounded-lg bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-semibold">
@@ -127,52 +119,68 @@
                 </span>
             </div>
 
-            <h2 id="summary-route-title" class="text-xl sm:text-2xl font-bold text-white mb-4 leading-snug">
-                เหนือคลอง (กระบี่) ➔ ประจวบคีรีขันธ์
+            <h2 id="summary-route-title" class="text-lg sm:text-xl font-bold text-white mb-3 leading-snug">
+                เหนือคลอง (กระบี่) – ประจวบคีรีขันธ์
             </h2>
 
             <!-- Stats Grid -->
-            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mb-4">
-                <div class="bg-slate-950/65 rounded-xl p-3 border border-slate-800">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-3">
+                <div class="bg-slate-950/65 rounded-xl p-2.5 border border-slate-800">
                     <div class="text-[11px] text-slate-400 mb-0.5 flex items-center gap-1">
-                        <i data-lucide="milestone" class="w-3.5 h-3.5 text-orange-400"></i>ระยะทาง
+                        <i data-lucide="milestone" class="w-3.5 h-3.5 text-orange-400"></i>ระยะทางรวม
                     </div>
                     <div id="summary-distance" class="font-bold text-sm sm:text-base text-white">~530 กม.</div>
                 </div>
-                <div class="bg-slate-950/65 rounded-xl p-3 border border-slate-800">
+                <div class="bg-slate-950/65 rounded-xl p-2.5 border border-slate-800">
                     <div class="text-[11px] text-slate-400 mb-0.5 flex items-center gap-1">
-                        <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i>เวลาขี่จริง
+                        <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i>เวลาขี่โดยประมาณ
                     </div>
                     <div id="summary-duration" class="font-bold text-sm sm:text-base text-white">~7.5 ชม.</div>
                 </div>
-                <div class="bg-slate-950/65 rounded-xl p-3 border border-slate-800">
+                <div class="col-span-2 sm:col-span-1 bg-slate-950/65 rounded-xl p-2.5 border border-slate-800">
                     <div class="text-[11px] text-slate-400 mb-0.5 flex items-center gap-1">
-                        <i data-lucide="fuel" class="w-3.5 h-3.5 text-emerald-400"></i>จุดแวะหลัก
+                        <i data-lucide="route" class="w-3.5 h-3.5 text-emerald-400"></i>เส้นทางหลัก
                     </div>
-                    <div id="summary-fuel-stops" class="font-bold text-sm sm:text-base text-white">8 จุดแวะ</div>
+                    <div id="summary-highways" class="font-semibold text-xs sm:text-sm text-amber-300 truncate">ทล. 4 ➔ ทล. 41</div>
                 </div>
             </div>
 
-            <!-- Main Highway & Full Day Directions Button -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-700/60">
-                <div class="text-xs text-slate-300">
-                    <span class="text-slate-400">เส้นทางหลัก:</span> <span id="summary-highways" class="font-medium text-amber-300">ทล. 4 (เพชรเกษม) ➔ ทล. 41</span>
-                </div>
-                <a id="full-day-route-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-orange-600/25 transition active:scale-95">
-                    <i data-lucide="route" class="w-4 h-4"></i>
-                    <span>เปิดเส้นทางรวมวันนี้ (Google Maps)</span>
-                </a>
+            <!-- Daily Riding Highlight & Tip -->
+            <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/90 mb-3.5 flex items-start space-x-2.5">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-orange-400 mt-0.5 flex-shrink-0"></i>
+                <p id="summary-highlight-tip" class="font-body text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
             </div>
+
+            <!-- Progress Bar for Current Day -->
+            <div class="space-y-1.5 mb-4">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                    <span>ความคืบหน้าการเช็กอินวันนี้</span>
+                    <span id="day-progress-text" class="font-semibold text-emerald-400">0 / 0 จุด (0%)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                    <div id="day-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Full Day Directions Button -->
+            <a id="full-day-route-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 hover:from-orange-500 hover:to-amber-400 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-orange-600/25 transition active:scale-95 flex items-center justify-center space-x-2">
+                <i data-lucide="map" class="w-4 h-4"></i>
+                <span>เปิดเส้นทางรวมวันนี้ (Google Maps)</span>
+            </a>
         </section>
 
-        <!-- Category Filter Pills -->
-        <section class="sticky top-[106px] z-30 bg-slate-950/95 backdrop-blur py-2 -mx-4 px-4 border-b border-slate-800/60">
+        <!-- 4. Category Filter Pills -->
+        <section class="sticky top-[112px] z-30 bg-slate-950/95 backdrop-blur py-2 -mx-4 px-4 border-b border-slate-800/60">
             <div id="category-filters" class="flex space-x-2 overflow-x-auto no-scrollbar">
                 <button data-cat="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center space-x-1.5 bg-orange-500 text-white shadow">
                     <i data-lucide="layers" class="w-3.5 h-3.5"></i>
                     <span>ทั้งหมด</span>
                 </button>
-                <button data-cat="attraction" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center space-x-1.5 bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">
+                <button data-cat="fuel" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center space-x-1.5 bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">
+                    <i data-lucide="fuel" class="w-3.5 h-3.5 text-sky-400"></i>
+                    <span>ปั๊มน้ำมัน/จุดพัก</span>
+                </button>
+                <button data-cat="view" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center space-x-1.5 bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">
                     <i data-lucide="mountain-snow" class="w-3.5 h-3.5 text-emerald-400"></i>
                     <span>จุดเที่ยวชมวิว</span>
                 </button>
@@ -184,26 +192,11 @@
                     <i data-lucide="bed-double" class="w-3.5 h-3.5 text-purple-400"></i>
                     <span>ที่พัก</span>
                 </button>
-                <button data-cat="fuel" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center space-x-1.5 bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">
-                    <i data-lucide="fuel" class="w-3.5 h-3.5 text-sky-400"></i>
-                    <span>ปั๊มน้ำมัน/จุดพัก</span>
-                </button>
             </div>
         </section>
 
-        <!-- Progress Bar for Current Day -->
-        <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-                <span>ความคืบหน้าจุดแวะวันนี้</span>
-                <span id="day-progress-text" class="font-semibold text-emerald-400">0 / 0 จุด</span>
-            </div>
-            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                <div id="day-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
-            </div>
-        </div>
-
-        <!-- Responsive Places Grid (1 col mobile, 2 cols tablet/desktop) -->
-        <section id="places-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 pb-6">
+        <!-- 5. Place Cards Container (1-Column Compact Layout; 16:9 photos ONLY for view, food, stay) -->
+        <section id="places-container" class="space-y-3.5 pb-4">
             <!-- Populated dynamically by JS -->
         </section>
 
@@ -211,80 +204,20 @@
 
     <!-- Bottom Quick Navigation Bar (Prev/Next Day) -->
     <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-md border-t border-slate-800 px-4 py-2.5">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-            <button id="prev-day-btn" onclick="changeDay(-1)" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-center space-x-2 border border-slate-700 transition active:scale-95">
+        <div class="max-w-2xl mx-auto flex items-center justify-between gap-3">
+            <button id="prev-day-btn" onclick="changeDay(-1)" class="flex-1 py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-center space-x-1.5 border border-slate-700 transition active:scale-95">
                 <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 <span>วันก่อนหน้า</span>
             </button>
-            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 transition active:scale-95" title="เลื่อนขึ้นบนสุด">
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 transition active:scale-95" title="เลื่อนขึ้นบนสุด">
                 <i data-lucide="arrow-up" class="w-4 h-4"></i>
             </button>
-            <button id="next-day-btn" onclick="changeDay(1)" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-center space-x-2 border border-slate-700 transition active:scale-95">
+            <button id="next-day-btn" onclick="changeDay(1)" class="flex-1 py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none text-slate-200 font-semibold text-xs sm:text-sm flex items-center justify-center space-x-1.5 border border-slate-700 transition active:scale-95">
                 <span>วันถัดไป</span>
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
             </button>
         </div>
     </nav>
-
-    <!-- Photo Lightbox Modal (Full Screen Image + Route Notes + Direct Google Maps) -->
-    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-        <div class="bg-slate-900 border border-slate-700 w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-            <!-- Image Area -->
-            <div class="relative aspect-video bg-slate-950 w-full overflow-hidden">
-                <img id="lightbox-img" src="" alt="" class="w-full h-full object-cover" onerror="handleImgError(this)">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-slate-950/40"></div>
-                <button onclick="closeLightbox()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-950/75 hover:bg-slate-800 text-white border border-slate-700 flex items-center justify-center backdrop-blur">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-                <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between gap-2">
-                    <span id="lightbox-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-orange-500 text-white shadow"></span>
-                    <span id="lightbox-time" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-slate-950/80 text-slate-200 border border-slate-700"></span>
-                </div>
-            </div>
-
-            <!-- Content Area -->
-            <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
-                <div>
-                    <h3 id="lightbox-title" class="text-lg sm:text-xl font-bold text-white leading-snug"></h3>
-                    <p id="lightbox-caption" class="text-xs text-amber-400 mt-1"></p>
-                </div>
-                <div class="bg-slate-950/70 rounded-xl p-3.5 border border-slate-800 text-xs sm:text-sm text-slate-300 leading-relaxed" id="lightbox-tip"></div>
-                
-                <div class="flex items-center gap-3 pt-1">
-                    <button onclick="closeLightbox()" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs sm:text-sm border border-slate-700">
-                        ปิดหน้าต่าง
-                    </button>
-                    <a id="lightbox-maps-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-blue-600/25 flex items-center justify-center space-x-2">
-                        <i data-lucide="navigation" class="w-4 h-4"></i>
-                        <span>นำทางด้วย Google Maps</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- All Attractions Photo Gallery Modal -->
-    <div id="gallery-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-        <div class="bg-slate-900 border border-slate-700 w-full max-w-4xl rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-850">
-                <div class="flex items-center space-x-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
-                        <i data-lucide="images" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-base text-white">แกลเลอรีจุดเที่ยวไฮไลต์ตลอดทริป</h3>
-                        <p class="text-xs text-slate-400">แตะที่ภาพเพื่อดูรายละเอียดและกดนำทาง Google Maps</p>
-                    </div>
-                </div>
-                <button onclick="closeGalleryModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <div id="gallery-grid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Populated by JS -->
-            </div>
-        </div>
-    </div>
 
     <!-- Pre-Ride Checklist Modal -->
     <div id="checklist-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -295,11 +228,11 @@
                         <i data-lucide="wrench" class="w-5 h-5"></i>
                     </div>
                     <div>
-                        <h3 class="font-bold text-base text-white">เช็กลิสต์เตรียมพร้อม Forza 350</h3>
+                        <h3 class="font-bold text-base text-white">เช็กลิสต์เตรียมพร้อม Honda Forza 350</h3>
                         <p class="text-xs text-slate-400">บันทึกอัตโนมัติในเครื่องของคุณ</p>
                     </div>
                 </div>
-                <button onclick="toggleChecklistModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                <button onclick="toggleChecklistModal()" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -308,11 +241,11 @@
                 <!-- Populated by JS -->
             </div>
 
-            <div class="p-4 border-t border-slate-800 bg-slate-950/50 flex items-center justify-between">
-                <button onclick="resetChecklist()" class="text-xs text-slate-400 hover:text-rose-400 underline">
+            <div class="p-4 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between">
+                <button onclick="resetChecklist()" class="text-xs text-slate-400 hover:text-rose-400 underline py-2">
                     รีเซ็ตเช็กลิสต์ทั้งหมด
                 </button>
-                <button onclick="toggleChecklistModal()" class="px-5 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-semibold text-sm">
+                <button onclick="toggleChecklistModal()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-white font-semibold text-sm">
                     เสร็จสิ้น
                 </button>
             </div>
@@ -329,69 +262,21 @@
 
     <script>
         // ==========================================
-        // 1. CURATED HIGH-RES PHOTOGRAPHY ASSETS
-        // ==========================================
-        const photos = {
-            aoPrachuap: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80",
-            seafoodCoast: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=80",
-            watYaiPhitsanulok: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1000&q=80",
-            skyRoadCurve3: "https://images.unsplash.com/photo-1519583272095-6433daf26b6e?auto=format&fit=crop&w=1000&q=80",
-            boKlueaMountain: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
-            doiPhuKha1715: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80",
-            khaoSoiPua: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=1000&q=80",
-            highway1148: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80",
-            phuChiFaFog: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=80",
-            watRongKhun: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1000&q=80",
-            doiMaeSalongTea: "https://images.unsplash.com/photo-1582793988951-9aed5509eb97?auto=format&fit=crop&w=1000&q=80",
-            chouiFongTea: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1000&q=80",
-            watRongSueaTen: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1000&q=80",
-            baanDamMuseum: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
-            nightBazaar: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80",
-            kwanPhayaoLake: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1000&q=80",
-            nakhonSawanRiver: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80",
-            chaAmBeach: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=80",
-            aoManaoView: "https://images.unsplash.com/photo-1506929562872-bb421503ef21?auto=format&fit=crop&w=1000&q=80",
-            thungWuaLaen: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=1000&q=80",
-            krabiHome: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1000&q=80",
-            fuelStation: "https://images.unsplash.com/photo-1527018601619-a508a2be00cd?auto=format&fit=crop&w=1000&q=80",
-            serviceCenter: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1000&q=80"
-        };
-
-        // Fallback SVG Data URI if offline
-        const fallbackSvg = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
-            <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
-                <defs>
-                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#1e293b"/>
-                        <stop offset="100%" stop-color="#0f172a"/>
-                    </linearGradient>
-                </defs>
-                <rect width="800" height="450" fill="url(#g)"/>
-                <path d="M0 350 L220 180 L380 300 L560 140 L800 340 L800 450 L0 450 Z" fill="#334155" opacity="0.6"/>
-                <circle cx="620" cy="110" r="36" fill="#f59e0b" opacity="0.8"/>
-                <text x="400" y="405" font-family="sans-serif" font-size="22" fill="#94a3b8" text-anchor="middle">FORZA 350 TOURING GUIDE</text>
-            </svg>
-        `);
-
-        function handleImgError(img) {
-            img.onerror = null;
-            img.src = fallbackSvg;
-        }
-
-        // ==========================================
-        // 2. COMPLETE 10-DAY ITINERARY DATA
+        // 1. COMPLETE 10-DAY ITINERARY DATA
+        // Photos included ONLY for 'view', 'food', and 'stay'
         // ==========================================
         const tripData = [
             {
                 day: 1,
                 date: "4 ธ.ค.",
+                shortRoute: "กระบี่-ประจวบฯ",
                 fullDate: "วันที่ 4 ธันวาคม",
                 phase: "ช่วงเดินทางขาขึ้น",
-                title: "เหนือคลอง (กระบี่) ➔ ประจวบคีรีขันธ์",
+                title: "เหนือคลอง (กระบี่) – ประจวบคีรีขันธ์",
                 distance: "~530 กม.",
                 duration: "~7.5 ชม.",
-                fuelStops: "7 จุดแวะ",
                 highways: "ทล. 4 (เพชรเกษม) ➔ ทล. 41",
+                highlightTip: "วันแรกยิงยาวขึ้นเหนือตามถนนเพชรเกษม ควรออกเช้าตรู่ 06:00 น. เติมน้ำมันทุก 150–170 กม. และเตรียมชุดกันฝนติดรถไว้เผื่อฝนหลงฤดูช่วงสุราษฎร์ฯ–ชุมพร",
                 originQuery: "อำเภอเหนือคลอง กระบี่",
                 destQuery: "อำเภอเมืองประจวบคีรีขันธ์ ประจวบคีรีขันธ์",
                 waypoints: ["อำเภอพุนพิน สุราษฎร์ธานี", "แยกปฐมพร ชุมพร", "อำเภอทับสะแก ประจวบคีรีขันธ์"],
@@ -400,84 +285,81 @@
                         id: "d1-1",
                         cat: "fuel",
                         timeKm: "06:00 น. | กม. 0",
-                        name: "PTT Station ปตท.เหนือคลอง กระบี่",
+                        name: "PTT Station ปตท.เหนือคลอง",
+                        location: "อ.เหนือคลอง จ.กระบี่",
                         query: "PTT Station ปตท.เหนือคลอง กระบี่",
-                        image: photos.fuelStation,
-                        caption: "จุดสตาร์ท อ.เหนือคลอง จ.กระบี่",
-                        tip: "เติมน้ำมันแก๊สโซฮอล์ 95 เต็มถัง (11.7 ลิตร) และเช็กลมยางก่อนออกเดินทาง (หน้า 29 / หลัง 33-36 psi)"
+                        desc: "จุดสตาร์ท เติมน้ำมันแก๊สโซฮอล์ 95 เต็มถัง (11.7 ลิตร) และเช็กลมยางมาตรฐาน Forza 350 (หน้า 29 / หลัง 33–36 psi) ก่อนออกเดินทาง"
                     },
                     {
                         id: "d1-2",
                         cat: "fuel",
                         timeKm: "08:00 น. | กม. 150",
-                        name: "PTT Station ปตท.พุนพิน สุราษฎร์ธานี",
+                        name: "PTT Station ปตท.พุนพิน",
+                        location: "อ.พุนพิน จ.สุราษฎร์ธานี",
                         query: "PTT Station ปตท.พุนพิน สุราษฎร์ธานี",
-                        image: photos.fuelStation,
-                        caption: "จุดพักยืดเส้นทางหลวงหมายเลข 41",
-                        tip: "จุดพักยืดเส้นจุดแรกหลังผ่านเส้นทางพนม-ทับปุด จิบกาแฟและเข้าห้องน้ำเตรียมยิงยาวเข้าชุมพร"
+                        desc: "จุดพักยืดเส้นจุดแรกหลังผ่านช่วงพนม–ทับปุด แวะเข้าห้องน้ำและจิบกาแฟก่อนยิงยาวเข้าเขตจังหวัดชุมพร"
                     },
                     {
                         id: "d1-3",
-                        cat: "food",
+                        cat: "fuel",
                         timeKm: "10:30 น. | กม. 320",
-                        name: "PTT Station ปตท.ขุนกระทิง ชุมพร (มื้อเที่ยง)",
+                        name: "PTT Station ปตท.ขุนกระทิง ชุมพร",
+                        location: "แยกปฐมพร อ.เมือง จ.ชุมพร",
                         query: "PTT Station ปตท.ขุนกระทิง 1 ชุมพร",
-                        image: photos.seafoodCoast,
-                        caption: "แยกปฐมพร ประตูสู่ภาคใต้",
-                        tip: "เติมน้ำมันเต็มถังครั้งที่ 1 บริเวณแยกปฐมพร และพักทานมื้อเที่ยงอาหารปักษ์ใต้ก่อนตัดเข้าถนนเพชรเกษม (ทล. 4)"
+                        desc: "เติมน้ำมันเต็มถังครั้งที่ 1 บริเวณแยกปฐมพร และพักทานมื้อเที่ยงอาหารปักษ์ใต้ก่อนตัดเข้าทางหลวงหมายเลข 4"
                     },
                     {
                         id: "d1-4",
                         cat: "fuel",
                         timeKm: "14:00 น. | กม. 485",
-                        name: "PTT Station ปตท.ทับสะแก ประจวบฯ",
+                        name: "PTT Station ปตท.ทับสะแก",
+                        location: "อ.ทับสะแก จ.ประจวบคีรีขันธ์",
                         query: "PTT Station ปตท.ตรงตวง ทับสะแก ประจวบคีรีขันธ์",
-                        image: photos.fuelStation,
-                        caption: "ริมถนนเพชรเกษมฝั่งขาขึ้น",
-                        tip: "แวะพักคลายร้อนและดื่มน้ำเย็นๆ ช่วงบ่าย ก่อนเข้าตัวเมืองประจวบคีรีขันธ์"
+                        desc: "แวะพักคลายร้อนและดื่มน้ำเย็นๆ ช่วงบ่ายริมถนนเพชรเกษมฝั่งขาขึ้น ก่อนเข้าตัวเมืองประจวบคีรีขันธ์"
                     },
                     {
                         id: "d1-5",
-                        cat: "attraction",
+                        cat: "view",
                         timeKm: "15:30 น. | กม. 528",
                         name: "อ่าวประจวบคีรีขันธ์",
+                        location: "อ.เมือง จ.ประจวบคีรีขันธ์",
                         query: "อ่าวประจวบคีรีขันธ์ ประจวบคีรีขันธ์",
-                        image: photos.aoPrachuap,
-                        caption: "ชายหาดโค้งรูปพระจันทร์เสี้ยว อ่าวประจวบฯ",
-                        tip: "ขี่รับลมชมวิวชายหาดโค้งอ่าวประจวบ ถ่ายรูปคู่กับ Forza 350 ช่วงแสงเย็น"
+                        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+                        desc: "ขี่รับลมชมวิวชายหาดโค้งอ่าวประจวบ ถ่ายรูปคู่กับรถช่วงแสงเย็น และเดินเล่นบรรยากาศริมทะเล"
                     },
                     {
                         id: "d1-6",
                         cat: "food",
                         timeKm: "18:00 น. | มื้อเย็น",
-                        name: "ร้านอาหารทะเลริมอ่าวประจวบ (เพลินสมุทร)",
+                        name: "ร้านอาหารทะเลอ่าวประจวบ",
+                        location: "ริมอ่าวประจวบ อ.เมือง จ.ประจวบคีรีขันธ์",
                         query: "ร้านอาหารเพลินสมุทร ประจวบคีรีขันธ์",
-                        image: photos.seafoodCoast,
-                        caption: "ซีฟู้ดสดใหม่ริมทะเลอ่าวประจวบ",
-                        tip: "ร้านอาหารทะเลสดๆ ริมอ่าวประจวบฯ ราคาไม่แพง เติมพลังหลังขี่ทางไกลวันแรก"
+                        image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80",
+                        desc: "เมนูแนะนำ: ปลากะพงทอดน้ำปลา หมึกแดดเดียว ต้มยำทะเลน้ำใส เติมพลังมื้อเย็นริมอ่าวประจวบฯ"
                     },
                     {
                         id: "d1-7",
                         cat: "stay",
                         timeKm: "พักค้างคืน | กม. 530",
-                        name: "ที่พักริมอ่าวประจวบคีรีขันธ์",
+                        name: "ที่พักตัวเมืองประจวบฯ",
+                        location: "อ.เมือง จ.ประจวบคีรีขันธ์",
                         query: "โรงแรมประจวบแกรนด์ ประจวบคีรีขันธ์",
-                        image: photos.aoPrachuap,
-                        caption: "พักผ่อนริมอ่าวประจวบคีรีขันธ์",
-                        tip: "เลือกที่พักที่มีที่จอดรถในร่มหรือมี รปภ. ดูแล และอย่าลืมแวะเติมน้ำมันเต็มถังเตรียมไว้สำหรับพรุ่งนี้เช้า"
+                        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+                        desc: "พักผ่อนค้างคืนแรก เลือกที่พักที่มีที่จอดรถปลอดภัย และเติมน้ำมันเต็มถังเตรียมไว้สำหรับออกเดินทางเช้าวันรุ่งขึ้น"
                     }
                 ]
             },
             {
                 day: 2,
                 date: "5 ธ.ค.",
+                shortRoute: "ประจวบฯ-พิษณุโลก",
                 fullDate: "วันที่ 5 ธันวาคม",
                 phase: "ช่วงเดินทางขาขึ้น (ยิงยาว)",
-                title: "ประจวบคีรีขันธ์ ➔ พิษณุโลก",
+                title: "ประจวบคีรีขันธ์ – พิษณุโลก",
                 distance: "~660 กม.",
                 duration: "~9 ชม.",
-                fuelStops: "6 จุดแวะ",
                 highways: "ทล. 4 ➔ ทล. 321 ➔ ทล. 340 ➔ ทล. 32 ➔ ทล. 117",
+                highlightTip: "วันที่ขี่ระยะทางไกลที่สุด (660 กม.) ใช้เส้นทางเลี่ยงเมืองนครปฐม–สุพรรณบุรี เพื่อหลบรถติด กทม. ระวังกล้องตรวจจับความเร็วบนสายเอเชียและ ทล. 117",
                 originQuery: "อำเภอเมืองประจวบคีรีขันธ์ ประจวบคีรีขันธ์",
                 destQuery: "อำเภอเมืองพิษณุโลก พิษณุโลก",
                 waypoints: ["อำเภอชะอำ เพชรบุรี", "อำเภอกำแพงแสน นครปฐม", "อำเภอเมืองสุพรรณบุรี", "อำเภอมโนรมย์ ชัยนาท"],
@@ -486,384 +368,458 @@
                         id: "d2-1",
                         cat: "fuel",
                         timeKm: "08:00 น. | กม. 155",
-                        name: "ปั๊ม ปตท. ลุงเท่ง ชะอำ",
+                        name: "ปตท.ลุงเท่ง ชะอำ",
+                        location: "อ.ชะอำ จ.เพชรบุรี",
                         query: "ปั๊ม ปตท. ลุงเท่ง ชะอำ เพชรบุรี",
-                        image: photos.fuelStation,
-                        caption: "จุดแวะพักยอดฮิตฝั่งขาขึ้น กทม.",
-                        tip: "แวะทานมื้อเช้าและเติมน้ำมัน ก่อนเลี่ยงเมืองเข้าเส้นราชบุรี-นครปฐมเพื่อหลบรถติด กทม."
+                        desc: "แวะพักทานมื้อเช้าและเติมน้ำมัน ก่อนตัดเข้าเส้นทางเลี่ยงเมืองราชบุรี–นครปฐม (ทล. 321) เพื่อหลีกเลี่ยงการจราจรในกรุงเทพฯ"
                     },
                     {
                         id: "d2-2",
                         cat: "fuel",
                         timeKm: "10:15 น. | กม. 310",
-                        name: "PTT Station ปตท.กำแพงแสน นครปฐม",
+                        name: "ปตท.กำแพงแสน",
+                        location: "อ.กำแพงแสน จ.นครปฐม",
                         query: "PTT Station ปตท.กำแพงแสน นครปฐม",
-                        image: photos.fuelStation,
-                        caption: "เส้นทางเลี่ยงเมือง ทล. 321",
-                        tip: "เติมน้ำมันเต็มถังและพักยืดขา บนเส้นทางหลวง 321 มุ่งหน้าสุพรรณบุรี"
+                        desc: "เติมน้ำมันเต็มถังและพักยืดขา บนเส้นทางมุ่งหน้าสู่จังหวัดสุพรรณบุรี"
                     },
                     {
                         id: "d2-3",
-                        cat: "food",
-                        timeKm: "12:00 น. | กม. 400",
-                        name: "PTT Station ปตท.สุพรรณบุรี (มื้อเที่ยง)",
+                        cat: "fuel",
+                        timeKm: "11:45 น. | กม. 400",
+                        name: "ปตท.สุพรรณบุรี (ทล. 340)",
+                        location: "อ.เมือง จ.สุพรรณบุรี",
                         query: "PTT Station ปตท.สุพรรณบุรี",
-                        image: photos.fuelStation,
-                        caption: "ทางหลวงหมายเลข 340 สุพรรณบุรี",
-                        tip: "แวะพักทานมื้อเที่ยงและเข้าห้องน้ำ ช่วงนี้ถนนตรงยาวทำความเร็วได้ต่อเนื่อง"
+                        desc: "แวะพักมื้อเที่ยงและเข้าห้องน้ำ บนทางหลวงหมายเลข 340 ถนน 4 เลนวิ่งทำความเร็วเดินทาง 100–110 กม./ชม. ได้ต่อเนื่อง"
                     },
                     {
                         id: "d2-4",
                         cat: "fuel",
-                        timeKm: "14:00 น. | กม. 510",
-                        name: "PTT Station ปตท.มโนรมย์ ชัยนาท",
+                        timeKm: "13:30 น. | กม. 510",
+                        name: "ปตท.เอเชีย-มโนรมย์",
+                        location: "อ.มโนรมย์ จ.ชัยนาท",
                         query: "PTT Station ปตท.เอเชีย-มโนรมย์ ชัยนาท",
-                        image: photos.fuelStation,
-                        caption: "สายเอเชีย ทล. 32 ก่อนเข้านครสวรรค์",
-                        tip: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนเข้านครสวรรค์ (ระวังกล้องตรวจจับความเร็วบนสายเอเชียและ ทล. 117)"
+                        desc: "เชื่อมเข้าสู่สายเอเชีย (ทล. 32) แวะเติมน้ำมันเต็มถังและพักดื่มกาแฟก่อนเข้านครสวรรค์แล้วเลี้ยวเข้า ทล. 117 สู่พิษณุโลก"
                     },
                     {
                         id: "d2-5",
-                        cat: "attraction",
-                        timeKm: "17:00 น. | กม. 660",
-                        name: "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร (พระพุทธชินราช)",
+                        cat: "view",
+                        timeKm: "16:30 น. | กม. 658",
+                        name: "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร (วัดใหญ่ พิษณุโลก)",
+                        location: "อ.เมือง จ.พิษณุโลก",
                         query: "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร พิษณุโลก",
-                        image: photos.watYaiPhitsanulok,
-                        caption: "วัดใหญ่ เมืองพิษณุโลก",
-                        tip: "แวะสักการะพระพุทธชินราช เอาฤกษ์เอาชัยก่อนขึ้นดอยภาคเหนือ"
+                        image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
+                        desc: "แวะสักการะพระพุทธชินราช เอาฤกษ์เอาชัยก่อนเดินทางขึ้นสู่เส้นทางภูเขาภาคเหนือในวันพรุ่งนี้"
                     },
                     {
                         id: "d2-6",
+                        cat: "food",
+                        timeKm: "18:00 น. | มื้อเย็น",
+                        name: "ร้านก๋วยเตี๋ยวห้อยขาริมน่าน",
+                        location: "อ.เมือง จ.พิษณุโลก",
+                        query: "ก๋วยเตี๋ยวห้อยขาริมน่าน พิษณุโลก",
+                        image: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+                        desc: "เมนูแนะนำ: ก๋วยเตี๋ยวต้มยำสุโขทัย ผัดไทย และของทานเล่นริมแม่น้ำน่าน ใกล้วัดใหญ่"
+                    },
+                    {
+                        id: "d2-7",
                         cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 662",
+                        timeKm: "พักค้างคืน | กม. 660",
                         name: "ที่พักตัวเมืองพิษณุโลก",
+                        location: "อ.เมือง จ.พิษณุโลก",
                         query: "โรงแรมในตัวเมืองพิษณุโลก",
-                        image: photos.watYaiPhitsanulok,
-                        caption: "พักผ่อนในตัวเมืองพิษณุโลก",
-                        tip: "พักผ่อนให้เต็มที่ วันนี้ขี่ระยะทางไกลที่สุดของทริป (660 กม.) พรุ่งนี้จะเริ่มเข้าสู่เส้นทางโค้งภูเขา"
+                        image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80",
+                        desc: "พักผ่อนให้เต็มที่หลังขี่ระยะไกล 660 กม. พรุ่งนี้เช้าควรเช็กลมยางและระบบเบรกก่อนขึ้นเขาเข้าจังหวัดน่าน"
                     }
                 ]
             },
             {
                 day: 3,
                 date: "6 ธ.ค.",
+                shortRoute: "พิษณุโลก-บ่อเกลือ",
                 fullDate: "วันที่ 6 ธันวาคม",
                 phase: "เข้าสู่เมืองน่าน & โค้งภูเขา",
-                title: "พิษณุโลก ➔ น่าน ➔ บ่อเกลือ",
+                title: "พิษณุโลก – น่าน – บ่อเกลือ",
                 distance: "~430 กม.",
                 duration: "~6.5 ชม.",
-                fuelStops: "4 จุดแวะ",
                 highways: "ทล. 11 ➔ ทล. 101 ➔ ทล. 1169 ➔ ทล. 1081",
+                highlightTip: "เริ่มเข้าสู่เส้นทางโค้งภูเขาช่วงเขาพลึงและถนนลอยฟ้าสันติสุข–บ่อเกลือ เปิดระบบ HSTC (Traction Control) ไว้เสมอ และเตรียมเสื้อกันหนาวสำหรับบ่อเกลือ",
                 originQuery: "อำเภอเมืองพิษณุโลก พิษณุโลก",
                 destQuery: "อำเภอบ่อเกลือ น่าน",
-                waypoints: ["อำเภอเมืองแพร่", "อำเภอเมืองน่าน", "โค้งหมายเลข 3 น่าน"],
+                waypoints: ["อำเภอเมืองอุตรดิตถ์", "อำเภอเมืองแพร่", "โค้งหมายเลข 3 สันติสุข น่าน"],
                 places: [
                     {
                         id: "d3-1",
                         cat: "fuel",
-                        timeKm: "09:30 น. | กม. 195",
-                        name: "PTT Station ปตท.แพร่",
-                        query: "PTT Station ปตท.แพร่",
-                        image: photos.fuelStation,
-                        caption: "ทางหลวงหมายเลข 101 เมืองแพร่",
-                        tip: "เติมน้ำมันเต็มถังและพักดื่มกาแฟ หลังผ่านเขาพลึงเข้าสู่จังหวัดแพร่ ก่อนยิงยาวเข้าสู่ตัวเมืองน่าน"
+                        timeKm: "08:00 น. | กม. 110",
+                        name: "ปตท.อุตรดิตถ์",
+                        location: "อ.เมือง จ.อุตรดิตถ์",
+                        query: "PTT Station ปตท.อุตรดิตถ์",
+                        desc: "แวะพักยืดเส้นก่อนขึ้นเขาพลึงเข้าสู่จังหวัดแพร่ ระวังโค้งลงเขาพลึงที่มีรถบรรทุกใช้ความเร็วต่ำ"
                     },
                     {
                         id: "d3-2",
-                        cat: "attraction",
-                        timeKm: "14:00 น. | กม. 395",
-                        name: "โค้งหมายเลข 3 (ถนนลอยฟ้าสันติสุข-บ่อเกลือ)",
-                        query: "โค้งหมายเลข 3 น่าน",
-                        image: photos.skyRoadCurve3,
-                        caption: "เส้นทางลอยฟ้า ทล. 1081 จังหวัดน่าน",
-                        tip: "จุดเช็กอินไฮไลต์ของสายทัวร์ริ่ง! เปิดระบบ HSTC (Traction Control) ไว้เสมอ ระวังรถจอดถ่ายรูปริมทาง"
+                        cat: "fuel",
+                        timeKm: "09:45 น. | กม. 215",
+                        name: "ปตท.แพร่",
+                        location: "อ.เมือง จ.แพร่",
+                        query: "PTT Station ปตท.แพร่",
+                        desc: "เติมน้ำมันเต็มถังและพักดื่มกาแฟ ก่อนวิ่งต่อบน ทล. 101 ผ่านอำเภอร้องกวาง–เวียงสา เข้าสู่ตัวเมืองน่าน"
                     },
                     {
                         id: "d3-3",
-                        cat: "attraction",
-                        timeKm: "15:30 น. | กม. 430",
-                        name: "บ่อเกลือสินเธาว์ภูเขา อำเภอบ่อเกลือ",
-                        query: "บ่อเกลือสินเธาว์ภูเขา น่าน",
-                        image: photos.boKlueaMountain,
-                        caption: "บ่อเกลือโบราณกลางหุบเขาเมืองน่าน",
-                        tip: "ชมการต้มเกลือโบราณบนภูเขาแห่งเดียวในโลก สัมผัสอากาศหนาวเย็นช่วงบ่ายแก่ๆ"
+                        cat: "view",
+                        timeKm: "14:15 น. | กม. 385",
+                        name: "โค้งหมายเลข 3 สันติสุข",
+                        location: "ทล. 1081 อ.สันติสุข จ.น่าน",
+                        query: "โค้งหมายเลข 3 น่าน",
+                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
+                        desc: "จุดถ่ายรูปโค้งเลข 3 ยอดนิยมของนักบิดทัวร์ริ่ง ระวังรถที่จอดแวะถ่ายรูปริมทางและใช้แตรให้สัญญาณในโค้งอับสายตา"
                     },
                     {
                         id: "d3-4",
+                        cat: "view",
+                        timeKm: "14:45 น. | กม. 405",
+                        name: "ถนนลอยฟ้าบ่อเกลือ",
+                        location: "ทล. 1081 สันติสุข - บ่อเกลือ จ.น่าน",
+                        query: "ถนนลอยฟ้า บ่อเกลือ น่าน",
+                        image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+                        desc: "ขี่ลัดเลาะไปตามสันเขาที่ทอดยาวสลับซับซ้อน วิวทิวทัศน์สวยงามตลอดสองข้างทาง"
+                    },
+                    {
+                        id: "d3-5",
+                        cat: "view",
+                        timeKm: "15:30 น. | กม. 428",
+                        name: "บ่อเกลือสินเธาว์ภูเขา",
+                        location: "อ.บ่อเกลือ จ.น่าน",
+                        query: "บ่อเกลือสินเธาว์ภูเขา น่าน",
+                        image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80",
+                        desc: "ชมบ่อเกลือโบราณบนภูเขาแห่งเดียวในโลก สัมผัสวิถีการต้มเกลือสินเธาว์และอากาศเย็นสบายกลางหุบเขา"
+                    },
+                    {
+                        id: "d3-6",
                         cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 432",
+                        timeKm: "พักค้างคืน | กม. 430",
                         name: "ที่พักริมลำธาร อ.บ่อเกลือ",
+                        location: "อ.บ่อเกลือ จ.น่าน",
                         query: "บ่อเกลือวิว รีสอร์ท น่าน",
-                        image: photos.boKlueaMountain,
-                        caption: "โฮมสเตย์และรีสอร์ทริมลำธาร บ่อเกลือ",
-                        tip: "พักผ่อนท่ามกลางหุบเขาและสายหมอก ควรเตรียมเสื้อกันหนาวสำหรับกลางคืน (อุณหภูมิอาจลดลงถึง 12-15°C)"
+                        image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80",
+                        desc: "พักผ่อนริมลำธารน้ำมางท่ามกลางสายหมอก กลางคืนอุณหภูมิลดลงถึง 12–15 องศาเซลเซียส"
                     }
                 ]
             },
             {
                 day: 4,
                 date: "7 ธ.ค.",
+                shortRoute: "บ่อเกลือ-ภูชี้ฟ้า",
                 fullDate: "วันที่ 7 ธันวาคม",
                 phase: "โค้งไฮไลต์ น่าน ➔ เชียงราย",
-                title: "บ่อเกลือ ➔ ดอยภูคา ➔ ภูชี้ฟ้า",
+                title: "บ่อเกลือ – ดอยภูคา – ภูชี้ฟ้า",
                 distance: "~235 กม.",
                 duration: "~5 ชม.",
-                fuelStops: "5 จุดแวะ",
                 highways: "ทล. 1256 (ดอยภูคา) ➔ ทล. 1148 ➔ ทล. 1093",
+                highlightTip: "ไฮไลต์เส้นทางโค้งระดับประเทศ! ขาลงดอยภูคาไป อ.ปัว ห้ามกำเบรกแช่ยาว ให้กดเบรกหน้า-หลังสลับเป็นจังหวะป้องกันเบรกเฟด และขึ้นภูชี้ฟ้าก่อน 16:30 น.",
                 originQuery: "อำเภอบ่อเกลือ น่าน",
                 destQuery: "อุทยานแห่งชาติภูชี้ฟ้า เชียงราย",
                 waypoints: ["จุดชมวิวดอยภูคา 1715", "อำเภอปัว น่าน", "อำเภอสองแคว น่าน", "อำเภอเทิง เชียงราย"],
                 places: [
                     {
                         id: "d4-1",
-                        cat: "attraction",
+                        cat: "view",
                         timeKm: "08:30 น. | กม. 22",
-                        name: "ถนนลอยฟ้า 1256 & จุดชมวิวดอยภูคา 1715",
+                        name: "ถนนลอยฟ้า 1256 จุดชมวิวดอยภูคา 1715",
+                        location: "อุทยานแห่งชาติดอยภูคา จ.น่าน",
                         query: "จุดชมวิวดอยภูคา 1715 น่าน",
-                        image: photos.doiPhuKha1715,
-                        caption: "จุดสูงสุดถนนลอยฟ้า ดอยภูคา 1,715 ม.รทก.",
-                        tip: "ทางขึ้นชันและโค้งหักศอก ระวังน้ำค้างบนผิวถนน ขาลงไปฝั่ง อ.ปัว ห้ามกำเบรกแช่ยาว ให้กดเบรกหน้า-หลังสลับเป็นจังหวะป้องกันเบรกเฟด"
+                        image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
+                        desc: "จุดสูงสุดของเส้นทาง ทล. 1256 ที่ความสูง 1,715 เมตรจากระดับน้ำทะเล พักเครื่องยนต์และชมทะเลหมอกยามเช้า"
                     },
                     {
                         id: "d4-2",
                         cat: "food",
-                        timeKm: "10:15 น. | กม. 48",
-                        name: "ร้านข้าวซอย/กาแฟ อ.ปัว & ปตท.ปัว",
-                        query: "ข้าวซอยไทลื้อ ลำดวนผ้าทอ ปัว น่าน",
-                        image: photos.khaoSoiPua,
-                        caption: "ข้าวซอยไทลื้อ & จุดเติมน้ำมันสำคัญ อ.ปัว",
-                        tip: "แวะทานข้าวซอยร้อนๆ ชมวิวทุ่งนา และอย่าลืมเติมน้ำมันให้เต็มถังที่ ปตท.ปัว ก่อนวิ่งเข้าเส้นทางสายโรแมนติก ทล. 1148"
+                        timeKm: "10:00 น. | กม. 48",
+                        name: "ร้านข้าวซอยไทลื้อ อ.ปัว",
+                        location: "อ.ปัว จ.น่าน",
+                        query: "กาแฟไทลื้อ ปัว น่าน",
+                        image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
+                        desc: "เมนูแนะนำ: ข้าวซอยไทลื้อ น้ำเงี้ยว และกาแฟดริปชมวิวทุ่งนาหลังลงจากดอยภูคา"
                     },
                     {
                         id: "d4-3",
-                        cat: "attraction",
-                        timeKm: "12:00 น. | กม. 110",
-                        name: "เส้นทางโค้ง ทล. 1148 (ท่าวังผา-สองแคว-เชียงคำ)",
-                        query: "ทางหลวงแผ่นดินหมายเลข 1148 น่าน",
-                        image: photos.highway1148,
-                        caption: "สวรรค์ของนักบิดทัวร์ริ่ง ทางหลวง 1148",
-                        tip: "โค้งกว้างรับความเร็วได้ดี วิวภูเขาสลับซับซ้อนตลอดแนว ขับขี่ด้วยความระมัดระวังโค้งอับสายตา"
+                        cat: "fuel",
+                        timeKm: "10:45 น. | กม. 50",
+                        name: "ปตท.ปัว / ปตท.ท่าวังผา",
+                        location: "อ.ปัว - อ.ท่าวังผา จ.น่าน",
+                        query: "PTT Station ปตท.ปัว น่าน",
+                        desc: "จุดเติมน้ำมันสำคัญ! ต้องเติมให้เต็มถังก่อนเลี้ยวซ้ายเข้า ทล. 1148 เพราะช่วงข้ามเขาไปเชียงคำจะไม่มีปั๊มขนาดใหญ่"
                     },
                     {
                         id: "d4-4",
-                        cat: "fuel",
-                        timeKm: "14:30 น. | กม. 185",
-                        name: "PTT Station ปตท.เทิง เชียงราย",
-                        query: "PTT Station ปตท.เทิง เชียงราย",
-                        image: photos.fuelStation,
-                        caption: "จุดเติมน้ำมันก่อนไต่ระดับขึ้นภูชี้ฟ้า",
-                        tip: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนขึ้นภูชี้ฟ้า (ทางขึ้นช่วง 20 กม. สุดท้ายชันและแคบ)"
+                        cat: "view",
+                        timeKm: "12:15 น. | กม. 115",
+                        name: "เส้นทางโค้งทางหลวงหมายเลข 1148",
+                        location: "ท่าวังผา - สองแคว - เชียงคำ จ.น่าน",
+                        query: "ทางหลวงแผ่นดินหมายเลข 1148 น่าน",
+                        image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+                        desc: "เส้นทางขี่มอเตอร์ไซค์ยอดนิยมอันดับต้นๆ ของไทย โค้งกว้างรับความเร็วได้ดี วิวสันเขาสวยงามตลอดแนว"
                     },
                     {
                         id: "d4-5",
+                        cat: "fuel",
+                        timeKm: "14:30 น. | กม. 185",
+                        name: "ปตท.เทิง",
+                        location: "อ.เทิง จ.เชียงราย",
+                        query: "PTT Station ปตท.เทิง เชียงราย",
+                        desc: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนขึ้นภูชี้ฟ้า (ทางขึ้นช่วง 20 กม. สุดท้ายบน ทล. 1093 ชันและโค้งพับผ้าหลายจุด)"
+                    },
+                    {
+                        id: "d4-6",
                         cat: "stay",
                         timeKm: "16:00 น. | กม. 235",
-                        name: "วนอุทยานภูชี้ฟ้า & โฮมสเตย์ภูชี้ฟ้า",
+                        name: "โฮมสเตย์ภูชี้ฟ้า",
+                        location: "อ.เทิง จ.เชียงราย",
                         query: "ที่พักภูชี้ฟ้า เชียงราย",
-                        image: photos.phuChiFaFog,
-                        caption: "โฮมสเตย์บนดอย ภูชี้ฟ้า จ.เชียงราย",
-                        tip: "ควรขึ้นถึงที่พักก่อน 16:30 น. เพื่อเลี่ยงหมอกลงจัดและความมืด จอดรถหันหน้าขึ้นเนินเสมอ"
+                        image: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=80",
+                        desc: "ควรขึ้นถึงที่พักก่อน 16:30 น. เพื่อหลีกเลี่ยงหมอกลงจัดและความมืด จอดรถ Forza 350 หันหน้ารถขึ้นเนินเสมอ"
                     }
                 ]
             },
             {
                 day: 5,
                 date: "8 ธ.ค.",
+                shortRoute: "ภูชี้ฟ้า-ดอยแม่สลอง",
                 fullDate: "วันที่ 8 ธันวาคม",
                 phase: "เที่ยวเชียงราย & ดอยแม่สลอง",
-                title: "ภูชี้ฟ้า ➔ เชียงราย ➔ ดอยแม่สลอง",
+                title: "ภูชี้ฟ้า – เชียงราย – ดอยแม่สลอง",
                 distance: "~160 กม.",
                 duration: "~3.5 ชม.",
-                fuelStops: "4 จุดแวะ",
                 highways: "ทล. 1093 ➔ ทล. 1020 ➔ ทล. 1130",
+                highlightTip: "ตื่นเช้ามืดชมทะเลหมอกยอดภูชี้ฟ้า จากนั้นลงเข้าตัวเมืองเชียงราย เติมน้ำมันเต็มถังในเมืองก่อนไต่ขึ้นดอยแม่สลองช่วงบ่าย",
                 originQuery: "อุทยานแห่งชาติภูชี้ฟ้า เชียงราย",
                 destQuery: "ดอยแม่สลอง เชียงราย",
-                waypoints: ["วัดร่องขุ่น เชียงราย", "อำเภอแม่จัน เชียงราย"],
+                waypoints: ["วัดร่องขุ่น เชียงราย", "อำเภอเมืองเชียงราย เชียงราย", "อำเภอแม่จัน เชียงราย"],
                 places: [
                     {
                         id: "d5-1",
-                        cat: "attraction",
+                        cat: "view",
                         timeKm: "05:30 น. | กม. 2",
-                        name: "จุดชมวิวทะเลหมอก ยอดภูชี้ฟ้า",
+                        name: "ยอดภูชี้ฟ้าชมทะเลหมอก",
+                        location: "อ.เทิง จ.เชียงราย",
                         query: "ภูชี้ฟ้า เชียงราย",
-                        image: photos.phuChiFaFog,
-                        caption: "ทะเลหมอกยามเช้า ณ ยอดภูชี้ฟ้า",
-                        tip: "ชมพระอาทิตย์ขึ้นและทะเลหมอกสุดอลังการ เตรียมไฟฉายและเสื้อกันหนาวจัดเต็ม"
+                        image: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=80",
+                        desc: "เดินเท้าขึ้นยอดภูชี้ฟ้าชมแสงแรกและทะเลหมอกสุดอลังการ เตรียมไฟฉายและเสื้อกันหนาวจัดเต็ม (อุณหภูมิประมาณ 10–13°C)"
                     },
                     {
                         id: "d5-2",
-                        cat: "attraction",
+                        cat: "view",
                         timeKm: "10:30 น. | กม. 95",
                         name: "วัดร่องขุ่น เชียงราย",
+                        location: "อ.เมือง จ.เชียงราย",
                         query: "วัดร่องขุ่น เชียงราย",
-                        image: photos.watRongKhun,
-                        caption: "พุทธศิลป์สีขาวระดับโลก วัดร่องขุ่น",
-                        tip: "ลงจากภูชี้ฟ้ามุ่งหน้าเข้าเมืองเชียงราย แวะชมความวิจิตรของสถาปัตยกรรมสีขาว"
+                        image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80",
+                        desc: "ลงจากภูชี้ฟ้าเข้าสู่ตัวเมืองเชียงราย แวะชมความวิจิตรตระการตาของพุทธศิลป์สีขาวระดับโลก"
                     },
                     {
                         id: "d5-3",
                         cat: "food",
                         timeKm: "12:00 น. | กม. 108",
-                        name: "ร้านอาหารในเมืองเชียงราย (ชีวิตธรรมดา)",
-                        query: "ชีวิตธรรมดา คอฟฟี่เฮาส์ เชียงราย",
-                        image: photos.nakhonSawanRiver,
-                        caption: "พักทานมื้อเที่ยงริมแม่น้ำกก เชียงราย",
-                        tip: "พักทานมื้อเที่ยงและเติมน้ำมันในตัวเมืองเชียงรายให้เต็มถัง ก่อนขี่ขึ้นดอยแม่สลองช่วงบ่าย"
+                        name: "ร้านอาหารเหนือในเมืองเชียงราย",
+                        location: "อ.เมือง จ.เชียงราย",
+                        query: "ข้าวซอยพอใจ เชียงราย",
+                        image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80",
+                        desc: "เมนูแนะนำ: ข้าวซอยไก่ ขนมจีนน้ำเงี้ยว ไส้อั่ว และอย่าลืมเติมน้ำมันให้เต็มถังในเมืองเชียงรายก่อนขึ้นดอยแม่สลอง"
                     },
                     {
                         id: "d5-4",
+                        cat: "view",
+                        timeKm: "15:00 น. | กม. 158",
+                        name: "ดอยแม่สลอง หมู่บ้านสันติคีรี",
+                        location: "อ.แม่ฟ้าหลวง จ.เชียงราย",
+                        query: "ดอยแม่สลอง หมู่บ้านสันติคีรี เชียงราย",
+                        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
+                        desc: "ขึ้นสักการะพระบรมธาตุเจดีย์ศรีนครินทราสถิตมหาสันติคีรี ชมวิวไร่ชาขั้นบันไดและหมู่บ้านสันติคีรีแบบ 360 องศา"
+                    },
+                    {
+                        id: "d5-5",
+                        cat: "food",
+                        timeKm: "17:30 น. | มื้อเย็น",
+                        name: "ร้านขาหมูหมั่นโถวดอยแม่สลอง",
+                        location: "หมู่บ้านสันติคีรี ดอยแม่สลอง จ.เชียงราย",
+                        query: "ร้านอาหารอิ่มโภชนา ดอยแม่สลอง เชียงราย",
+                        image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+                        desc: "เมนูแนะนำ: ขาหมูยูนนานหมั่นโถวร้อนๆ ยำยอดใบชาสด และจิบชาอู่หลงก้านอ่อนคลายหนาว"
+                    },
+                    {
+                        id: "d5-6",
                         cat: "stay",
-                        timeKm: "15:30 น. | กม. 160",
-                        name: "ดอยแม่สลอง (หมู่บ้านสันติคีรี ไร่ชา & ขาหมูหมั่นโถว)",
-                        query: "ดอยแม่สลอง เชียงราย",
-                        image: photos.doiMaeSalongTea,
-                        caption: "ไร่ชาขั้นบันไดและหมู่บ้านสันติคีรี ดอยแม่สลอง",
-                        tip: "ขี่ไต่ระดับขึ้นดอยแม่สลอง ชมไร่ชาขั้นบันได ชิมชาอู่หลง และจัดเต็มมื้อเย็นขาหมูหมั่นโถวยูนนาน พักค้างคืนบนดอย"
+                        timeKm: "พักค้างคืน | กม. 160",
+                        name: "รีสอร์ทบนดอยแม่สลอง",
+                        location: "ดอยแม่สลอง จ.เชียงราย",
+                        query: "ที่พักดอยแม่สลอง เชียงราย",
+                        image: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=800&q=80",
+                        desc: "พักผ่อนท่ามกลางไร่ชาและอากาศหนาวเย็นบนดอยแม่สลอง"
                     }
                 ]
             },
             {
                 day: 6,
                 date: "9 ธ.ค.",
+                shortRoute: "พักผ่อน & เช็กรถ",
                 fullDate: "วันที่ 9 ธันวาคม",
                 phase: "วันพักผ่อน & เซอร์วิสรถ",
-                title: "พักผ่อน & เก็บตกเชียงราย",
-                distance: "~95 กม.",
+                title: "เก็บตกเชียงราย – พักผ่อนและเช็กรถ",
+                distance: "~100 กม.",
                 duration: "~2.5 ชม.",
-                fuelStops: "5 จุดแวะ",
                 highways: "ทล. 1130 ➔ ทล. 1 (พหลโยธิน)",
+                highlightTip: "วันขี่สบายๆ ระยะทางสั้นเพื่อพักฟื้นร่างกาย และนำ Forza 350 เข้าศูนย์บริการฮอนด้าในตัวเมืองเชียงรายเพื่อเปลี่ยนถ่ายน้ำมันเครื่องและเช็กผ้าเบรกก่อนขาล่องกลับ",
                 originQuery: "ดอยแม่สลอง เชียงราย",
                 destQuery: "อำเภอเมืองเชียงราย เชียงราย",
                 waypoints: ["ไร่ชาฉุยฟง เชียงราย", "วัดร่องเสือเต้น เชียงราย", "พิพิธภัณฑ์บ้านดำ เชียงราย"],
                 places: [
                     {
                         id: "d6-1",
-                        cat: "attraction",
+                        cat: "view",
                         timeKm: "09:30 น. | กม. 30",
-                        name: "ไร่ชาฉุยฟง อำเภอแม่จัน",
+                        name: "ไร่ชาฉุยฟง แม่จัน",
+                        location: "อ.แม่จัน จ.เชียงราย",
                         query: "ไร่ชาฉุยฟง เชียงราย",
-                        image: photos.chouiFongTea,
-                        caption: "ไร่ชาโค้งขั้นบันได ไร่ชาฉุยฟง",
-                        tip: "ลงจากดอยแม่สลองแวะจิบชาเขียวและเค้กชาเขียว ถ่ายรูปคู่กับรถท่ามกลางไร่ชาเขียวขจี"
+                        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+                        desc: "ลงจากดอยแม่สลองแวะถ่ายรูปกับไร่ชาโค้งขั้นบันได จิบชาเขียวและทานเค้กชาเขียวสูตรขึ้นชื่อ"
                     },
                     {
                         id: "d6-2",
-                        cat: "fuel",
-                        timeKm: "11:30 น. | กม. 65",
-                        name: "ศูนย์บริการ Honda BigWing / ศูนย์ฮอนด้า เชียงราย",
-                        query: "Honda BigWing เชียงราย",
-                        image: photos.serviceCenter,
-                        caption: "จุดเซอร์วิสและเปลี่ยนถ่ายน้ำมันเครื่อง Forza 350",
-                        tip: "แวะเปลี่ยนถ่ายน้ำมันเครื่อง ตรวจเช็กผ้าเบรกหน้า-หลัง และความตึงสายพาน/ลมยาง หลังจากวิ่งมาแล้วกว่า 2,000 กม."
+                        cat: "view",
+                        timeKm: "11:15 น. | กม. 58",
+                        name: "พิพิธภัณฑ์บ้านดำ",
+                        location: "อ.เมือง จ.เชียงราย",
+                        query: "พิพิธภัณฑ์บ้านดำ เชียงราย",
+                        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+                        desc: "ชมกลุ่มเรือนศิลปะล้านนาสีดำและผลงานศิลปะของ อ.ถวัลย์ ดัชนี ท่ามกลางบรรยากาศร่มรื่น"
                     },
                     {
                         id: "d6-3",
-                        cat: "attraction",
-                        timeKm: "14:00 น. | กม. 72",
-                        name: "วัดร่องเสือเต้น เชียงราย",
+                        cat: "view",
+                        timeKm: "13:30 น. | กม. 70",
+                        name: "วัดร่องเสือเต้น",
+                        location: "อ.เมือง จ.เชียงราย",
                         query: "วัดร่องเสือเต้น เชียงราย",
-                        image: photos.watRongSueaTen,
-                        caption: "วิหารสีน้ำเงินตัดทอง วัดร่องเสือเต้น",
-                        tip: "ชมพุทธศิลป์โทนสีน้ำเงินฟ้าอันโดดเด่น พร้อมทานไอศกรีมอัญชันกะทิสดหน้าวัด"
+                        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80",
+                        desc: "ชมวิหารสีน้ำเงินตัดทองสุดวิจิตร และชิมไอศกรีมอัญชันกะทิสดหน้าวัด"
                     },
                     {
                         id: "d6-4",
-                        cat: "attraction",
-                        timeKm: "15:30 น. | กม. 82",
-                        name: "บ้านดำ (พิพิธภัณฑ์บ้านดำ อ.ถวัลย์ ดัชนี)",
-                        query: "พิพิธภัณฑ์บ้านดำ เชียงราย",
-                        image: photos.baanDamMuseum,
-                        caption: "กลุ่มบ้านศิลปะล้านนาสีดำ พิพิธภัณฑ์บ้านดำ",
-                        tip: "เดินชมงานสถาปัตยกรรมและงานศิลปะเอกลักษณ์ล้านนาท่ามกลางสวนร่มรื่น"
+                        cat: "fuel",
+                        timeKm: "15:00 น. | กม. 75",
+                        name: "ศูนย์บริการฮอนด้า เชียงราย (เช็กระยะ Forza 350)",
+                        location: "อ.เมือง จ.เชียงราย",
+                        query: "Honda BigWing เชียงราย",
+                        desc: "เปลี่ยนถ่ายน้ำมันเครื่อง ตรวจเช็กความหนาผ้าเบรกหน้า-หลัง และเช็กลมยาง หลังจากขี่ขึ้น-ลงเขามาแล้วกว่า 2,000 กม."
                     },
                     {
                         id: "d6-5",
-                        cat: "stay",
-                        timeKm: "18:30 น. | กม. 95",
-                        name: "เชียงรายไนท์บาร์ซาร์ & ที่พักในเมืองเชียงราย",
+                        cat: "food",
+                        timeKm: "18:30 น. | กม. 82",
+                        name: "เชียงรายไนท์บาร์ซาร์ / ถนนคนเดิน",
+                        location: "อ.เมือง จ.เชียงราย",
                         query: "เชียงรายไนท์บาร์ซาร์ เชียงราย",
-                        image: photos.nightBazaar,
-                        caption: "เชียงรายไนท์บาร์ซาร์ & พักผ่อนในตัวเมือง",
-                        tip: "เดินช้อปปิ้งของฝาก ทานอาหารเหนือ และพักผ่อนให้เต็มที่ก่อนเดินทางขาล่องกลับพรุ่งนี้"
+                        image: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=800&q=80",
+                        desc: "เดินช้อปปิ้งของฝากพื้นเมือง ชมการแสดงแสงสีเสียงหอนาฬิกา และทานอาหารพื้นเมือง/ขันโตก"
+                    },
+                    {
+                        id: "d6-6",
+                        cat: "stay",
+                        timeKm: "พักค้างคืน | กม. 100",
+                        name: "โรงแรมในตัวเมืองเชียงราย",
+                        location: "อ.เมือง จ.เชียงราย",
+                        query: "โรงแรมในตัวเมืองเชียงราย",
+                        image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
+                        desc: "พักผ่อนเต็มอิ่ม เตรียมพร้อมออกเดินทางขาล่องกลับในวันพรุ่งนี้เช้า"
                     }
                 ]
             },
             {
                 day: 7,
                 date: "10 ธ.ค.",
+                shortRoute: "เชียงราย-นครสวรรค์",
                 fullDate: "วันที่ 10 ธันวาคม",
                 phase: "ช่วงเดินทางขาล่องกลับ",
-                title: "เชียงราย ➔ นครสวรรค์",
+                title: "เชียงราย – นครสวรรค์",
                 distance: "~550 กม.",
                 duration: "~7.5 ชม.",
-                fuelStops: "5 จุดแวะ",
                 highways: "ทล. 1 (พหลโยธิน) ตลอดสาย",
+                highlightTip: "เริ่มต้นขาล่องกลับใช้ทางหลวงหมายเลข 1 พหลโยธิน 4 เลนตลอดสาย ทำเวลาได้ต่อเนื่อง แวะพักทุกๆ 150–180 กม.",
                 originQuery: "อำเภอเมืองเชียงราย เชียงราย",
                 destQuery: "อำเภอเมืองนครสวรรค์ นครสวรรค์",
                 waypoints: ["กว๊านพะเยา พะเยา", "อำเภอเมืองลำปาง", "อำเภอเมืองตาก", "อำเภอเมืองกำแพงเพชร"],
                 places: [
                     {
                         id: "d7-1",
-                        cat: "attraction",
+                        cat: "view",
                         timeKm: "08:00 น. | กม. 95",
-                        name: "กว๊านพะเยา (แวะพักเช้า)",
+                        name: "จุดชมวิวกว๊านพะเยา",
+                        location: "อ.เมือง จ.พะเยา",
                         query: "กว๊านพะเยา พะเยา",
-                        image: photos.kwanPhayaoLake,
-                        caption: "ทะเลสาบน้ำจืดใหญ่ที่สุดในภาคเหนือ กว๊านพะเยา",
-                        tip: "แวะพักยืดเส้นจุดแรก ชมวิวทะเลสาบยามเช้าและจิบกาแฟริมกว๊าน"
+                        image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+                        desc: "แวะพักยืดเส้นจุดแรกริมทะเลสาบน้ำจืดที่ใหญ่ที่สุดในภาคเหนือ จิบกาแฟรับลมเย็นยามเช้า"
                     },
                     {
                         id: "d7-2",
                         cat: "fuel",
-                        timeKm: "10:30 น. | กม. 210",
-                        name: "PTT Station ปตท.ลำปาง",
+                        timeKm: "10:15 น. | กม. 210",
+                        name: "ปตท.ลำปาง",
+                        location: "อ.เมือง จ.ลำปาง",
                         query: "PTT Station ปตท.ลำปาง",
-                        image: photos.fuelStation,
-                        caption: "ทางหลวงหมายเลข 1 ลำปาง",
-                        tip: "เติมน้ำมันเต็มถังและพักดื่มน้ำ ก่อนยิงยาวลงใต้ผ่าน อ.เถิน เข้าสู่จังหวัดตาก"
+                        desc: "เติมน้ำมันเต็มถังและพักดื่มน้ำ ก่อนยิงยาวลงใต้ผ่านอำเภอเถินเข้าสู่จังหวัดตาก"
                     },
                     {
                         id: "d7-3",
-                        cat: "food",
+                        cat: "fuel",
                         timeKm: "12:45 น. | กม. 390",
-                        name: "PTT Station ปตท.ตาก (มื้อเที่ยง)",
+                        name: "ปตท.ตาก",
+                        location: "อ.เมือง จ.ตาก",
                         query: "PTT Station ปตท.ตาก",
-                        image: photos.fuelStation,
-                        caption: "จุดพักรถเมืองตาก พหลโยธิน",
-                        tip: "แวะพักทานมื้อเที่ยงและเติมน้ำมัน ถนนช่วงตาก-กำแพงเพชรเป็นทางตรงยาว 4 เลน"
+                        desc: "แวะพักทานมื้อเที่ยงและเติมน้ำมัน ถนนช่วงตาก–กำแพงเพชรเป็นทางตรงยาว 4 เลน ขี่สบาย"
                     },
                     {
                         id: "d7-4",
                         cat: "fuel",
-                        timeKm: "14:30 น. | กม. 455",
-                        name: "PTT Station ปตท.กำแพงเพชร",
+                        timeKm: "14:15 น. | กม. 455",
+                        name: "ปตท.กำแพงเพชร",
+                        location: "อ.เมือง จ.กำแพงเพชร",
                         query: "PTT Station ปตท.กำแพงเพชร",
-                        image: photos.fuelStation,
-                        caption: "กำแพงเพชร ก่อนเข้านครสวรรค์",
-                        tip: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนเข้าสู่ตัวเมืองนครสวรรค์"
+                        desc: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนเข้าสู่ตัวเมืองนครสวรรค์"
                     },
                     {
                         id: "d7-5",
+                        cat: "food",
+                        timeKm: "17:30 น. | กม. 548",
+                        name: "ร้านอาหารริมแม่น้ำเจ้าพระยา นครสวรรค์",
+                        location: "อ.เมือง จ.นครสวรรค์",
+                        query: "ร้านอาหารริมแม่น้ำเจ้าพระยา นครสวรรค์",
+                        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+                        desc: "เมนูแนะนำ: ทอดมันปลากราย ต้มยำปลาคัง และฉู่ฉี่ปลาเนื้ออ่อนสดๆ ริมแม่น้ำเจ้าพระยา"
+                    },
+                    {
+                        id: "d7-6",
                         cat: "stay",
-                        timeKm: "16:30 น. | กม. 550",
-                        name: "อุทยานสวรรค์ / ริมแม่น้ำเจ้าพระยา นครสวรรค์",
-                        query: "อุทยานสวรรค์ นครสวรรค์",
-                        image: photos.nakhonSawanRiver,
-                        caption: "เมืองปากน้ำโพ ริมแม่น้ำเจ้าพระยา",
-                        tip: "ถึงนครสวรรค์ช่วงเย็น แวะเดินเล่นอุทยานสวรรค์ ทานเมนูปลาแม่น้ำริมเจ้าพระยา และพักค้างคืน"
+                        timeKm: "พักค้างคืน | กม. 550",
+                        name: "ที่พักตัวเมืองนครสวรรค์",
+                        location: "อ.เมือง จ.นครสวรรค์",
+                        query: "โรงแรมในตัวเมืองนครสวรรค์",
+                        image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80",
+                        desc: "พักผ่อนค้างคืนริมแม่น้ำเจ้าพระยา เตรียมมุ่งหน้าลงสู่ชายทะเลชะอำในวันพรุ่งนี้"
                     }
                 ]
             },
             {
                 day: 8,
                 date: "11 ธ.ค.",
+                shortRoute: "นครสวรรค์-ชะอำ",
                 fullDate: "วันที่ 11 ธันวาคม",
                 phase: "ล่องใต้สู่ชายทะเล",
-                title: "นครสวรรค์ ➔ ชะอำ (เพชรบุรี)",
+                title: "นครสวรรค์ – ชะอำ",
                 distance: "~410 กม.",
                 duration: "~5.5 ชม.",
-                fuelStops: "3 จุดแวะ",
                 highways: "ทล. 32 ➔ ทล. 340 ➔ ทล. 321 ➔ ทล. 4",
+                highlightTip: "กลับมาใช้เส้นทางเลี่ยงเมืองสุพรรณบุรี–นครปฐม–ราชบุรี เพื่อหลีกเลี่ยงการจราจรติดขัดในกรุงเทพฯ และเข้าสู่บรรยากาศชายทะเลชะอำช่วงบ่าย",
                 originQuery: "อำเภอเมืองนครสวรรค์ นครสวรรค์",
                 destQuery: "อำเภอชะอำ เพชรบุรี",
                 waypoints: ["อำเภอเมืองสุพรรณบุรี", "อำเภอเมืองนครปฐม", "อำเภอเมืองราชบุรี"],
@@ -871,135 +827,182 @@
                     {
                         id: "d8-1",
                         cat: "fuel",
-                        timeKm: "10:00 น. | กม. 220",
-                        name: "เส้นทางเลี่ยงเมืองสุพรรณบุรี - นครปฐม",
-                        query: "PTT Station ปตท.นครปฐม",
-                        image: photos.fuelStation,
-                        caption: "ทางหลวง 340 - 321 เลี่ยงรถติด กทม.",
-                        tip: "ใช้เส้นทางเลี่ยงเมืองกรุงเส้นเดิม แวะเติมน้ำมันเต็มถังและทานมื้อเที่ยงแถวนครปฐม ก่อนตัดเข้าถนนเพชรเกษมผ่านราชบุรี"
+                        timeKm: "09:15 น. | กม. 155",
+                        name: "ปตท.สุพรรณบุรี (ขาล่อง)",
+                        location: "อ.เมือง จ.สุพรรณบุรี",
+                        query: "PTT Station ปตท.สุพรรณบุรี",
+                        desc: "แวะพักยืดเส้นและเติมน้ำมันบนทางหลวง 340 ฝั่งขาล่องใต้"
                     },
                     {
                         id: "d8-2",
-                        cat: "attraction",
-                        timeKm: "14:30 น. | กม. 410",
-                        name: "หาดชะอำ จ.เพชรบุรี",
-                        query: "หาดชะอำ เพชรบุรี",
-                        image: photos.chaAmBeach,
-                        caption: "ชายหาดชะอำ จังหวัดเพชรบุรี",
-                        tip: "เปลี่ยนบรรยากาศจากอากาศหนาวภาคเหนือกลับมาสู่ลมทะเลอบอุ่น เดินเล่นพักผ่อนริมหาด"
+                        cat: "fuel",
+                        timeKm: "11:00 น. | กม. 245",
+                        name: "ปตท.นครปฐม (เลี่ยงเมือง)",
+                        location: "อ.เมือง จ.นครปฐม",
+                        query: "PTT Station ปตท.นครปฐม",
+                        desc: "แวะพักมื้อเที่ยงและเติมน้ำมัน ก่อนตัดเข้าถนนเพชรเกษม (ทล. 4) ผ่านราชบุรี–เพชรบุรี"
                     },
                     {
                         id: "d8-3",
+                        cat: "view",
+                        timeKm: "14:30 น. | กม. 408",
+                        name: "ชายหาดชะอำ",
+                        location: "อ.ชะอำ จ.เพชรบุรี",
+                        query: "หาดชะอำ เพชรบุรี",
+                        image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80",
+                        desc: "ปรับโหมดจากอากาศหนาวภาคเหนือกลับมาสู่ลมทะเลอบอุ่น เดินเล่นพักผ่อนริมชายหาดชะอำ"
+                    },
+                    {
+                        id: "d8-4",
+                        cat: "food",
+                        timeKm: "18:00 น. | มื้อเย็น",
+                        name: "ร้านอาหารทะเลสะพานปลาชะอำ",
+                        location: "สะพานปูชัก อ.ชะอำ จ.เพชรบุรี",
+                        query: "สะพานปูชัก ชะอำ เพชรบุรี",
+                        image: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=800&q=80",
+                        desc: "เมนูแนะนำ: ปูม้านึ่งสดๆ กุ้งเผา หอยเชลล์อบเนยกระเทียม อาหารทะเลสดราคาชาวบ้าน"
+                    },
+                    {
+                        id: "d8-5",
                         cat: "stay",
-                        timeKm: "18:00 น. | กม. 412",
-                        name: "ร้านอาหารทะเลริมหาด & ที่พักชะอำ",
-                        query: "ครัวเม็ดทราย ชะอำ เพชรบุรี",
-                        image: photos.seafoodCoast,
-                        caption: "อาหารทะเลสดริมชายหาดชะอำ",
-                        tip: "จัดเต็มอาหารทะเลสดๆ ริมชายหาดชะอำ และพักผ่อนชิลล์ๆ ริมทะเล"
+                        timeKm: "พักค้างคืน | กม. 410",
+                        name: "ที่พักริมหาดชะอำ",
+                        location: "อ.ชะอำ จ.เพชรบุรี",
+                        query: "ที่พักริมหาดชะอำ เพชรบุรี",
+                        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80",
+                        desc: "พักผ่อนฟังเสียงคลื่นริมทะเลชะอำ"
                     }
                 ]
             },
             {
                 day: 9,
                 date: "12 ธ.ค.",
+                shortRoute: "ชะอำ-ชุมพร",
                 fullDate: "วันที่ 12 ธันวาคม",
                 phase: "ช่วงเดินทางขาล่องกลับ",
-                title: "ชะอำ ➔ ชุมพร",
+                title: "ชะอำ – ชุมพร",
                 distance: "~310 กม.",
                 duration: "~4.5 ชม.",
-                fuelStops: "3 จุดแวะ",
                 highways: "ทล. 4 (เพชรเกษม) ล่องใต้",
+                highlightTip: "ระยะทางสบายๆ เพียง 310 กม. ออกสายหน่อยได้ แวะชมวิวทะเลอ่าวมะนาวและพักผ่อนเต็มที่ริมหาดทุ่งวัวแล่น จ.ชุมพร",
                 originQuery: "อำเภอชะอำ เพชรบุรี",
                 destQuery: "หาดทุ่งวัวแล่น ชุมพร",
                 waypoints: ["อ่าวมะนาว ประจวบคีรีขันธ์", "อำเภอบางสะพาน ประจวบคีรีขันธ์"],
                 places: [
                     {
                         id: "d9-1",
-                        cat: "attraction",
-                        timeKm: "09:30 น. | กม. 120",
-                        name: "จุดชมวิวเขาช่องกระจก / อ่าวมะนาว (ทางผ่าน)",
+                        cat: "view",
+                        timeKm: "09:45 น. | กม. 120",
+                        name: "จุดชมวิวอ่าวมะนาว ประจวบฯ",
+                        location: "กองบิน 5 อ.เมือง จ.ประจวบคีรีขันธ์",
                         query: "อ่าวมะนาว ประจวบคีรีขันธ์",
-                        image: photos.aoManaoView,
-                        caption: "โค้งอ่าวมะนาว ประจวบคีรีขันธ์",
-                        tip: "ขี่สบายๆ ผ่านหัวหิน-ปราณบุรี แวะพักจิบกาแฟและชมวิวทะเลอ่าวมะนาวก่อนยิงยาวเข้าชุมพร"
+                        image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=800&q=80",
+                        desc: "แวะพักจิบกาแฟ ชมวิวโค้งอ่าวมะนาวและเขาล้อมหมวก ก่อนเดินทางต่อลงสู่ภาคใต้"
                     },
                     {
                         id: "d9-2",
-                        cat: "attraction",
-                        timeKm: "14:00 น. | กม. 310",
-                        name: "หาดทุ่งวัวแล่น จ.ชุมพร",
-                        query: "หาดทุ่งวัวแล่น ชุมพร",
-                        image: photos.thungWuaLaen,
-                        caption: "หาดทรายขาวสะอาด หาดทุ่งวัวแล่น ชุมพร",
-                        tip: "ชายหาดทรายขาวละเอียดที่สวยที่สุดแห่งหนึ่งของชุมพร บรรยากาศเงียบสงบเหมาะแก่การพักผ่อน"
+                        cat: "fuel",
+                        timeKm: "11:15 น. | กม. 195",
+                        name: "ปตท.บางสะพาน",
+                        location: "อ.บางสะพาน จ.ประจวบคีรีขันธ์",
+                        query: "PTT Station ปตท.บางสะพาน ประจวบคีรีขันธ์",
+                        desc: "เติมน้ำมันเต็มถังและพักทานมื้อเที่ยงริมทางหลวงหมายเลข 4 ก่อนเข้าเขตจังหวัดชุมพร"
                     },
                     {
                         id: "d9-3",
+                        cat: "view",
+                        timeKm: "14:00 น. | กม. 308",
+                        name: "หาดทุ่งวัวแล่น ชุมพร",
+                        location: "อ.ปะทิว จ.ชุมพร",
+                        query: "หาดทุ่งวัวแล่น ชุมพร",
+                        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+                        desc: "ชายหาดทรายขาวละเอียดที่สวยที่สุดแห่งหนึ่งของชุมพร บรรยากาศเงียบสงบเหมาะกับการพักผ่อนก่อนกลับบ้าน"
+                    },
+                    {
+                        id: "d9-4",
+                        cat: "food",
+                        timeKm: "18:00 น. | มื้อเย็น",
+                        name: "ร้านอาหารทะเลหาดทุ่งวัวแล่น",
+                        location: "อ.ปะทิว จ.ชุมพร",
+                        query: "ร้านอาหารริมหาดทุ่งวัวแล่น ชุมพร",
+                        image: "https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80",
+                        desc: "เมนูแนะนำ: แกงส้มปลากะพงยอดมะพร้าว ใบเหลียงผัดไข่ และอาหารทะเลสดริมชายหาด"
+                    },
+                    {
+                        id: "d9-5",
                         cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 312",
-                        name: "ที่พักริมหาดทุ่งวัวแล่น ชุมพร",
+                        timeKm: "พักค้างคืน | กม. 310",
+                        name: "ที่พักหาดทุ่งวัวแล่น",
+                        location: "อ.ปะทิว จ.ชุมพร",
                         query: "ที่พักหาดทุ่งวัวแล่น ชุมพร",
-                        image: photos.thungWuaLaen,
-                        caption: "รีสอร์ทริมทะเล หาดทุ่งวัวแล่น",
-                        tip: "พักผ่อนเก็บแรงให้เต็มที่ พรุ่งนี้ยิงยาวช่วงสุดท้ายกลับกระบี่"
+                        image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=80",
+                        desc: "พักผ่อนเก็บแรงให้เต็มที่ พรุ่งนี้ยิงยาวช่วงสุดท้ายกลับกระบี่"
                     }
                 ]
             },
             {
                 day: 10,
                 date: "13 ธ.ค.",
+                shortRoute: "ชุมพร-เหนือคลอง",
                 fullDate: "วันที่ 13 ธันวาคม",
                 phase: "วันสุดท้าย • กลับสู่จุดหมาย",
-                title: "ชุมพร ➔ เหนือคลอง (กระบี่)",
+                title: "ชุมพร – เหนือคลอง กระบี่",
                 distance: "~290 กม.",
                 duration: "~4 ชม.",
-                fuelStops: "2 จุดแวะ",
                 highways: "ทล. 41 ➔ ทล. 401 ➔ ทล. 4",
+                highlightTip: "วันสุดท้ายของการเดินทาง ระยะทาง 290 กม. ใช้เส้นทางท่าชนะ–พุนพิน–พนม–ทับปุด กลับถึง อ.เหนือคลอง จ.กระบี่ ช่วงบ่ายโดยสวัสดิภาพ",
                 originQuery: "หาดทุ่งวัวแล่น ชุมพร",
                 destQuery: "อำเภอเหนือคลอง กระบี่",
-                waypoints: ["อำเภอไชยา สุราษฎร์ธานี", "อำเภอพนม สุราษฎร์ธานี"],
+                waypoints: ["อำเภอท่าชนะ สุราษฎร์ธานี", "อำเภอพุนพิน สุราษฎร์ธานี", "อำเภอทับปุด พังงา"],
                 places: [
                     {
                         id: "d10-1",
                         cat: "fuel",
-                        timeKm: "09:45 น. | กม. 130",
-                        name: "PTT Station ปตท.ไชยา สุราษฎร์ธานี",
-                        query: "PTT Station ปตท.ไชยา สุราษฎร์ธานี",
-                        image: photos.fuelStation,
-                        caption: "จุดพักยืดเส้น & ซื้อของฝากไข่เค็มไชยา",
-                        tip: "แวะพักยืดเส้น เติมน้ำมัน และซื้อของฝากขึ้นชื่ออย่างไข่เค็มไชยา ก่อนตัดเข้าเส้นพนม-ทับปุด"
+                        timeKm: "09:30 น. | กม. 105",
+                        name: "ปตท.ท่าชนะ สุราษฎร์ธานี",
+                        location: "อ.ท่าชนะ จ.สุราษฎร์ธานี",
+                        query: "PTT Station ปตท.ท่าชนะ สุราษฎร์ธานี",
+                        desc: "แวะพักยืดเส้น เติมน้ำมัน และดื่มกาแฟริมทางหลวงหมายเลข 41 ก่อนเข้าเขตพุนพิน"
                     },
                     {
                         id: "d10-2",
-                        cat: "attraction",
+                        cat: "fuel",
+                        timeKm: "10:45 น. | กม. 170",
+                        name: "ปตท.พุนพิน (ขาล่อง)",
+                        location: "อ.พุนพิน จ.สุราษฎร์ธานี",
+                        query: "PTT Station ปตท.พุนพิน สุราษฎร์ธานี",
+                        desc: "จุดพักแยกเข้าทางหลวงหมายเลข 401 มุ่งหน้าอำเภอพนม ระวังช่วงโค้งเขาสก–พนมหากมีฝนตก"
+                    },
+                    {
+                        id: "d10-3",
+                        cat: "view",
                         timeKm: "13:00 น. | กม. 290",
-                        name: "เดินทางกลับถึง อ.เหนือคลอง จ.กระบี่ โดยสวัสดิภาพ",
+                        name: "จุดหมายปลายทาง อ.เหนือคลอง จ.กระบี่",
+                        location: "อ.เหนือคลอง จ.กระบี่",
                         query: "อำเภอเหนือคลอง กระบี่",
-                        image: photos.krabiHome,
-                        caption: "ภารกิจสำเร็จ! กระบี่ – น่าน – เชียงราย (~3,565 กม.)",
-                        tip: "ยินดีด้วยกับทริปทัวร์ริ่งสุดยิ่งใหญ่! พักรถ ล้างทำความสะอาดคราบแมลงและฝุ่นดอย ตรวจเช็กสภาพรถหลังจบทริป"
+                        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80",
+                        desc: "จบทริปโดยสวัสดิภาพ! รวมระยะทางไป–กลับประมาณ 3,500 กม. อย่าลืมล้างรถทำความสะอาดคราบฝุ่นดอยและตรวจเช็กสภาพ Forza 350 หลังจบทริป"
                     }
                 ]
             }
         ];
 
         // ==========================================
-        // 3. PRE-RIDE CHECKLIST DATA
+        // 2. PRE-RIDE CHECKLIST DATA
         // ==========================================
         const checklistItemsData = [
-            { id: "chk-1", text: "เช็กลมยางมาตรฐาน Forza 350 (ล้อหน้า 29 psi / ล้อหลัง 33-36 psi ตามน้ำหนักสัมภาระ)" },
+            { id: "chk-1", text: "เช็กลมยางมาตรฐาน Forza 350 (ล้อหน้า 29 psi / ล้อหลัง 33–36 psi ตามน้ำหนักสัมภาระ)" },
             { id: "chk-2", text: "เปลี่ยนถ่ายน้ำมันเครื่อง & น้ำมันเฟืองท้ายใหม่ก่อนออกเดินทาง" },
             { id: "chk-3", text: "ตรวจสอบความหนาผ้าเบรกหน้า-หลัง และระดับน้ำมันเบรก (สำคัญมากสำหรับลงดอย)" },
             { id: "chk-4", text: "ทดสอบระบบ HSTC (Traction Control) และไฟส่องสว่าง/ไฟเลี้ยวทุกดวง" },
             { id: "chk-5", text: "ชุดกันฝนแบบเสื้อ-กางเกงแยกชิ้น (เผื่อฝนหลงฤดูช่วงภาคใต้ขาไป-กลับ)" },
-            { id: "chk-6", text: "เสื้อซับในกันลม (Windbreaker) และถุงมือแบบเต็มนิ้วสำหรับอากาศ 10-15°C บนดอย" },
+            { id: "chk-6", text: "เสื้อซับในกันลม (Windbreaker) และถุงมือแบบเต็มนิ้วสำหรับอากาศ 10–15°C บนดอย" },
             { id: "chk-7", text: "ชุดปะยางฉุกเฉิน (ตัวหนอน) + ปั๊มลมไฟฟ้าพกพา + สายชาร์จมือถือสำรอง" },
             { id: "chk-8", text: "เอกสารรถ สำเนาทะเบียนรถ พ.ร.บ. ใบขับขี่ และบัตรประชาชน" }
         ];
 
         // ==========================================
-        // 4. STATE MANAGEMENT (LOCALSTORAGE)
+        // 3. STATE MANAGEMENT (LOCALSTORAGE)
         // ==========================================
         let currentDay = 1;
         let currentFilter = 'all';
@@ -1007,7 +1010,7 @@
         let checkedItems = JSON.parse(localStorage.getItem('forza_checklist_items')) || {};
 
         // ==========================================
-        // 5. INITIALIZATION & RENDER FUNCTIONS
+        // 4. INITIALIZATION & RENDER FUNCTIONS
         // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
             renderDayTabs();
@@ -1017,20 +1020,20 @@
             lucide.createIcons();
         });
 
-        // Render Day Tabs (Day 1 - Day 10)
+        // Render Day Tabs (4 ธ.ค. - 13 ธ.ค.)
         function renderDayTabs() {
             const container = document.getElementById('day-tabs');
             container.innerHTML = tripData.map(item => {
                 const isActive = item.day === currentDay;
                 return `
                     <button onclick="selectDay(${item.day})" id="tab-day-${item.day}"
-                        class="flex-shrink-0 px-3.5 py-2 rounded-xl border transition-all duration-200 flex flex-col items-center min-w-[74px] ${
+                        class="flex-shrink-0 px-3 py-2 rounded-xl border transition-all duration-200 flex flex-col items-center min-w-[96px] ${
                             isActive 
-                            ? 'bg-gradient-to-br from-orange-500 to-amber-500 text-white border-orange-400 shadow-lg shadow-orange-500/25 scale-105' 
+                            ? 'bg-gradient-to-br from-orange-500 to-amber-500 text-white border-orange-400 shadow-lg shadow-orange-500/25' 
                             : 'bg-slate-900 text-slate-400 border-slate-800 hover:bg-slate-800 hover:text-slate-200'
                         }">
-                        <span class="text-[10px] font-bold uppercase tracking-wider opacity-90">Day ${item.day}</span>
-                        <span class="text-xs font-bold mt-0.5">${item.date}</span>
+                        <span class="text-xs font-bold leading-tight">${item.date}</span>
+                        <span class="text-[10px] font-medium mt-0.5 opacity-90 whitespace-nowrap">${item.shortRoute}</span>
                     </button>
                 `;
             }).join('');
@@ -1085,9 +1088,10 @@
             document.getElementById('summary-route-title').textContent = data.title;
             document.getElementById('summary-distance').textContent = data.distance;
             document.getElementById('summary-duration').textContent = data.duration;
-            document.getElementById('summary-fuel-stops').textContent = data.fuelStops;
             document.getElementById('summary-highways').textContent = data.highways;
+            document.getElementById('summary-highlight-tip').textContent = data.highlightTip;
 
+            // Multi-stop Google Maps Directions URL
             const originEnc = encodeURIComponent(data.originQuery);
             const destEnc = encodeURIComponent(data.destQuery);
             const waypointsEnc = data.waypoints.map(w => encodeURIComponent(w)).join('|');
@@ -1101,43 +1105,44 @@
             lucide.createIcons();
         }
 
-        // Helper for Category Styling
+        // Helper for Category Styling (fuel, view, food, stay)
         function getCategoryMeta(cat) {
             switch(cat) {
-                case 'attraction':
+                case 'fuel':
+                    return {
+                        label: 'ปั๊มน้ำมัน / จุดพัก',
+                        icon: 'fuel',
+                        badgeClass: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
+                        iconColor: 'text-sky-400'
+                    };
+                case 'view':
                     return {
                         label: 'จุดเที่ยวชมวิว',
                         icon: 'mountain-snow',
-                        badgeClass: 'bg-emerald-500/90 text-white border-emerald-400/50'
+                        badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+                        iconColor: 'text-emerald-400'
                     };
                 case 'food':
                     return {
                         label: 'ร้านอาหาร / คาเฟ่',
                         icon: 'utensils',
-                        badgeClass: 'bg-amber-500/90 text-slate-950 border-amber-300/50'
+                        badgeClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+                        iconColor: 'text-amber-400'
                     };
                 case 'stay':
-                    return {
-                        label: 'ที่พักค้างคืน',
-                        icon: 'bed-double',
-                        badgeClass: 'bg-purple-600/90 text-white border-purple-400/50'
-                    };
-                case 'fuel':
-                    return {
-                        label: 'ปั๊มน้ำมัน / จุดพัก',
-                        icon: 'fuel',
-                        badgeClass: 'bg-sky-600/90 text-white border-sky-400/50'
-                    };
                 default:
                     return {
-                        label: 'จุดแวะ',
-                        icon: 'map-pin',
-                        badgeClass: 'bg-slate-700 text-white'
+                        label: 'ที่พัก',
+                        icon: 'bed-double',
+                        badgeClass: 'bg-purple-500/15 text-purple-400 border-purple-500/30',
+                        iconColor: 'text-purple-400'
                     };
             }
         }
 
-        // Render Places Cards with 16:9 Photo Headers
+        // Render Place Cards:
+        // - 'view', 'food', 'stay' -> Show 16:9 photo with fallback
+        // - 'fuel' -> Compact card with NO photo
         function renderPlacesList(dayData) {
             const container = document.getElementById('places-container');
             
@@ -1154,8 +1159,8 @@
 
             if (filtered.length === 0) {
                 container.innerHTML = `
-                    <div class="col-span-full glass-card rounded-2xl p-8 text-center">
-                        <i data-lucide="filter-x" class="w-10 h-10 text-slate-500 mx-auto mb-2"></i>
+                    <div class="glass-card rounded-2xl p-8 text-center">
+                        <i data-lucide="filter-x" class="w-9 h-9 text-slate-500 mx-auto mb-2"></i>
                         <p class="text-sm text-slate-400">ไม่มีรายการในหมวดหมู่นี้สำหรับวันนี้</p>
                     </div>
                 `;
@@ -1167,70 +1172,92 @@
                 const meta = getCategoryMeta(place.cat);
                 const isVisited = !!visitedPlaces[place.id];
                 const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.query)}`;
+                const showPhoto = (place.cat === 'view' || place.cat === 'food' || place.cat === 'stay') && place.image;
+                const fallbackImg = `https://placehold.co/800x450/161f33/f59e0b?text=${encodeURIComponent(place.name)}`;
 
                 return `
-                    <article class="place-card glass-card ${isVisited ? 'visited-card' : ''} rounded-2xl overflow-hidden transition-all duration-200 shadow-lg flex flex-col justify-between">
-                        <div>
-                            <!-- 16:9 Photo Header (Tappable for Lightbox) -->
-                            <div onclick="openLightbox('${place.id}')" class="relative aspect-video w-full overflow-hidden bg-slate-900 cursor-pointer group">
-                                <img src="${place.image}" alt="${place.name}" loading="lazy" onerror="handleImgError(this)"
-                                    class="card-img-zoom w-full h-full object-cover">
-                                <!-- Dark Gradient Overlay for Crisp Legibility -->
-                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-slate-950/35"></div>
+                    <article class="glass-card ${isVisited ? 'visited-card' : ''} rounded-2xl overflow-hidden transition-all duration-200 shadow-md">
+                        ${showPhoto ? `
+                            <!-- 16:9 Photo Header ONLY for view, food, stay -->
+                            <div class="relative aspect-video w-full bg-slate-950 overflow-hidden border-b border-slate-800/80">
+                                <img src="${place.image}" 
+                                     alt="${place.name}" 
+                                     loading="lazy"
+                                     onerror="this.onerror=null;this.src='${fallbackImg}';"
+                                     class="w-full h-full object-cover transition duration-300">
+                                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none"></div>
                                 
-                                <!-- Top Badges -->
-                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                                    <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold backdrop-blur-md shadow ${meta.badgeClass}">
+                                <!-- Top Floating Badges over Photo -->
+                                <div class="absolute top-2.5 inset-x-2.5 flex flex-wrap items-center justify-between gap-1.5">
+                                    <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold backdrop-blur-md bg-slate-950/75 ${meta.badgeClass}">
                                         <i data-lucide="${meta.icon}" class="w-3.5 h-3.5"></i>
                                         <span>${meta.label}</span>
                                     </span>
-                                    <span class="text-[11px] font-medium text-white bg-slate-950/75 backdrop-blur-md px-2.5 py-1 rounded-lg border border-white/15 flex items-center gap-1">
+                                    <span class="text-[11px] font-medium text-slate-200 bg-slate-950/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-700/80 flex items-center gap-1">
                                         <i data-lucide="clock" class="w-3 h-3 text-amber-400"></i>
                                         <span>${place.timeKm}</span>
                                     </span>
                                 </div>
 
-                                <!-- Bottom Caption & Expand Icon -->
-                                <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
-                                    <span class="text-[11px] text-slate-200/90 font-medium truncate">
-                                        <i data-lucide="camera" class="w-3 h-3 inline text-amber-400 mr-1"></i>${place.caption || place.name}
-                                    </span>
-                                    <span class="w-7 h-7 rounded-lg bg-slate-950/70 text-white/90 flex items-center justify-center border border-white/15 flex-shrink-0 group-hover:bg-orange-500 transition">
-                                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                                    </span>
+                                <!-- Title & Location overlaid at bottom of photo -->
+                                <div class="absolute bottom-2.5 inset-x-3.5">
+                                    <h3 class="place-title text-base sm:text-lg font-bold text-white leading-snug drop-shadow">
+                                        ${place.name}
+                                    </h3>
+                                    <p class="text-xs text-slate-300 mt-0.5 flex items-center gap-1 drop-shadow">
+                                        <i data-lucide="map-pin" class="w-3 h-3 text-orange-400 flex-shrink-0"></i>
+                                        <span>${place.location}</span>
+                                    </p>
                                 </div>
                             </div>
-
-                            <!-- Card Body -->
-                            <div class="p-4 pb-2">
-                                <h3 class="place-title text-base sm:text-lg font-bold text-white mb-2.5 leading-snug">
+                        ` : `
+                            <!-- Compact Header WITHOUT Photo for Fuel/Service Stops -->
+                            <div class="px-4 pt-4 pb-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                    <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${meta.badgeClass}">
+                                        <i data-lucide="${meta.icon}" class="w-3.5 h-3.5"></i>
+                                        <span>${meta.label}</span>
+                                    </span>
+                                    <span class="text-[11px] font-medium text-slate-300 bg-slate-950/80 px-2.5 py-1 rounded-lg border border-slate-800 flex items-center gap-1">
+                                        <i data-lucide="clock" class="w-3 h-3 text-amber-400"></i>
+                                        <span>${place.timeKm}</span>
+                                    </span>
+                                </div>
+                                <h3 class="place-title text-base sm:text-lg font-bold text-white leading-snug">
                                     ${place.name}
                                 </h3>
-
-                                <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800/80 flex items-start space-x-2.5">
-                                    <i data-lucide="info" class="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0"></i>
-                                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${place.tip}</p>
-                                </div>
+                                <p class="text-xs text-slate-400 mt-0.5 flex items-center gap-1">
+                                    <i data-lucide="map-pin" class="w-3 h-3 text-orange-400 flex-shrink-0"></i>
+                                    <span>${place.location}</span>
+                                </p>
                             </div>
-                        </div>
+                        `}
 
-                        <!-- Card Footer Actions -->
-                        <div class="p-4 pt-3 flex items-center gap-2.5">
-                            <button onclick="toggleVisited('${place.id}')" 
-                                class="py-2.5 px-3.5 rounded-xl text-xs font-semibold border transition active:scale-95 flex items-center justify-center space-x-1.5 ${
-                                    isVisited 
-                                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' 
-                                    : 'bg-slate-800/90 hover:bg-slate-700 text-slate-300 border-slate-700'
-                                }">
-                                <i data-lucide="${isVisited ? 'check-circle-2' : 'circle'}" class="w-4 h-4 ${isVisited ? 'text-emerald-400' : ''}"></i>
-                                <span>${isVisited ? 'ถึงแล้ว' : 'เช็กอิน'}</span>
-                            </button>
+                        <!-- Card Body: Description & Action Buttons -->
+                        <div class="p-4 ${showPhoto ? 'pt-3.5' : 'pt-2.5'}">
+                            <div class="bg-slate-950/65 rounded-xl p-3 border border-slate-800/80 mb-3.5 flex items-start space-x-2.5">
+                                <i data-lucide="info" class="w-4 h-4 ${meta.iconColor} mt-0.5 flex-shrink-0"></i>
+                                <p class="font-body text-xs sm:text-sm text-slate-300 leading-relaxed">${place.desc}</p>
+                            </div>
 
-                            <a href="${mapsSearchUrl}" target="_blank" rel="noopener noreferrer" 
-                                class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-blue-600/20 transition active:scale-95 flex items-center justify-center space-x-2">
-                                <i data-lucide="navigation" class="w-4 h-4"></i>
-                                <span>นำทาง Google Maps</span>
-                            </a>
+                            <!-- Card Actions: Check-in + Navigate with Google Maps -->
+                            <div class="flex items-center gap-2.5">
+                                <button onclick="toggleVisited('${place.id}')" 
+                                    class="py-3 px-3.5 rounded-xl text-xs font-semibold border transition active:scale-95 flex items-center justify-center space-x-1.5 ${
+                                        isVisited 
+                                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' 
+                                        : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-700'
+                                    }">
+                                    <i data-lucide="${isVisited ? 'check-circle-2' : 'circle'}" class="w-4 h-4 ${isVisited ? 'text-emerald-400' : ''}"></i>
+                                    <span>${isVisited ? 'เช็กอินแล้ว' : 'เช็กอิน'}</span>
+                                </button>
+
+                                <a href="${mapsSearchUrl}" target="_blank" rel="noopener noreferrer" 
+                                    class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-blue-600/20 transition active:scale-95 flex items-center justify-center space-x-2">
+                                    <i data-lucide="navigation" class="w-4 h-4"></i>
+                                    <span>นำทางด้วย Google Maps</span>
+                                </a>
+                            </div>
                         </div>
                     </article>
                 `;
@@ -1246,82 +1273,14 @@
                 showToast("ยกเลิกการเช็กอินจุดนี้แล้ว");
             } else {
                 visitedPlaces[placeId] = true;
-                showToast("บันทึก: ถึงจุดหมายนี้แล้ว!");
+                showToast("บันทึก: เช็กอินจุดหมายนี้แล้ว!");
             }
             localStorage.setItem('forza_visited_places', JSON.stringify(visitedPlaces));
             renderPlacesList(tripData.find(d => d.day === currentDay));
         }
 
         // ==========================================
-        // 6. LIGHTBOX & GALLERY MODAL LOGIC
-        // ==========================================
-        function findPlaceById(placeId) {
-            for (const day of tripData) {
-                const found = day.places.find(p => p.id === placeId);
-                if (found) return { place: found, day };
-            }
-            return null;
-        }
-
-        function openLightbox(placeId) {
-            const res = findPlaceById(placeId);
-            if (!res) return;
-            const { place, day } = res;
-            const meta = getCategoryMeta(place.cat);
-
-            document.getElementById('lightbox-img').src = place.image;
-            document.getElementById('lightbox-badge').textContent = `Day ${day.day} (${day.date}) • ${meta.label}`;
-            document.getElementById('lightbox-time').textContent = place.timeKm;
-            document.getElementById('lightbox-title').textContent = place.name;
-            document.getElementById('lightbox-caption').textContent = place.caption || "";
-            document.getElementById('lightbox-tip').textContent = place.tip;
-            document.getElementById('lightbox-maps-btn').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.query)}`;
-
-            document.getElementById('lightbox-modal').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeLightbox() {
-            document.getElementById('lightbox-modal').classList.add('hidden');
-        }
-
-        function openGalleryModal() {
-            const grid = document.getElementById('gallery-grid');
-            const scenicStops = [];
-            tripData.forEach(d => {
-                d.places.forEach(p => {
-                    if (p.cat === 'attraction' || p.cat === 'stay') {
-                        scenicStops.push({ place: p, day: d });
-                    }
-                });
-            });
-
-            grid.innerHTML = scenicStops.map(({ place, day }) => `
-                <div onclick="closeGalleryModal(); openLightbox('${place.id}')" class="group rounded-xl overflow-hidden bg-slate-950 border border-slate-800 hover:border-orange-500/60 cursor-pointer transition shadow">
-                    <div class="relative aspect-video overflow-hidden">
-                        <img src="${place.image}" alt="${place.name}" loading="lazy" onerror="handleImgError(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
-                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-orange-500/90 text-white text-[10px] font-bold">
-                            Day ${day.day} • ${day.date}
-                        </span>
-                    </div>
-                    <div class="p-3">
-                        <h4 class="font-bold text-xs sm:text-sm text-white line-clamp-1">${place.name}</h4>
-                        <p class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">${place.caption}</p>
-                    </div>
-                </div>
-            `).join('');
-
-            document.getElementById('gallery-modal').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeGalleryModal() {
-            document.getElementById('gallery-modal').classList.add('hidden');
-        }
-
-        // ==========================================
-        // 7. CHECKLIST MODAL LOGIC
+        // 5. CHECKLIST MODAL LOGIC
         // ==========================================
         function toggleChecklistModal() {
             document.getElementById('checklist-modal').classList.toggle('hidden');
@@ -1347,7 +1306,7 @@
                         }">
                             ${isChecked ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
                         </div>
-                        <span class="text-xs sm:text-sm leading-relaxed ${isChecked ? 'line-through' : ''}">${item.text}</span>
+                        <span class="font-body text-xs sm:text-sm leading-relaxed ${isChecked ? 'line-through' : ''}">${item.text}</span>
                     </label>
                 `;
             }).join('');
