@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FORZA 350 TOURING GUIDE: กระบี่ – น่าน – เชียงราย (4 – 13 ธ.ค.)</title>
+    <title>FORZA 350 TOURING GUIDE: คู่มือนำทาง 2 เส้นทางทัวร์ริ่ง (4 – 13 ธ.ค.)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Prompt & Sarabun -->
@@ -69,19 +69,19 @@
 </head>
 <body class="min-h-screen pb-24 selection:bg-orange-500 selection:text-white">
 
-    <!-- 1. Top Sticky Header (Original Compact Layout with Checklist Button Only) -->
+    <!-- 1. Top Sticky Header with Route Switcher & Checklist Button -->
     <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
-        <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+        <div class="max-w-2xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-2">
             <div class="flex items-center space-x-3">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-500 flex items-center justify-center shadow-lg shadow-orange-500/20 flex-shrink-0">
                     <i data-lucide="bike" class="w-5 h-5 text-white"></i>
                 </div>
                 <div>
                     <h1 class="font-bold text-sm sm:text-base text-white tracking-wide leading-tight">
-                        FORZA 350 TOURING GUIDE
+                        FORZA 350 TOURING
                     </h1>
-                    <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
-                        เหนือคลอง (กระบี่) – น่าน – เชียงราย (4 – 13 ธ.ค.)
+                    <p id="header-subtitle" class="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+                        กระบี่ – น่าน – เชียงราย (4 – 13 ธ.ค.)
                     </p>
                 </div>
             </div>
@@ -94,9 +94,23 @@
             </button>
         </div>
 
+        <!-- Route Switcher Pill Menu (Route A vs Route B) -->
+        <div class="max-w-2xl mx-auto px-4 pb-2">
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-900 border border-slate-800">
+                <button id="btn-route-nan" onclick="selectRoute('nan')" class="py-2 px-2.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center space-x-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow">
+                    <i data-lucide="mountain" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                    <span class="truncate">เส้นทาง A: น่าน – เชียงราย</span>
+                </button>
+                <button id="btn-route-kan" onclick="selectRoute('kan')" class="py-2 px-2.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center space-x-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60">
+                    <i data-lucide="map-pinned" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                    <span class="truncate">เส้นทาง B: กาญฯ – ลำปาง – เชียงราย</span>
+                </button>
+            </div>
+        </div>
+
         <!-- 2. Horizontal Day Selector (Day 1 - Day 10) -->
-        <div class="max-w-2xl mx-auto px-2 pb-2.5 pt-1">
-            <div id="day-tabs" class="flex space-x-2 overflow-x-auto no-scrollbar px-2 py-1">
+        <div class="max-w-2xl mx-auto px-2 pb-2.5">
+            <div id="day-tabs" class="flex space-x-2 overflow-x-auto no-scrollbar px-2 py-0.5">
                 <!-- Populated by JS -->
             </div>
         </div>
@@ -170,7 +184,7 @@
         </section>
 
         <!-- 4. Category Filter Pills -->
-        <section class="sticky top-[112px] z-30 bg-slate-950/95 backdrop-blur py-2 -mx-4 px-4 border-b border-slate-800/60">
+        <section class="sticky top-[154px] z-30 bg-slate-950/95 backdrop-blur py-2 -mx-4 px-4 border-b border-slate-800/60">
             <div id="category-filters" class="flex space-x-2 overflow-x-auto no-scrollbar">
                 <button data-cat="all" class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center space-x-1.5 bg-orange-500 text-white shadow">
                     <i data-lucide="layers" class="w-3.5 h-3.5"></i>
@@ -253,7 +267,7 @@
     </div>
 
     <!-- Custom Toast Notification -->
-    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+    <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
         <div class="bg-slate-800 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-xl border border-slate-600 flex items-center space-x-2">
             <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
             <span id="toast-msg">บันทึกสถานะแล้ว</span>
@@ -262,730 +276,1506 @@
 
     <script>
         // ==========================================
-        // 1. COMPLETE 10-DAY ITINERARY DATA
+        // 1. TWO COMPLETE 10-DAY ROUTES DATA
         // Photos included ONLY for 'view', 'food', and 'stay'
         // ==========================================
-        const tripData = [
-            {
-                day: 1,
-                date: "4 ธ.ค.",
-                shortRoute: "กระบี่-ประจวบฯ",
-                fullDate: "วันที่ 4 ธันวาคม",
-                phase: "ช่วงเดินทางขาขึ้น",
-                title: "เหนือคลอง (กระบี่) – ประจวบคีรีขันธ์",
-                distance: "~530 กม.",
-                duration: "~7.5 ชม.",
-                highways: "ทล. 4 (เพชรเกษม) ➔ ทล. 41",
-                highlightTip: "วันแรกยิงยาวขึ้นเหนือตามถนนเพชรเกษม ควรออกเช้าตรู่ 06:00 น. เติมน้ำมันทุก 150–170 กม. และเตรียมชุดกันฝนติดรถไว้เผื่อฝนหลงฤดูช่วงสุราษฎร์ฯ–ชุมพร",
-                originQuery: "อำเภอเหนือคลอง กระบี่",
-                destQuery: "อำเภอเมืองประจวบคีรีขันธ์ ประจวบคีรีขันธ์",
-                waypoints: ["อำเภอพุนพิน สุราษฎร์ธานี", "แยกปฐมพร ชุมพร", "อำเภอทับสะแก ประจวบคีรีขันธ์"],
-                places: [
+        const routesCatalog = {
+            nan: {
+                id: "nan",
+                name: "เส้นทาง A: น่าน – เชียงราย",
+                subtitle: "กระบี่ – น่าน – เชียงราย (4 – 13 ธ.ค.)",
+                days: [
                     {
-                        id: "d1-1",
-                        cat: "fuel",
-                        timeKm: "06:00 น. | กม. 0",
-                        name: "PTT Station ปตท.เหนือคลอง",
-                        location: "อ.เหนือคลอง จ.กระบี่",
-                        query: "PTT Station ปตท.เหนือคลอง กระบี่",
-                        desc: "จุดสตาร์ท เติมน้ำมันแก๊สโซฮอล์ 95 เต็มถัง (11.7 ลิตร) และเช็กลมยางมาตรฐาน Forza 350 (หน้า 29 / หลัง 33–36 psi) ก่อนออกเดินทาง"
+                        day: 1,
+                        date: "4 ธ.ค.",
+                        shortRoute: "กระบี่-ประจวบฯ",
+                        fullDate: "วันที่ 4 ธันวาคม",
+                        phase: "ช่วงเดินทางขาขึ้น",
+                        title: "เหนือคลอง (กระบี่) – ประจวบคีรีขันธ์",
+                        distance: "~530 กม.",
+                        duration: "~7.5 ชม.",
+                        highways: "ทล. 4 (เพชรเกษม) ➔ ทล. 41",
+                        highlightTip: "วันแรกยิงยาวขึ้นเหนือตามถนนเพชรเกษม ควรออกเช้าตรู่ 06:00 น. เติมน้ำมันทุก 150–170 กม. และเตรียมชุดกันฝนติดรถไว้เผื่อฝนหลงฤดูช่วงสุราษฎร์ฯ–ชุมพร",
+                        originQuery: "อำเภอเหนือคลอง กระบี่",
+                        destQuery: "อำเภอเมืองประจวบคีรีขันธ์ ประจวบคีรีขันธ์",
+                        waypoints: ["อำเภอพุนพิน สุราษฎร์ธานี", "แยกปฐมพร ชุมพร", "อ่าวมะนาว ประจวบคีรีขันธ์"],
+                        places: [
+                            {
+                                id: "nan-d1-1",
+                                cat: "fuel",
+                                timeKm: "06:00 น. | กม. 0",
+                                name: "PTT Station ปตท.เหนือคลอง",
+                                location: "อ.เหนือคลอง จ.กระบี่",
+                                query: "PTT Station ปตท.เหนือคลอง กระบี่",
+                                desc: "จุดสตาร์ท เติมน้ำมันแก๊สโซฮอล์ 95 เต็มถัง (11.7 ลิตร) และเช็กลมยางมาตรฐาน Forza 350 (หน้า 29 / หลัง 33–36 psi) ก่อนออกเดินทาง"
+                            },
+                            {
+                                id: "nan-d1-2",
+                                cat: "fuel",
+                                timeKm: "08:00 น. | กม. 150",
+                                name: "PTT Station ปตท.พุนพิน",
+                                location: "อ.พุนพิน จ.สุราษฎร์ธานี",
+                                query: "PTT Station ปตท.พุนพิน สุราษฎร์ธานี",
+                                desc: "จุดพักยืดเส้นจุดแรกหลังผ่านช่วงพนม–ทับปุด แวะเข้าห้องน้ำและจิบกาแฟก่อนยิงยาวเข้าเขตจังหวัดชุมพร"
+                            },
+                            {
+                                id: "nan-d1-3",
+                                cat: "fuel",
+                                timeKm: "10:30 น. | กม. 320",
+                                name: "PTT Station ปตท.ขุนกระทิง ชุมพร",
+                                location: "แยกปฐมพร อ.เมือง จ.ชุมพร",
+                                query: "PTT Station ปตท.ขุนกระทิง 1 ชุมพร",
+                                desc: "เติมน้ำมันเต็มถังครั้งที่ 1 บริเวณแยกปฐมพร และพักทานมื้อเที่ยงอาหารปักษ์ใต้ก่อนตัดเข้าทางหลวงหมายเลข 4"
+                            },
+                            {
+                                id: "nan-d1-4",
+                                cat: "view",
+                                timeKm: "15:30 น. | กม. 526",
+                                name: "อ่าวมะนาว ประจวบฯ",
+                                location: "กองบิน 5 อ.เมือง จ.ประจวบคีรีขันธ์",
+                                query: "อ่าวมะนาว ประจวบคีรีขันธ์",
+                                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
+                                desc: "ขี่รับลมชมวิวชายหาดโค้งอ่าวมะนาวและเขาล้อมหมวก ถ่ายรูปคู่กับรถช่วงแสงเย็นก่อนเข้าตัวเมือง"
+                            },
+                            {
+                                id: "nan-d1-5",
+                                cat: "food",
+                                timeKm: "18:00 น. | มื้อเย็น",
+                                name: "ร้านอาหารทะเลอ่าวประจวบ",
+                                location: "ริมอ่าวประจวบ อ.เมือง จ.ประจวบคีรีขันธ์",
+                                query: "ร้านอาหารเพลินสมุทร ประจวบคีรีขันธ์",
+                                image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ปลากะพงทอดน้ำปลา หมึกแดดเดียว ต้มยำทะเลน้ำใส เติมพลังมื้อเย็นริมอ่าวประจวบฯ"
+                            },
+                            {
+                                id: "nan-d1-6",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 530",
+                                name: "ที่พักอ่าวประจวบคีรีขันธ์",
+                                location: "อ.เมือง จ.ประจวบคีรีขันธ์",
+                                query: "โรงแรมประจวบแกรนด์ ประจวบคีรีขันธ์",
+                                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนค้างคืนแรก เลือกที่พักที่มีที่จอดรถปลอดภัย และเติมน้ำมันเต็มถังเตรียมไว้สำหรับออกเดินทางเช้าวันรุ่งขึ้น"
+                            }
+                        ]
                     },
                     {
-                        id: "d1-2",
-                        cat: "fuel",
-                        timeKm: "08:00 น. | กม. 150",
-                        name: "PTT Station ปตท.พุนพิน",
-                        location: "อ.พุนพิน จ.สุราษฎร์ธานี",
-                        query: "PTT Station ปตท.พุนพิน สุราษฎร์ธานี",
-                        desc: "จุดพักยืดเส้นจุดแรกหลังผ่านช่วงพนม–ทับปุด แวะเข้าห้องน้ำและจิบกาแฟก่อนยิงยาวเข้าเขตจังหวัดชุมพร"
+                        day: 2,
+                        date: "5 ธ.ค.",
+                        shortRoute: "ประจวบฯ-พิษณุโลก",
+                        fullDate: "วันที่ 5 ธันวาคม",
+                        phase: "ช่วงเดินทางขาขึ้น (ยิงยาว)",
+                        title: "ประจวบคีรีขันธ์ – พิษณุโลก",
+                        distance: "~660 กม.",
+                        duration: "~9 ชม.",
+                        highways: "ทล. 4 ➔ ทล. 321 ➔ ทล. 340 ➔ ทล. 32 ➔ ทล. 117",
+                        highlightTip: "วันที่ขี่ระยะทางไกลที่สุด (660 กม.) ใช้เส้นทางเลี่ยงเมืองนครปฐม–สุพรรณบุรี เพื่อหลบรถติด กทม. ระวังกล้องตรวจจับความเร็วบนสายเอเชียและ ทล. 117",
+                        originQuery: "อำเภอเมืองประจวบคีรีขันธ์ ประจวบคีรีขันธ์",
+                        destQuery: "อำเภอเมืองพิษณุโลก พิษณุโลก",
+                        waypoints: ["อำเภอชะอำ เพชรบุรี", "อำเภอกำแพงแสน นครปฐม", "อำเภอเมืองสุพรรณบุรี", "อำเภอมโนรมย์ ชัยนาท"],
+                        places: [
+                            {
+                                id: "nan-d2-1",
+                                cat: "fuel",
+                                timeKm: "08:00 น. | กม. 155",
+                                name: "ปตท.ลุงเท่ง ชะอำ",
+                                location: "อ.ชะอำ จ.เพชรบุรี",
+                                query: "ปั๊ม ปตท. ลุงเท่ง ชะอำ เพชรบุรี",
+                                desc: "แวะพักทานมื้อเช้าและเติมน้ำมัน ก่อนตัดเข้าเส้นทางเลี่ยงเมืองราชบุรี–นครปฐม (ทล. 321) เพื่อหลีกเลี่ยงการจราจรในกรุงเทพฯ"
+                            },
+                            {
+                                id: "nan-d2-2",
+                                cat: "fuel",
+                                timeKm: "10:15 น. | กม. 310",
+                                name: "ปตท.กำแพงแสน",
+                                location: "อ.กำแพงแสน จ.นครปฐม",
+                                query: "PTT Station ปตท.กำแพงแสน นครปฐม",
+                                desc: "เติมน้ำมันเต็มถังและพักยืดขา บนเส้นทางมุ่งหน้าสู่จังหวัดสุพรรณบุรี"
+                            },
+                            {
+                                id: "nan-d2-3",
+                                cat: "fuel",
+                                timeKm: "11:45 น. | กม. 400",
+                                name: "ปตท.สุพรรณบุรี",
+                                location: "อ.เมือง จ.สุพรรณบุรี",
+                                query: "PTT Station ปตท.สุพรรณบุรี",
+                                desc: "แวะพักมื้อเที่ยงและเข้าห้องน้ำ บนทางหลวงหมายเลข 340 ถนน 4 เลนวิ่งทำความเร็วเดินทาง 100–110 กม./ชม. ได้ต่อเนื่อง"
+                            },
+                            {
+                                id: "nan-d2-4",
+                                cat: "fuel",
+                                timeKm: "13:30 น. | กม. 510",
+                                name: "ปตท.เอเชีย-มโนรมย์ ชัยนาท",
+                                location: "อ.มโนรมย์ จ.ชัยนาท",
+                                query: "PTT Station ปตท.เอเชีย-มโนรมย์ ชัยนาท",
+                                desc: "เชื่อมเข้าสู่สายเอเชีย (ทล. 32) แวะเติมน้ำมันเต็มถังและพักดื่มกาแฟก่อนเข้านครสวรรค์แล้วเลี้ยวเข้า ทล. 117 สู่พิษณุโลก"
+                            },
+                            {
+                                id: "nan-d2-5",
+                                cat: "view",
+                                timeKm: "16:30 น. | กม. 658",
+                                name: "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร (วัดใหญ่) พิษณุโลก",
+                                location: "อ.เมือง จ.พิษณุโลก",
+                                query: "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร พิษณุโลก",
+                                image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะสักการะพระพุทธชินราช เอาฤกษ์เอาชัยก่อนเดินทางขึ้นสู่เส้นทางภูเขาภาคเหนือในวันพรุ่งนี้"
+                            },
+                            {
+                                id: "nan-d2-6",
+                                cat: "food",
+                                timeKm: "18:00 น. | มื้อเย็น",
+                                name: "ร้านก๋วยเตี๋ยวห้อยขาริมน่าน",
+                                location: "อ.เมือง จ.พิษณุโลก",
+                                query: "ก๋วยเตี๋ยวห้อยขาริมน่าน พิษณุโลก",
+                                image: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ก๋วยเตี๋ยวต้มยำสุโขทัย ผัดไทย และของทานเล่นริมแม่น้ำน่าน ใกล้วัดใหญ่"
+                            },
+                            {
+                                id: "nan-d2-7",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 660",
+                                name: "ที่พักตัวเมืองพิษณุโลก",
+                                location: "อ.เมือง จ.พิษณุโลก",
+                                query: "โรงแรมในตัวเมืองพิษณุโลก",
+                                image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนให้เต็มที่หลังขี่ระยะไกล 660 กม. พรุ่งนี้เช้าควรเช็กลมยางและระบบเบรกก่อนขึ้นเขาเข้าจังหวัดน่าน"
+                            }
+                        ]
                     },
                     {
-                        id: "d1-3",
-                        cat: "fuel",
-                        timeKm: "10:30 น. | กม. 320",
-                        name: "PTT Station ปตท.ขุนกระทิง ชุมพร",
-                        location: "แยกปฐมพร อ.เมือง จ.ชุมพร",
-                        query: "PTT Station ปตท.ขุนกระทิง 1 ชุมพร",
-                        desc: "เติมน้ำมันเต็มถังครั้งที่ 1 บริเวณแยกปฐมพร และพักทานมื้อเที่ยงอาหารปักษ์ใต้ก่อนตัดเข้าทางหลวงหมายเลข 4"
+                        day: 3,
+                        date: "6 ธ.ค.",
+                        shortRoute: "พิษณุโลก-บ่อเกลือ",
+                        fullDate: "วันที่ 6 ธันวาคม",
+                        phase: "เข้าสู่เมืองน่าน & โค้งภูเขา",
+                        title: "พิษณุโลก – น่าน – บ่อเกลือ",
+                        distance: "~430 กม.",
+                        duration: "~6.5 ชม.",
+                        highways: "ทล. 11 ➔ ทล. 101 ➔ ทล. 1169 ➔ ทล. 1081",
+                        highlightTip: "เริ่มเข้าสู่เส้นทางโค้งภูเขาช่วงเขาพลึงและถนนสันติสุข–บ่อเกลือ เปิดระบบ HSTC (Traction Control) ไว้เสมอ และเตรียมเสื้อกันหนาวสำหรับบ่อเกลือ",
+                        originQuery: "อำเภอเมืองพิษณุโลก พิษณุโลก",
+                        destQuery: "อำเภอบ่อเกลือ น่าน",
+                        waypoints: ["อำเภอเมืองอุตรดิตถ์", "อำเภอเมืองแพร่", "โค้งหมายเลข 3 สันติสุข น่าน"],
+                        places: [
+                            {
+                                id: "nan-d3-1",
+                                cat: "fuel",
+                                timeKm: "08:00 น. | กม. 110",
+                                name: "ปตท.อุตรดิตถ์",
+                                location: "อ.เมือง จ.อุตรดิตถ์",
+                                query: "PTT Station ปตท.อุตรดิตถ์",
+                                desc: "แวะพักยืดเส้นก่อนขึ้นเขาพลึงเข้าสู่จังหวัดแพร่ ระวังโค้งลงเขาพลึงที่มีรถบรรทุกใช้ความเร็วต่ำ"
+                            },
+                            {
+                                id: "nan-d3-2",
+                                cat: "fuel",
+                                timeKm: "09:45 น. | กม. 215",
+                                name: "ปตท.แพร่",
+                                location: "อ.เมือง จ.แพร่",
+                                query: "PTT Station ปตท.แพร่",
+                                desc: "เติมน้ำมันเต็มถังและพักดื่มกาแฟ ก่อนวิ่งต่อบน ทล. 101 ผ่านอำเภอร้องกวาง–เวียงสา เข้าสู่ตัวเมืองน่าน"
+                            },
+                            {
+                                id: "nan-d3-3",
+                                cat: "view",
+                                timeKm: "14:15 น. | กม. 385",
+                                name: "โค้งหมายเลข 3 ถนนสันติสุข-บ่อเกลือ",
+                                location: "ทล. 1081 อ.สันติสุข จ.น่าน",
+                                query: "โค้งหมายเลข 3 น่าน",
+                                image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
+                                desc: "จุดถ่ายรูปโค้งเลข 3 ยอดนิยมของนักบิดทัวร์ริ่ง ระวังรถที่จอดแวะถ่ายรูปริมทางและใช้แตรให้สัญญาณในโค้งอับสายตา"
+                            },
+                            {
+                                id: "nan-d3-4",
+                                cat: "view",
+                                timeKm: "15:15 น. | กม. 428",
+                                name: "บ่อเกลือสินเธาว์ภูเขา",
+                                location: "อ.บ่อเกลือ จ.น่าน",
+                                query: "บ่อเกลือสินเธาว์ภูเขา น่าน",
+                                image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80",
+                                desc: "ชมบ่อเกลือโบราณบนภูเขาแห่งเดียวในโลก สัมผัสวิถีการต้มเกลือสินเธาว์และอากาศเย็นสบายกลางหุบเขา"
+                            },
+                            {
+                                id: "nan-d3-5",
+                                cat: "food",
+                                timeKm: "18:00 น. | มื้อเย็น",
+                                name: "ร้านอาหารพื้นเมืองบ่อเกลือ",
+                                location: "อ.บ่อเกลือ จ.น่าน",
+                                query: "ร้านอาหารหัวสะพาน บ่อเกลือ น่าน",
+                                image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ไก่ทอดมะแขว่น เห็ดหอมทอดซีอิ๊ว ยำผักกูด และต้มยำปลาแม่น้ำว้า"
+                            },
+                            {
+                                id: "nan-d3-6",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 430",
+                                name: "ที่พักริมน้ำว้า บ่อเกลือ",
+                                location: "อ.บ่อเกลือ จ.น่าน",
+                                query: "บ่อเกลือวิว รีสอร์ท น่าน",
+                                image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนริมลำธารท่ามกลางสายหมอก กลางคืนอุณหภูมิลดลงถึง 12–15 องศาเซลเซียส"
+                            }
+                        ]
                     },
                     {
-                        id: "d1-4",
-                        cat: "fuel",
-                        timeKm: "14:00 น. | กม. 485",
-                        name: "PTT Station ปตท.ทับสะแก",
-                        location: "อ.ทับสะแก จ.ประจวบคีรีขันธ์",
-                        query: "PTT Station ปตท.ตรงตวง ทับสะแก ประจวบคีรีขันธ์",
-                        desc: "แวะพักคลายร้อนและดื่มน้ำเย็นๆ ช่วงบ่ายริมถนนเพชรเกษมฝั่งขาขึ้น ก่อนเข้าตัวเมืองประจวบคีรีขันธ์"
+                        day: 4,
+                        date: "7 ธ.ค.",
+                        shortRoute: "บ่อเกลือ-ภูชี้ฟ้า",
+                        fullDate: "วันที่ 7 ธันวาคม",
+                        phase: "โค้งไฮไลต์ น่าน ➔ เชียงราย",
+                        title: "บ่อเกลือ – ดอยภูคา – ภูชี้ฟ้า",
+                        distance: "~235 กม.",
+                        duration: "~5 ชม.",
+                        highways: "ทล. 1256 (ดอยภูคา) ➔ ทล. 1148 ➔ ทล. 1093",
+                        highlightTip: "ไฮไลต์เส้นทางโค้งระดับประเทศ! ขาลงดอยภูคาไป อ.ปัว ห้ามกำเบรกแช่ยาว ให้กดเบรกหน้า-หลังสลับเป็นจังหวะป้องกันเบรกเฟด และขึ้นภูชี้ฟ้าก่อน 16:30 น.",
+                        originQuery: "อำเภอบ่อเกลือ น่าน",
+                        destQuery: "อุทยานแห่งชาติภูชี้ฟ้า เชียงราย",
+                        waypoints: ["จุดชมวิวดอยภูคา 1715", "อำเภอปัว น่าน", "อำเภอสองแคว น่าน", "อำเภอเทิง เชียงราย"],
+                        places: [
+                            {
+                                id: "nan-d4-1",
+                                cat: "view",
+                                timeKm: "08:30 น. | กม. 22",
+                                name: "ถนนลอยฟ้า 1256 จุดชมวิวดอยภูคา 1715",
+                                location: "อุทยานแห่งชาติดอยภูคา จ.น่าน",
+                                query: "จุดชมวิวดอยภูคา 1715 น่าน",
+                                image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
+                                desc: "จุดสูงสุดของเส้นทาง ทล. 1256 ที่ความสูง 1,715 เมตรจากระดับน้ำทะเล พักเครื่องยนต์และชมทะเลหมอกยามเช้า"
+                            },
+                            {
+                                id: "nan-d4-2",
+                                cat: "fuel",
+                                timeKm: "09:45 น. | กม. 48",
+                                name: "ปตท.ปัว (เติมเต็มถังก่อนเข้า 1148)",
+                                location: "อ.ปัว จ.น่าน",
+                                query: "PTT Station ปตท.ปัว น่าน",
+                                desc: "จุดเติมน้ำมันสำคัญ! ต้องเติมให้เต็มถังก่อนเข้าสู่ ทล. 1148 เพราะช่วงข้ามเขาไปเชียงคำจะไม่มีปั๊มขนาดใหญ่"
+                            },
+                            {
+                                id: "nan-d4-3",
+                                cat: "food",
+                                timeKm: "10:15 น. | กม. 50",
+                                name: "ร้านข้าวซอยไทลื้อ ปัว",
+                                location: "อ.ปัว จ.น่าน",
+                                query: "กาแฟไทลื้อ ปัว น่าน",
+                                image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ข้าวซอยไทลื้อ น้ำเงี้ยว และกาแฟดริปชมวิวทุ่งนาหลังลงจากดอยภูคา"
+                            },
+                            {
+                                id: "nan-d4-4",
+                                cat: "view",
+                                timeKm: "12:15 น. | กม. 115",
+                                name: "เส้นทางลอยฟ้า ทล. 1148 สองแคว-เชียงคำ",
+                                location: "ท่าวังผา - สองแคว - เชียงคำ จ.น่าน",
+                                query: "ทางหลวงแผ่นดินหมายเลข 1148 น่าน",
+                                image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+                                desc: "เส้นทางขี่มอเตอร์ไซค์ยอดนิยมอันดับต้นๆ ของไทย โค้งกว้างรับความเร็วได้ดี วิวสันเขาสวยงามตลอดแนว"
+                            },
+                            {
+                                id: "nan-d4-5",
+                                cat: "fuel",
+                                timeKm: "14:30 น. | กม. 185",
+                                name: "ปตท.เทิง",
+                                location: "อ.เทิง จ.เชียงราย",
+                                query: "PTT Station ปตท.เทิง เชียงราย",
+                                desc: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนขึ้นภูชี้ฟ้า (ทางขึ้นช่วง 20 กม. สุดท้ายบน ทล. 1093 ชันและโค้งพับผ้าหลายจุด)"
+                            },
+                            {
+                                id: "nan-d4-6",
+                                cat: "view",
+                                timeKm: "15:45 น. | กม. 233",
+                                name: "อุทยานแห่งชาติภูชี้ฟ้า",
+                                location: "อ.เทิง จ.เชียงราย",
+                                query: "อุทยานแห่งชาติภูชี้ฟ้า เชียงราย",
+                                image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+                                desc: "ชมวิวทิวเขาฝั่งลาวและแสงเย็นบนยอดดอยก่อนเข้าที่พัก"
+                            },
+                            {
+                                id: "nan-d4-7",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 235",
+                                name: "ที่พักโฮมสเตย์ภูชี้ฟ้า",
+                                location: "อ.เทิง จ.เชียงราย",
+                                query: "ที่พักภูชี้ฟ้า เชียงราย",
+                                image: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=80",
+                                desc: "ควรขึ้นถึงที่พักก่อน 16:30 น. เพื่อหลีกเลี่ยงหมอกลงจัดและความมืด จอดรถ Forza 350 หันหน้ารถขึ้นเนินเสมอ"
+                            }
+                        ]
                     },
                     {
-                        id: "d1-5",
-                        cat: "view",
-                        timeKm: "15:30 น. | กม. 528",
-                        name: "อ่าวประจวบคีรีขันธ์",
-                        location: "อ.เมือง จ.ประจวบคีรีขันธ์",
-                        query: "อ่าวประจวบคีรีขันธ์ ประจวบคีรีขันธ์",
-                        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
-                        desc: "ขี่รับลมชมวิวชายหาดโค้งอ่าวประจวบ ถ่ายรูปคู่กับรถช่วงแสงเย็น และเดินเล่นบรรยากาศริมทะเล"
+                        day: 5,
+                        date: "8 ธ.ค.",
+                        shortRoute: "ภูชี้ฟ้า-ดอยแม่สลอง",
+                        fullDate: "วันที่ 8 ธันวาคม",
+                        phase: "เที่ยวเชียงราย & ดอยแม่สลอง",
+                        title: "ภูชี้ฟ้า – ตัวเมืองเชียงราย – ดอยแม่สลอง",
+                        distance: "~160 กม.",
+                        duration: "~3.5 ชม.",
+                        highways: "ทล. 1093 ➔ ทล. 1020 ➔ ทล. 1130",
+                        highlightTip: "ตื่นเช้ามืดชมทะเลหมอกยอดภูชี้ฟ้า จากนั้นลงเข้าตัวเมืองเชียงราย เติมน้ำมันเต็มถังในเมืองก่อนไต่ขึ้นดอยแม่สลองช่วงบ่าย",
+                        originQuery: "อุทยานแห่งชาติภูชี้ฟ้า เชียงราย",
+                        destQuery: "ดอยแม่สลอง เชียงราย",
+                        waypoints: ["วัดร่องขุ่น เชียงราย", "อำเภอเมืองเชียงราย เชียงราย", "ไร่ชา 101 ดอยแม่สลอง"],
+                        places: [
+                            {
+                                id: "nan-d5-1",
+                                cat: "view",
+                                timeKm: "05:30 น. | กม. 2",
+                                name: "จุดชมวิวทะเลหมอกภูชี้ฟ้า",
+                                location: "อ.เทิง จ.เชียงราย",
+                                query: "ภูชี้ฟ้า เชียงราย",
+                                image: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=80",
+                                desc: "เดินเท้าขึ้นยอดภูชี้ฟ้าชมแสงแรกและทะเลหมอกสุดอลังการ เตรียมไฟฉายและเสื้อกันหนาวจัดเต็ม (อุณหภูมิประมาณ 10–13°C)"
+                            },
+                            {
+                                id: "nan-d5-2",
+                                cat: "view",
+                                timeKm: "10:30 น. | กม. 95",
+                                name: "วัดร่องขุ่น เชียงราย",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "วัดร่องขุ่น เชียงราย",
+                                image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80",
+                                desc: "ลงจากภูชี้ฟ้าเข้าสู่ตัวเมืองเชียงราย แวะชมความวิจิตรตระการตาของพุทธศิลป์สีขาวระดับโลก"
+                            },
+                            {
+                                id: "nan-d5-3",
+                                cat: "food",
+                                timeKm: "12:00 น. | กม. 108",
+                                name: "ร้านอาหารเหนือตัวเมืองเชียงราย",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "ข้าวซอยพอใจ เชียงราย",
+                                image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ข้าวซอยไก่ ขนมจีนน้ำเงี้ยว ไส้อั่ว และอย่าลืมเติมน้ำมันให้เต็มถังในเมืองเชียงรายก่อนขึ้นดอยแม่สลอง"
+                            },
+                            {
+                                id: "nan-d5-4",
+                                cat: "view",
+                                timeKm: "15:00 น. | กม. 156",
+                                name: "ไร่ชา 101 ดอยแม่สลอง",
+                                location: "อ.แม่ฟ้าหลวง จ.เชียงราย",
+                                query: "ไร่ชา 101 ดอยแม่สลอง เชียงราย",
+                                image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
+                                desc: "ชมไร่ชาขั้นบันไดบนดอยแม่สลอง ถ่ายรูปคู่กับรถทัวร์ริ่งท่ามกลางทิวเขาและจิบชาอู่หลงร้อนๆ"
+                            },
+                            {
+                                id: "nan-d5-5",
+                                cat: "food",
+                                timeKm: "17:30 น. | มื้อเย็น",
+                                name: "ร้านขาหมูหมั่นโถว ดอยแม่สลอง",
+                                location: "หมู่บ้านสันติคีรี ดอยแม่สลอง จ.เชียงราย",
+                                query: "ร้านอาหารอิ่มโภชนา ดอยแม่สลอง เชียงราย",
+                                image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ขาหมูยูนนานหมั่นโถวร้อนๆ ยำยอดใบชาสด และซุปไก่ดำตุ๋นยาจีนคลายหนาว"
+                            },
+                            {
+                                id: "nan-d5-6",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 160",
+                                name: "ที่พักดอยแม่สลอง (หมู่บ้านสันติคีรี)",
+                                location: "ดอยแม่สลอง จ.เชียงราย",
+                                query: "ที่พักดอยแม่สลอง เชียงราย",
+                                image: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนท่ามกลางไร่ชาและอากาศหนาวเย็นบนดอยแม่สลอง"
+                            }
+                        ]
                     },
                     {
-                        id: "d1-6",
-                        cat: "food",
-                        timeKm: "18:00 น. | มื้อเย็น",
-                        name: "ร้านอาหารทะเลอ่าวประจวบ",
-                        location: "ริมอ่าวประจวบ อ.เมือง จ.ประจวบคีรีขันธ์",
-                        query: "ร้านอาหารเพลินสมุทร ประจวบคีรีขันธ์",
-                        image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80",
-                        desc: "เมนูแนะนำ: ปลากะพงทอดน้ำปลา หมึกแดดเดียว ต้มยำทะเลน้ำใส เติมพลังมื้อเย็นริมอ่าวประจวบฯ"
+                        day: 6,
+                        date: "9 ธ.ค.",
+                        shortRoute: "พักผ่อน & เช็กระยะ",
+                        fullDate: "วันที่ 9 ธันวาคม",
+                        phase: "วันพักผ่อน & เซอร์วิสรถ",
+                        title: "เก็บตกเชียงราย – พักผ่อน & เช็กระยะ",
+                        distance: "~100 กม.",
+                        duration: "~2.5 ชม.",
+                        highways: "ทล. 1130 ➔ ทล. 1 (พหลโยธิน)",
+                        highlightTip: "วันขี่สบายๆ ระยะทางสั้นเพื่อพักฟื้นร่างกาย และนำ Forza 350 เข้าศูนย์บริการฮอนด้าในตัวเมืองเชียงรายเพื่อเปลี่ยนถ่ายน้ำมันเครื่องและเช็กผ้าเบรกก่อนขาล่องกลับ",
+                        originQuery: "ดอยแม่สลอง เชียงราย",
+                        destQuery: "อำเภอเมืองเชียงราย เชียงราย",
+                        waypoints: ["ไร่ชาฉุยฟง เชียงราย", "พิพิธภัณฑ์บ้านดำ เชียงราย", "วัดร่องเสือเต้น เชียงราย"],
+                        places: [
+                            {
+                                id: "nan-d6-1",
+                                cat: "view",
+                                timeKm: "09:30 น. | กม. 30",
+                                name: "ไร่ชาฉุยฟง แม่จัน",
+                                location: "อ.แม่จัน จ.เชียงราย",
+                                query: "ไร่ชาฉุยฟง เชียงราย",
+                                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+                                desc: "ลงจากดอยแม่สลองแวะถ่ายรูปกับไร่ชาโค้งขั้นบันได จิบชาเขียวและทานเค้กชาเขียวสูตรขึ้นชื่อ"
+                            },
+                            {
+                                id: "nan-d6-2",
+                                cat: "view",
+                                timeKm: "11:15 น. | กม. 58",
+                                name: "พิพิธภัณฑ์บ้านดำ",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "พิพิธภัณฑ์บ้านดำ เชียงราย",
+                                image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+                                desc: "ชมกลุ่มเรือนศิลปะล้านนาสีดำและผลงานศิลปะของ อ.ถวัลย์ ดัชนี ท่ามกลางบรรยากาศร่มรื่น"
+                            },
+                            {
+                                id: "nan-d6-3",
+                                cat: "view",
+                                timeKm: "13:30 น. | กม. 70",
+                                name: "วัดร่องเสือเต้น",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "วัดร่องเสือเต้น เชียงราย",
+                                image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80",
+                                desc: "ชมวิหารสีน้ำเงินตัดทองสุดวิจิตร และชิมไอศกรีมอัญชันกะทิสดหน้าวัด"
+                            },
+                            {
+                                id: "nan-d6-4",
+                                cat: "fuel",
+                                timeKm: "15:00 น. | กม. 75",
+                                name: "ศูนย์บริการฮอนด้า เชียงราย (เช็กระยะเปลี่ยนน้ำมันเครื่อง Forza 350)",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "Honda BigWing เชียงราย",
+                                desc: "เปลี่ยนถ่ายน้ำมันเครื่อง ตรวจเช็กความหนาผ้าเบรกหน้า-หลัง และเช็กลมยาง หลังจากขี่ขึ้น-ลงเขามาแล้วกว่า 2,000 กม."
+                            },
+                            {
+                                id: "nan-d6-5",
+                                cat: "food",
+                                timeKm: "18:30 น. | กม. 82",
+                                name: "เชียงรายไนท์บาร์ซาร์",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "เชียงรายไนท์บาร์ซาร์ เชียงราย",
+                                image: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=800&q=80",
+                                desc: "เดินช้อปปิ้งของฝากพื้นเมือง ชมการแสดงแสงสีเสียงหอนาฬิกา และทานอาหารพื้นเมือง/ขันโตก"
+                            },
+                            {
+                                id: "nan-d6-6",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 100",
+                                name: "ที่พักตัวเมืองเชียงราย",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "โรงแรมในตัวเมืองเชียงราย",
+                                image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนเต็มอิ่ม เตรียมพร้อมออกเดินทางขาล่องกลับในวันพรุ่งนี้เช้า"
+                            }
+                        ]
                     },
                     {
-                        id: "d1-7",
-                        cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 530",
-                        name: "ที่พักตัวเมืองประจวบฯ",
-                        location: "อ.เมือง จ.ประจวบคีรีขันธ์",
-                        query: "โรงแรมประจวบแกรนด์ ประจวบคีรีขันธ์",
-                        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
-                        desc: "พักผ่อนค้างคืนแรก เลือกที่พักที่มีที่จอดรถปลอดภัย และเติมน้ำมันเต็มถังเตรียมไว้สำหรับออกเดินทางเช้าวันรุ่งขึ้น"
+                        day: 7,
+                        date: "10 ธ.ค.",
+                        shortRoute: "เชียงราย-นครสวรรค์",
+                        fullDate: "วันที่ 10 ธันวาคม",
+                        phase: "ช่วงเดินทางขาล่องกลับ",
+                        title: "เชียงราย – นครสวรรค์",
+                        distance: "~550 กม.",
+                        duration: "~7.5 ชม.",
+                        highways: "ทล. 1 (พหลโยธิน) ตลอดสาย",
+                        highlightTip: "เริ่มต้นขาล่องกลับใช้ทางหลวงหมายเลข 1 พหลโยธิน 4 เลนตลอดสาย ทำเวลาได้ต่อเนื่อง แวะพักทุกๆ 150–180 กม.",
+                        originQuery: "อำเภอเมืองเชียงราย เชียงราย",
+                        destQuery: "อำเภอเมืองนครสวรรค์ นครสวรรค์",
+                        waypoints: ["กว๊านพะเยา พะเยา", "อำเภอเมืองลำปาง", "อำเภอเมืองตาก", "อำเภอเมืองกำแพงเพชร"],
+                        places: [
+                            {
+                                id: "nan-d7-1",
+                                cat: "view",
+                                timeKm: "08:00 น. | กม. 95",
+                                name: "กว๊านพะเยา",
+                                location: "อ.เมือง จ.พะเยา",
+                                query: "กว๊านพะเยา พะเยา",
+                                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะพักยืดเส้นจุดแรกริมทะเลสาบน้ำจืดที่ใหญ่ที่สุดในภาคเหนือ จิบกาแฟรับลมเย็นยามเช้า"
+                            },
+                            {
+                                id: "nan-d7-2",
+                                cat: "fuel",
+                                timeKm: "10:15 น. | กม. 210",
+                                name: "ปตท.ลำปาง",
+                                location: "อ.เมือง จ.ลำปาง",
+                                query: "PTT Station ปตท.ลำปาง",
+                                desc: "เติมน้ำมันเต็มถังและพักดื่มน้ำ ก่อนยิงยาวลงใต้ผ่านอำเภอเถินเข้าสู่จังหวัดตาก"
+                            },
+                            {
+                                id: "nan-d7-3",
+                                cat: "fuel",
+                                timeKm: "12:45 น. | กม. 390",
+                                name: "ปตท.ตาก",
+                                location: "อ.เมือง จ.ตาก",
+                                query: "PTT Station ปตท.ตาก",
+                                desc: "แวะพักทานมื้อเที่ยงและเติมน้ำมัน ถนนช่วงตาก–กำแพงเพชรเป็นทางตรงยาว 4 เลน ขี่สบาย"
+                            },
+                            {
+                                id: "nan-d7-4",
+                                cat: "fuel",
+                                timeKm: "14:15 น. | กม. 455",
+                                name: "ปตท.กำแพงเพชร",
+                                location: "อ.เมือง จ.กำแพงเพชร",
+                                query: "PTT Station ปตท.กำแพงเพชร",
+                                desc: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนเข้าสู่ตัวเมืองนครสวรรค์"
+                            },
+                            {
+                                id: "nan-d7-5",
+                                cat: "food",
+                                timeKm: "17:30 น. | กม. 548",
+                                name: "ร้านอาหารริมแม่น้ำเจ้าพระยา นครสวรรค์",
+                                location: "อ.เมือง จ.นครสวรรค์",
+                                query: "ร้านอาหารริมแม่น้ำเจ้าพระยา นครสวรรค์",
+                                image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ทอดมันปลากราย ต้มยำปลาคัง และฉู่ฉี่ปลาเนื้ออ่อนสดๆ ริมแม่น้ำเจ้าพระยา"
+                            },
+                            {
+                                id: "nan-d7-6",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 550",
+                                name: "ที่พักตัวเมืองนครสวรรค์",
+                                location: "อ.เมือง จ.นครสวรรค์",
+                                query: "โรงแรมในตัวเมืองนครสวรรค์",
+                                image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนค้างคืนริมแม่น้ำเจ้าพระยา เตรียมมุ่งหน้าลงสู่ชายทะเลชะอำในวันพรุ่งนี้"
+                            }
+                        ]
+                    },
+                    {
+                        day: 8,
+                        date: "11 ธ.ค.",
+                        shortRoute: "นครสวรรค์-ชะอำ",
+                        fullDate: "วันที่ 11 ธันวาคม",
+                        phase: "ล่องใต้สู่ชายทะเล",
+                        title: "นครสวรรค์ – ชะอำ",
+                        distance: "~410 กม.",
+                        duration: "~5.5 ชม.",
+                        highways: "ทล. 32 ➔ ทล. 340 ➔ ทล. 321 ➔ ทล. 4",
+                        highlightTip: "กลับมาใช้เส้นทางเลี่ยงเมืองสุพรรณบุรี–นครปฐม–ราชบุรี เพื่อหลีกเลี่ยงการจราจรติดขัดในกรุงเทพฯ และเข้าสู่บรรยากาศชายทะเลชะอำช่วงบ่าย",
+                        originQuery: "อำเภอเมืองนครสวรรค์ นครสวรรค์",
+                        destQuery: "อำเภอชะอำ เพชรบุรี",
+                        waypoints: ["อำเภอเมืองสุพรรณบุรี", "อำเภอเมืองนครปฐม", "อำเภอเมืองราชบุรี"],
+                        places: [
+                            {
+                                id: "nan-d8-1",
+                                cat: "fuel",
+                                timeKm: "09:15 น. | กม. 155",
+                                name: "ปตท.สุพรรณบุรี",
+                                location: "อ.เมือง จ.สุพรรณบุรี",
+                                query: "PTT Station ปตท.สุพรรณบุรี",
+                                desc: "แวะพักยืดเส้นและเติมน้ำมันบนทางหลวง 340 ฝั่งขาล่องใต้"
+                            },
+                            {
+                                id: "nan-d8-2",
+                                cat: "fuel",
+                                timeKm: "11:00 น. | กม. 245",
+                                name: "ปตท.นครปฐม",
+                                location: "อ.เมือง จ.นครปฐม",
+                                query: "PTT Station ปตท.นครปฐม",
+                                desc: "แวะพักมื้อเที่ยงและเติมน้ำมัน ก่อนตัดเข้าถนนเพชรเกษม (ทล. 4) ผ่านราชบุรี–เพชรบุรี"
+                            },
+                            {
+                                id: "nan-d8-3",
+                                cat: "view",
+                                timeKm: "14:30 น. | กม. 408",
+                                name: "หาดชะอำ เพชรบุรี",
+                                location: "อ.ชะอำ จ.เพชรบุรี",
+                                query: "หาดชะอำ เพชรบุรี",
+                                image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80",
+                                desc: "ปรับโหมดจากอากาศหนาวภาคเหนือกลับมาสู่ลมทะเลอบอุ่น เดินเล่นพักผ่อนริมชายหาดชะอำ"
+                            },
+                            {
+                                id: "nan-d8-4",
+                                cat: "food",
+                                timeKm: "18:00 น. | มื้อเย็น",
+                                name: "ร้านอาหารทะเลสะพานปลาชะอำ",
+                                location: "สะพานปูชัก อ.ชะอำ จ.เพชรบุรี",
+                                query: "สะพานปูชัก ชะอำ เพชรบุรี",
+                                image: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ปูม้านึ่งสดๆ กุ้งเผา หอยเชลล์อบเนยกระเทียม อาหารทะเลสดราคาชาวบ้าน"
+                            },
+                            {
+                                id: "nan-d8-5",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 410",
+                                name: "ที่พักริมหาดชะอำ",
+                                location: "อ.ชะอำ จ.เพชรบุรี",
+                                query: "ที่พักริมหาดชะอำ เพชรบุรี",
+                                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนฟังเสียงคลื่นริมทะเลชะอำ"
+                            }
+                        ]
+                    },
+                    {
+                        day: 9,
+                        date: "12 ธ.ค.",
+                        shortRoute: "ชะอำ-ชุมพร",
+                        fullDate: "วันที่ 12 ธันวาคม",
+                        phase: "ช่วงเดินทางขาล่องกลับ",
+                        title: "ชะอำ – ชุมพร",
+                        distance: "~310 กม.",
+                        duration: "~4.5 ชม.",
+                        highways: "ทล. 4 (เพชรเกษม) ล่องใต้",
+                        highlightTip: "ระยะทางสบายๆ เพียง 310 กม. ออกสายหน่อยได้ แวะเติมน้ำมันที่ประจวบฯ–บางสะพาน และพักผ่อนเต็มที่ริมหาดทุ่งวัวแล่น จ.ชุมพร",
+                        originQuery: "อำเภอชะอำ เพชรบุรี",
+                        destQuery: "หาดทุ่งวัวแล่น ชุมพร",
+                        waypoints: ["อำเภอเมืองประจวบคีรีขันธ์", "อำเภอบางสะพาน ประจวบคีรีขันธ์"],
+                        places: [
+                            {
+                                id: "nan-d9-1",
+                                cat: "fuel",
+                                timeKm: "09:45 น. | กม. 118",
+                                name: "ปตท.ประจวบคีรีขันธ์",
+                                location: "อ.เมือง จ.ประจวบคีรีขันธ์",
+                                query: "PTT Station ปตท.ประจวบคีรีขันธ์",
+                                desc: "แวะพักยืดเส้น จิบกาแฟ และเช็กลมยางก่อนยิงยาวลงสู่ช่วงบางสะพาน"
+                            },
+                            {
+                                id: "nan-d9-2",
+                                cat: "fuel",
+                                timeKm: "11:15 น. | กม. 195",
+                                name: "ปตท.บางสะพาน",
+                                location: "อ.บางสะพาน จ.ประจวบคีรีขันธ์",
+                                query: "PTT Station ปตท.บางสะพาน ประจวบคีรีขันธ์",
+                                desc: "เติมน้ำมันเต็มถังและพักทานมื้อเที่ยงริมทางหลวงหมายเลข 4 ก่อนเข้าเขตจังหวัดชุมพร"
+                            },
+                            {
+                                id: "nan-d9-3",
+                                cat: "view",
+                                timeKm: "14:00 น. | กม. 308",
+                                name: "หาดทุ่งวัวแล่น ชุมพร",
+                                location: "อ.ปะทิว จ.ชุมพร",
+                                query: "หาดทุ่งวัวแล่น ชุมพร",
+                                image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=800&q=80",
+                                desc: "ชายหาดทรายขาวละเอียดที่สวยที่สุดแห่งหนึ่งของชุมพร บรรยากาศเงียบสงบเหมาะกับการพักผ่อนก่อนกลับบ้าน"
+                            },
+                            {
+                                id: "nan-d9-4",
+                                cat: "food",
+                                timeKm: "18:00 น. | มื้อเย็น",
+                                name: "ร้านอาหารทะเลหาดทุ่งวัวแล่น",
+                                location: "อ.ปะทิว จ.ชุมพร",
+                                query: "ร้านอาหารริมหาดทุ่งวัวแล่น ชุมพร",
+                                image: "https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: แกงส้มปลากะพงยอดมะพร้าว ใบเหลียงผัดไข่ และอาหารทะเลสดริมชายหาด"
+                            },
+                            {
+                                id: "nan-d9-5",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 310",
+                                name: "ที่พักหาดทุ่งวัวแล่น",
+                                location: "อ.ปะทิว จ.ชุมพร",
+                                query: "ที่พักหาดทุ่งวัวแล่น ชุมพร",
+                                image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนเก็บแรงให้เต็มที่ พรุ่งนี้ยิงยาวช่วงสุดท้ายกลับกระบี่"
+                            }
+                        ]
+                    },
+                    {
+                        day: 10,
+                        date: "13 ธ.ค.",
+                        shortRoute: "ชุมพร-เหนือคลอง",
+                        fullDate: "วันที่ 13 ธันวาคม",
+                        phase: "วันสุดท้าย • กลับสู่จุดหมาย",
+                        title: "ชุมพร – เหนือคลอง กระบี่",
+                        distance: "~290 กม.",
+                        duration: "~4 ชม.",
+                        highways: "ทล. 41 ➔ ทล. 401 ➔ ทล. 4",
+                        highlightTip: "วันสุดท้ายของการเดินทาง ระยะทาง 290 กม. ใช้เส้นทางหลังสวน–เวียงสระ–เหนือคลอง กลับถึงกระบี่ช่วงบ่ายและฉลองจบทริปด้วยขนมจีนโกจ้อย",
+                        originQuery: "หาดทุ่งวัวแล่น ชุมพร",
+                        destQuery: "อำเภอเหนือคลอง กระบี่",
+                        waypoints: ["อำเภอหลังสวน ชุมพร", "อำเภอเวียงสระ สุราษฎร์ธานี"],
+                        places: [
+                            {
+                                id: "nan-d10-1",
+                                cat: "fuel",
+                                timeKm: "09:15 น. | กม. 85",
+                                name: "ปตท.หลังสวน",
+                                location: "อ.หลังสวน จ.ชุมพร",
+                                query: "PTT Station ปตท.หลังสวน ชุมพร",
+                                desc: "แวะพักยืดเส้น เติมน้ำมัน และดื่มกาแฟริมทางหลวงหมายเลข 41 ก่อนเข้าเขตสุราษฎร์ธานี"
+                            },
+                            {
+                                id: "nan-d10-2",
+                                cat: "fuel",
+                                timeKm: "10:45 น. | กม. 185",
+                                name: "ปตท.เวียงสระ สุราษฎร์ธานี",
+                                location: "อ.เวียงสระ จ.สุราษฎร์ธานี",
+                                query: "PTT Station ปตท.เวียงสระ สุราษฎร์ธานี",
+                                desc: "จุดพักเติมน้ำมันครั้งสุดท้ายก่อนตัดเข้าเขตจังหวัดกระบี่มุ่งหน้า อ.เหนือคลอง"
+                            },
+                            {
+                                id: "nan-d10-3",
+                                cat: "food",
+                                timeKm: "12:30 น. | กม. 290 (ฉลองจบทริป)",
+                                name: "ร้านขนมจีนโกจ้อย เหนือคลอง กระบี่",
+                                location: "อ.เหนือคลอง จ.กระบี่",
+                                query: "ขนมจีนโกจ้อย เหนือคลอง กระบี่",
+                                image: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+                                desc: "จบทริปโดยสวัสดิภาพ! ฉลองปิดทริป 3,500 กม. ด้วยขนมจีนน้ำยาปักษ์ใต้และไก่ทอดขึ้นชื่อประจำ อ.เหนือคลอง"
+                            }
+                        ]
                     }
                 ]
             },
-            {
-                day: 2,
-                date: "5 ธ.ค.",
-                shortRoute: "ประจวบฯ-พิษณุโลก",
-                fullDate: "วันที่ 5 ธันวาคม",
-                phase: "ช่วงเดินทางขาขึ้น (ยิงยาว)",
-                title: "ประจวบคีรีขันธ์ – พิษณุโลก",
-                distance: "~660 กม.",
-                duration: "~9 ชม.",
-                highways: "ทล. 4 ➔ ทล. 321 ➔ ทล. 340 ➔ ทล. 32 ➔ ทล. 117",
-                highlightTip: "วันที่ขี่ระยะทางไกลที่สุด (660 กม.) ใช้เส้นทางเลี่ยงเมืองนครปฐม–สุพรรณบุรี เพื่อหลบรถติด กทม. ระวังกล้องตรวจจับความเร็วบนสายเอเชียและ ทล. 117",
-                originQuery: "อำเภอเมืองประจวบคีรีขันธ์ ประจวบคีรีขันธ์",
-                destQuery: "อำเภอเมืองพิษณุโลก พิษณุโลก",
-                waypoints: ["อำเภอชะอำ เพชรบุรี", "อำเภอกำแพงแสน นครปฐม", "อำเภอเมืองสุพรรณบุรี", "อำเภอมโนรมย์ ชัยนาท"],
-                places: [
+
+            // ==========================================
+            // ROUTE B: กระบี่ – กาญจนบุรี – ลำปาง – เชียงราย
+            // ==========================================
+            kan: {
+                id: "kan",
+                name: "เส้นทาง B: กาญฯ – ลำปาง – เชียงราย",
+                subtitle: "กระบี่ – กาญจนบุรี – ลำปาง – เชียงราย (4 – 13 ธ.ค.)",
+                days: [
                     {
-                        id: "d2-1",
-                        cat: "fuel",
-                        timeKm: "08:00 น. | กม. 155",
-                        name: "ปตท.ลุงเท่ง ชะอำ",
-                        location: "อ.ชะอำ จ.เพชรบุรี",
-                        query: "ปั๊ม ปตท. ลุงเท่ง ชะอำ เพชรบุรี",
-                        desc: "แวะพักทานมื้อเช้าและเติมน้ำมัน ก่อนตัดเข้าเส้นทางเลี่ยงเมืองราชบุรี–นครปฐม (ทล. 321) เพื่อหลีกเลี่ยงการจราจรในกรุงเทพฯ"
+                        day: 1,
+                        date: "4 ธ.ค.",
+                        shortRoute: "กระบี่-ชะอำ",
+                        fullDate: "วันที่ 4 ธันวาคม",
+                        phase: "ช่วงเดินทางขาขึ้น (ยิงยาว)",
+                        title: "เหนือคลอง (กระบี่) – ชะอำ เพชรบุรี",
+                        distance: "~640 กม.",
+                        duration: "~8.5 ชม.",
+                        highways: "ทล. 4 (เพชรเกษม) ➔ ทล. 41",
+                        highlightTip: "วันแรกยิงยาวขึ้นเหนือตามถนนเพชรเกษม 640 กม. ควรออก 05:30–06:00 น. เพื่อให้ถึงหาดชะอำช่วงเย็นก่อนมืด และเตรียมเลี้ยวซ้ายเข้ากาญจนบุรีในวันรุ่งขึ้น",
+                        originQuery: "อำเภอเหนือคลอง กระบี่",
+                        destQuery: "อำเภอชะอำ เพชรบุรี",
+                        waypoints: ["อำเภอพุนพิน สุราษฎร์ธานี", "แยกปฐมพร ชุมพร", "อำเภอเมืองประจวบคีรีขันธ์"],
+                        places: [
+                            {
+                                id: "kan-d1-1",
+                                cat: "fuel",
+                                timeKm: "05:45 น. | กม. 0",
+                                name: "ปตท.เหนือคลอง",
+                                location: "อ.เหนือคลอง จ.กระบี่",
+                                query: "PTT Station ปตท.เหนือคลอง กระบี่",
+                                desc: "จุดสตาร์ท เติมน้ำมันเต็มถัง (11.7 ลิตร) และเช็กลมยางมาตรฐาน Forza 350 ก่อนยิงยาวขึ้นชะอำ"
+                            },
+                            {
+                                id: "kan-d1-2",
+                                cat: "fuel",
+                                timeKm: "07:45 น. | กม. 150",
+                                name: "ปตท.พุนพิน สุราษฎร์ฯ",
+                                location: "อ.พุนพิน จ.สุราษฎร์ธานี",
+                                query: "PTT Station ปตท.พุนพิน สุราษฎร์ธานี",
+                                desc: "จุดพักยืดเส้นจุดแรกหลังผ่านช่วงเขาสก–พนม แวะจิบกาแฟและเข้าห้องน้ำ"
+                            },
+                            {
+                                id: "kan-d1-3",
+                                cat: "fuel",
+                                timeKm: "10:15 น. | กม. 320",
+                                name: "ปตท.ขุนกระทิง ชุมพร",
+                                location: "แยกปฐมพร อ.เมือง จ.ชุมพร",
+                                query: "PTT Station ปตท.ขุนกระทิง 1 ชุมพร",
+                                desc: "เติมน้ำมันเต็มถังครั้งที่ 1 บริเวณแยกปฐมพร และพักทานมื้อเที่ยงอาหารปักษ์ใต้"
+                            },
+                            {
+                                id: "kan-d1-4",
+                                cat: "fuel",
+                                timeKm: "13:15 น. | กม. 490",
+                                name: "ปตท.ประจวบคีรีขันธ์",
+                                location: "อ.เมือง จ.ประจวบคีรีขันธ์",
+                                query: "PTT Station ปตท.ประจวบคีรีขันธ์",
+                                desc: "เติมน้ำมันเต็มถังครั้งที่ 2 และพักยืดขาช่วงบ่ายก่อนผ่านหัวหินเข้าสู่ชะอำ"
+                            },
+                            {
+                                id: "kan-d1-5",
+                                cat: "view",
+                                timeKm: "15:30 น. | กม. 638",
+                                name: "หาดชะอำ เพชรบุรี",
+                                location: "อ.ชะอำ จ.เพชรบุรี",
+                                query: "หาดชะอำ เพชรบุรี",
+                                image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80",
+                                desc: "ขี่รับลมทะเลริมหาดชะอำ ถ่ายรูปคู่กับรถช่วงแสงเย็นหลังจากขี่ยิงยาว 640 กม."
+                            },
+                            {
+                                id: "kan-d1-6",
+                                cat: "food",
+                                timeKm: "18:00 น. | มื้อเย็น",
+                                name: "ร้านอาหารทะเลชะอำ",
+                                location: "สะพานปูชัก อ.ชะอำ จ.เพชรบุรี",
+                                query: "สะพานปูชัก ชะอำ เพชรบุรี",
+                                image: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ปูม้านึ่งสดๆ กุ้งเผา ปลากะพงทอดน้ำปลา เติมพลังเต็มที่"
+                            },
+                            {
+                                id: "kan-d1-7",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 640",
+                                name: "ที่พักชะอำ",
+                                location: "อ.ชะอำ จ.เพชรบุรี",
+                                query: "ที่พักริมหาดชะอำ เพชรบุรี",
+                                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนค้างคืนแรก เตรียมมุ่งหน้าเข้าสู่จังหวัดกาญจนบุรีและสังขละบุรีในวันพรุ่งนี้"
+                            }
+                        ]
                     },
                     {
-                        id: "d2-2",
-                        cat: "fuel",
-                        timeKm: "10:15 น. | กม. 310",
-                        name: "ปตท.กำแพงแสน",
-                        location: "อ.กำแพงแสน จ.นครปฐม",
-                        query: "PTT Station ปตท.กำแพงแสน นครปฐม",
-                        desc: "เติมน้ำมันเต็มถังและพักยืดขา บนเส้นทางมุ่งหน้าสู่จังหวัดสุพรรณบุรี"
+                        day: 2,
+                        date: "5 ธ.ค.",
+                        shortRoute: "ชะอำ-สังขละบุรี",
+                        fullDate: "วันที่ 5 ธันวาคม",
+                        phase: "โค้งสวยตะวันตก • สังขละบุรี",
+                        title: "ชะอำ – กาญจนบุรี – สังขละบุรี",
+                        distance: "~330 กม.",
+                        duration: "~5.5 ชม.",
+                        highways: "ทล. 4 ➔ ทล. 323 (ไทรโยค - ทองผาภูมิ - สังขละบุรี)",
+                        highlightTip: "ช่วงทองผาภูมิไปสังขละบุรี (ทล. 323) เป็นทางขึ้น-ลงเขาโค้งหักศอกต่อเนื่อง ควรเติมน้ำมันให้เต็มถังที่ อ.ทองผาภูมิ และขี่ถึงสังขละบุรีก่อน 16:30 น.",
+                        originQuery: "อำเภอชะอำ เพชรบุรี",
+                        destQuery: "สะพานมอญ สังขละบุรี กาญจนบุรี",
+                        waypoints: ["สะพานข้ามแม่น้ำแคว กาญจนบุรี", "น้ำตกไทรโยคน้อย กาญจนบุรี", "จุดชมวิวป้อมปี่ กาญจนบุรี"],
+                        places: [
+                            {
+                                id: "kan-d2-1",
+                                cat: "view",
+                                timeKm: "09:00 น. | กม. 115",
+                                name: "สะพานข้ามแม่น้ำแคว กาญจนบุรี",
+                                location: "อ.เมือง จ.กาญจนบุรี",
+                                query: "สะพานข้ามแม่น้ำแคว กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะถ่ายรูปแลนด์มาร์กสำคัญของเมืองกาญจน์ ก่อนมุ่งหน้าขึ้นสู่เส้นทางไทรโยค–สังขละบุรี"
+                            },
+                            {
+                                id: "kan-d2-2",
+                                cat: "fuel",
+                                timeKm: "10:15 น. | กม. 170",
+                                name: "ปตท.ไทรโยค",
+                                location: "อ.ไทรโยค จ.กาญจนบุรี",
+                                query: "PTT Station ปตท.ไทรโยค กาญจนบุรี",
+                                desc: "แวะเติมน้ำมันเต็มถังและพักยืดเส้น ริมทางหลวงหมายเลข 323"
+                            },
+                            {
+                                id: "kan-d2-3",
+                                cat: "view",
+                                timeKm: "10:45 น. | กม. 178",
+                                name: "น้ำตกไทรโยคน้อย",
+                                location: "อ.ไทรโยค จ.กาญจนบุรี",
+                                query: "น้ำตกไทรโยคน้อย กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะพักชมสายน้ำตกริมทางและหัวรถจักรไอน้ำโบราณ ก่อนเริ่มไต่ระดับขึ้นสู่ทองผาภูมิ"
+                            },
+                            {
+                                id: "kan-d2-4",
+                                cat: "view",
+                                timeKm: "13:30 น. | กม. 290",
+                                name: "จุดชมวิวป้อมปี่ อช.เขาแหลม",
+                                location: "อ.สังขละบุรี จ.กาญจนบุรี",
+                                query: "จุดชมวิวป้อมปี่ กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักเครื่องยนต์และชมวิวอ่างเก็บน้ำเขื่อนวชิราลงกรณท่ามกลางขุนเขาที่โอบล้อม"
+                            },
+                            {
+                                id: "kan-d2-5",
+                                cat: "view",
+                                timeKm: "15:00 น. | กม. 328",
+                                name: "สะพานมอญ (สะพานอุตตมานุสรณ์) สังขละบุรี",
+                                location: "อ.สังขละบุรี จ.กาญจนบุรี",
+                                query: "สะพานมอญ สังขละบุรี กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
+                                desc: "เดินเล่นชมสะพานไม้ที่ยาวที่สุดในประเทศไทย สัมผัสวิถีชีวิตชาวมอญและบรรยากาศริมแม่น้ำซองกาเลีย"
+                            },
+                            {
+                                id: "kan-d2-6",
+                                cat: "food",
+                                timeKm: "18:00 น. | มื้อเย็น",
+                                name: "ร้านอาหารริมน้ำสังขละบุรี",
+                                location: "อ.สังขละบุรี จ.กาญจนบุรี",
+                                query: "ร้านอาหารซองกาเลีย สังขละบุรี กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ปลาคังลวกจิ้ม แกงป่าปลาคัง และหมูจุ่มพม่าในตลาดสังขละบุรี"
+                            },
+                            {
+                                id: "kan-d2-7",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 330",
+                                name: "ที่พักสังขละบุรี",
+                                location: "อ.สังขละบุรี จ.กาญจนบุรี",
+                                query: "ที่พักสังขละบุรี กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนริมสายน้ำ พรุ่งนี้เช้าตื่นมาตักบาตรสะพานมอญและขี่ล่องกลับมาเที่ยวในตัวเมืองกาญจนบุรี"
+                            }
+                        ]
                     },
                     {
-                        id: "d2-3",
-                        cat: "fuel",
-                        timeKm: "11:45 น. | กม. 400",
-                        name: "ปตท.สุพรรณบุรี (ทล. 340)",
-                        location: "อ.เมือง จ.สุพรรณบุรี",
-                        query: "PTT Station ปตท.สุพรรณบุรี",
-                        desc: "แวะพักมื้อเที่ยงและเข้าห้องน้ำ บนทางหลวงหมายเลข 340 ถนน 4 เลนวิ่งทำความเร็วเดินทาง 100–110 กม./ชม. ได้ต่อเนื่อง"
+                        day: 3,
+                        date: "6 ธ.ค.",
+                        shortRoute: "สังขละบุรี-เมืองกาญจน์",
+                        fullDate: "วันที่ 6 ธันวาคม",
+                        phase: "เที่ยวกาญจนบุรีครบไฮไลต์",
+                        title: "สังขละบุรี – เที่ยวกาญจนบุรี – ตัวเมืองกาญจนบุรี",
+                        distance: "~220 กม.",
+                        duration: "~4 ชม.",
+                        highways: "ทล. 323 ➔ ทล. 3229",
+                        highlightTip: "ขี่สบายๆ ระยะทาง 220 กม. เก็บไฮไลต์ฝั่งตะวันตกครบทั้งวัดวังก์วิเวการาม เขื่อนวชิราลงกรณ และต้นจามจุรียักษ์",
+                        originQuery: "สะพานมอญ สังขละบุรี กาญจนบุรี",
+                        destQuery: "อำเภอเมืองกาญจนบุรี กาญจนบุรี",
+                        waypoints: ["วัดวังก์วิเวการาม กาญจนบุรี", "เขื่อนวชิราลงกรณ กาญจนบุรี", "ต้นจามจุรียักษ์ กาญจนบุรี"],
+                        places: [
+                            {
+                                id: "kan-d3-1",
+                                cat: "view",
+                                timeKm: "08:30 น. | กม. 4",
+                                name: "วัดวังก์วิเวการาม & เจดีย์พุทธคยา",
+                                location: "อ.สังขละบุรี จ.กาญจนบุรี",
+                                query: "วัดวังก์วิเวการาม กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80",
+                                desc: "สักการะหลวงพ่ออุตตมะและชมเจดีย์พุทธคยาสีทองอร่ามยามเช้าก่อนเดินทางกลับลงมา"
+                            },
+                            {
+                                id: "kan-d3-2",
+                                cat: "fuel",
+                                timeKm: "10:15 น. | กม. 75",
+                                name: "ปตท.ทองผาภูมิ",
+                                location: "อ.ทองผาภูมิ จ.กาญจนบุรี",
+                                query: "PTT Station ปตท.ทองผาภูมิ กาญจนบุรี",
+                                desc: "เติมน้ำมันเต็มถังและพักดื่มกาแฟหลังลงจากเขาช่วงสังขละบุรี–ทองผาภูมิ"
+                            },
+                            {
+                                id: "kan-d3-3",
+                                cat: "view",
+                                timeKm: "10:45 น. | กม. 82",
+                                name: "เขื่อนวชิราลงกรณ",
+                                location: "อ.ทองผาภูมิ จ.กาญจนบุรี",
+                                query: "เขื่อนวชิราลงกรณ กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะชมวิวสันเขื่อนขนาดใหญ่ท่ามกลางหุบเขาและอากาศเย็นสบาย"
+                            },
+                            {
+                                id: "kan-d3-4",
+                                cat: "view",
+                                timeKm: "14:30 น. | กม. 210",
+                                name: "ต้นจามจุรียักษ์ กาญจนบุรี",
+                                location: "อ.ด่านมะขามเตี้ย จ.กาญจนบุรี",
+                                query: "ต้นจามจุรียักษ์ กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+                                desc: "ชมความยิ่งใหญ่ของต้นจามจุรีอายุกว่า 100 ปี แผ่กิ่งก้านสาขาปกคลุมร่มรื่น"
+                            },
+                            {
+                                id: "kan-d3-5",
+                                cat: "food",
+                                timeKm: "17:30 น. | กม. 218",
+                                name: "ร้านอาหารคีรีมันตรา กาญจนบุรี",
+                                location: "อ.เมือง จ.กาญจนบุรี",
+                                query: "คีรีมันตรา กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
+                                desc: "ทานมื้อเย็นท่ามกลางวิวภูเขาโอบล้อม 360 องศา บรรยากาศดีและอาหารรสชาติดีเยี่ยม"
+                            },
+                            {
+                                id: "kan-d3-6",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 220",
+                                name: "ที่พักริมแม่น้ำแคว ตัวเมืองกาญจนบุรี",
+                                location: "อ.เมือง จ.กาญจนบุรี",
+                                query: "ที่พักริมแม่น้ำแคว กาญจนบุรี",
+                                image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนริมแม่น้ำแคว เตรียมออกเดินทางยิงยาวขึ้นสู่จังหวัดลำปางในวันพรุ่งนี้เช้า"
+                            }
+                        ]
                     },
                     {
-                        id: "d2-4",
-                        cat: "fuel",
-                        timeKm: "13:30 น. | กม. 510",
-                        name: "ปตท.เอเชีย-มโนรมย์",
-                        location: "อ.มโนรมย์ จ.ชัยนาท",
-                        query: "PTT Station ปตท.เอเชีย-มโนรมย์ ชัยนาท",
-                        desc: "เชื่อมเข้าสู่สายเอเชีย (ทล. 32) แวะเติมน้ำมันเต็มถังและพักดื่มกาแฟก่อนเข้านครสวรรค์แล้วเลี้ยวเข้า ทล. 117 สู่พิษณุโลก"
+                        day: 4,
+                        date: "7 ธ.ค.",
+                        shortRoute: "กาญจน์-ลำปาง",
+                        fullDate: "วันที่ 7 ธันวาคม",
+                        phase: "ยิงยาวขึ้นเหนือสู่เขลางค์นคร",
+                        title: "กาญจนบุรี – ตาก – ลำปาง",
+                        distance: "~590 กม.",
+                        duration: "~8 ชม.",
+                        highways: "ทล. 324 ➔ ทล. 340 ➔ ทล. 32 ➔ ทล. 1",
+                        highlightTip: "วันที่เดินทางไกล 590 กม. ใช้เส้นทางอู่ทอง–สุพรรณบุรี–ชัยนาท เชื่อมสายเอเชียและพหลโยธิน 4 เลนตลอดสาย แวะเติมน้ำมันทุกๆ 120–160 กม.",
+                        originQuery: "อำเภอเมืองกาญจนบุรี กาญจนบุรี",
+                        destQuery: "กาดกองต้า ลำปาง",
+                        waypoints: ["อำเภออู่ทอง สุพรรณบุรี", "อำเภอเมืองชัยนาท", "อำเภอเมืองนครสวรรค์", "อำเภอเมืองกำแพงเพชร", "อำเภอเมืองตาก"],
+                        places: [
+                            {
+                                id: "kan-d4-1",
+                                cat: "fuel",
+                                timeKm: "07:15 น. | กม. 65",
+                                name: "ปตท.อู่ทอง สุพรรณบุรี",
+                                location: "อ.อู่ทอง จ.สุพรรณบุรี",
+                                query: "PTT Station ปตท.อู่ทอง สุพรรณบุรี",
+                                desc: "แวะพักจุดแรกและเติมน้ำมันบนทางหลวง 324 มุ่งหน้าเข้าสู่สุพรรณบุรี"
+                            },
+                            {
+                                id: "kan-d4-2",
+                                cat: "fuel",
+                                timeKm: "09:15 น. | กม. 195",
+                                name: "ปตท.ชัยนาท",
+                                location: "อ.เมือง จ.ชัยนาท",
+                                query: "PTT Station ปตท.ชัยนาท",
+                                desc: "เชื่อมเข้าสู่ทางหลวงหมายเลข 32 (สายเอเชีย) แวะจิบกาแฟและพักยืดขา"
+                            },
+                            {
+                                id: "kan-d4-3",
+                                cat: "fuel",
+                                timeKm: "10:15 น. | กม. 255",
+                                name: "ปตท.นครสวรรค์",
+                                location: "อ.เมือง จ.นครสวรรค์",
+                                query: "PTT Station ปตท.สายเอเซียเมืองนครสวรรค์",
+                                desc: "เติมน้ำมันเต็มถังก่อนเข้าสู่ทางหลวงหมายเลข 1 (พหลโยธิน) มุ่งหน้ากำแพงเพชร–ตาก"
+                            },
+                            {
+                                id: "kan-d4-4",
+                                cat: "fuel",
+                                timeKm: "12:00 น. | กม. 375",
+                                name: "ปตท.กำแพงเพชร",
+                                location: "อ.เมือง จ.กำแพงเพชร",
+                                query: "PTT Station ปตท.กำแพงเพชร",
+                                desc: "แวะพักทานมื้อเที่ยงและเข้าห้องน้ำ บนถนน 4 เลนตรงยาว"
+                            },
+                            {
+                                id: "kan-d4-5",
+                                cat: "fuel",
+                                timeKm: "13:30 น. | กม. 440",
+                                name: "ปตท.ตาก",
+                                location: "อ.เมือง จ.ตาก",
+                                query: "PTT Station ปตท.ตาก",
+                                desc: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนวิ่งช่วงตาก–เถิน–ลำปาง (ระวังโค้งช่วง อ.เถิน–สบปราบ)"
+                            },
+                            {
+                                id: "kan-d4-6",
+                                cat: "view",
+                                timeKm: "16:30 น. | กม. 588",
+                                name: "กาดกองต้า ลำปาง",
+                                location: "ริมแม่น้ำวัง อ.เมือง จ.ลำปาง",
+                                query: "กาดกองต้า ลำปาง",
+                                image: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=800&q=80",
+                                desc: "เดินชมตึกเก่าสถาปัตยกรรมล้านนา-โคโลเนียลริมแม่น้ำวัง บรรยากาศคลาสสิกและอบอุ่น"
+                            },
+                            {
+                                id: "kan-d4-7",
+                                cat: "food",
+                                timeKm: "18:00 น. | มื้อเย็น",
+                                name: "ร้านอาหารพื้นเมืองลำปาง",
+                                location: "อ.เมือง จ.ลำปาง",
+                                query: "ร้านอร่อยบาทเดียว ลำปาง",
+                                image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ข้าวซอยลำปาง แกงฮังเล ลาบคั่ว และไส้อั่วสมุนไพร"
+                            },
+                            {
+                                id: "kan-d4-8",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 590",
+                                name: "ที่พักตัวเมืองลำปาง",
+                                location: "อ.เมือง จ.ลำปาง",
+                                query: "โรงแรมในตัวเมืองลำปาง",
+                                image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนเต็มที่ พรุ่งนี้เตรียมขี่ขึ้นเส้นทางแจ้ซ้อน–วัดดอยปู่ยักษ์มุ่งหน้าสู่เชียงราย"
+                            }
+                        ]
                     },
                     {
-                        id: "d2-5",
-                        cat: "view",
-                        timeKm: "16:30 น. | กม. 658",
-                        name: "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร (วัดใหญ่ พิษณุโลก)",
-                        location: "อ.เมือง จ.พิษณุโลก",
-                        query: "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร พิษณุโลก",
-                        image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
-                        desc: "แวะสักการะพระพุทธชินราช เอาฤกษ์เอาชัยก่อนเดินทางขึ้นสู่เส้นทางภูเขาภาคเหนือในวันพรุ่งนี้"
+                        day: 5,
+                        date: "8 ธ.ค.",
+                        shortRoute: "ลำปาง-แจ้ซ้อน-เชียงราย",
+                        fullDate: "วันที่ 8 ธันวาคม",
+                        phase: "ไฮไลต์อันซีนลำปาง ➔ เชียงราย",
+                        title: "ลำปาง – แจ้ซ้อน – วัดเฉลิมพระเกียรติ – เชียงราย",
+                        distance: "~270 กม.",
+                        duration: "~5 ชม.",
+                        highways: "ทล. 1035 ➔ ทล. 1252 ➔ ทล. 118",
+                        highlightTip: "เส้นทางไฮไลต์ผ่านอุทยานฯ แจ้ซ้อนและวัดลอยฟ้าดอยปู่ยักษ์ จากนั้นข้ามดอยไปออกแม่ขะจาน (ทล. 118) สู่เชียงราย โค้งสวยและชันปานกลาง ควรขี่ด้วยความระมัดระวัง",
+                        originQuery: "วัดพระธาตุลำปางหลวง ลำปาง",
+                        destQuery: "อำเภอเมืองเชียงราย เชียงราย",
+                        waypoints: ["อุทยานแห่งชาติแจ้ซ้อน ลำปาง", "วัดเฉลิมพระเกียรติพระจอมเกล้าราชานุสรณ์ ลำปาง", "แม่ขะจาน เวียงป่าเป้า เชียงราย", "วัดร่องขุ่น เชียงราย"],
+                        places: [
+                            {
+                                id: "kan-d5-1",
+                                cat: "view",
+                                timeKm: "08:00 น. | กม. 18",
+                                name: "วัดพระธาตุลำปางหลวง",
+                                location: "อ.เกาะคา จ.ลำปาง",
+                                query: "วัดพระธาตุลำปางหลวง ลำปาง",
+                                image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
+                                desc: "สักการะพระธาตุประจำปีเกิดปีฉลู ชมวิหารไม้โบราณสถาปัตยกรรมล้านนาที่สมบูรณ์ที่สุดแห่งหนึ่ง"
+                            },
+                            {
+                                id: "kan-d5-2",
+                                cat: "view",
+                                timeKm: "10:00 น. | กม. 95",
+                                name: "อุทยานแห่งชาติแจ้ซ้อน (บ่อน้ำพุร้อน)",
+                                location: "อ.เมืองปาน จ.ลำปาง",
+                                query: "อุทยานแห่งชาติแจ้ซ้อน ลำปาง",
+                                image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะชมบ่อน้ำพุร้อนท่ามกลางไอหมอกยามเช้า ต้มไข่น้ำแร่ทานรองท้องท่ามกลางอากาศเย็นสบาย"
+                            },
+                            {
+                                id: "kan-d5-3",
+                                cat: "view",
+                                timeKm: "11:45 น. | กม. 125",
+                                name: "วัดเฉลิมพระเกียรติพระจอมเกล้าราชานุสรณ์ (วัดดอยปู่ยักษ์ แจ้ห่ม)",
+                                location: "อ.แจ้ห่ม จ.ลำปาง",
+                                query: "วัดเฉลิมพระเกียรติพระจอมเกล้าราชานุสรณ์ ลำปาง",
+                                image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
+                                desc: "อันซีนเมืองไทย! ขึ้นชมเจดีย์สีขาวบนยอดเขาหินปูนสูงเสียดฟ้า มองเห็นวิวอำเภอแจ้ห่มแบบ 360 องศา"
+                            },
+                            {
+                                id: "kan-d5-4",
+                                cat: "fuel",
+                                timeKm: "14:15 น. | กม. 185",
+                                name: "ปตท.แม่ขะจาน เวียงป่าเป้า",
+                                location: "อ.เวียงป่าเป้า จ.เชียงราย",
+                                query: "PTT Station ปตท.แม่ขะจาน เชียงราย",
+                                desc: "ข้ามเขามาเชื่อมทางหลวงหมายเลข 118 แวะเติมน้ำมันเต็มถังและพักยืดเส้นก่อนยิงยาวเข้าตัวเมืองเชียงราย"
+                            },
+                            {
+                                id: "kan-d5-5",
+                                cat: "view",
+                                timeKm: "16:00 น. | กม. 255",
+                                name: "วัดร่องขุ่น เชียงราย",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "วัดร่องขุ่น เชียงราย",
+                                image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะชมความงดงามของวัดร่องขุ่นช่วงแสงบ่ายก่อนเข้าเช็กอินที่พักในตัวเมืองเชียงราย"
+                            },
+                            {
+                                id: "kan-d5-6",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 270",
+                                name: "ที่พักตัวเมืองเชียงราย",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "โรงแรมในตัวเมืองเชียงราย",
+                                image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักค้างคืนในตัวเมืองเชียงราย 2 คืน (คืนที่ 5 และ 6) เพื่อเที่ยวโซนดอยตุง–ผาฮี้–แม่สายได้แบบไม่ต้องย้ายกระเป๋า"
+                            }
+                        ]
                     },
                     {
-                        id: "d2-6",
-                        cat: "food",
-                        timeKm: "18:00 น. | มื้อเย็น",
-                        name: "ร้านก๋วยเตี๋ยวห้อยขาริมน่าน",
-                        location: "อ.เมือง จ.พิษณุโลก",
-                        query: "ก๋วยเตี๋ยวห้อยขาริมน่าน พิษณุโลก",
-                        image: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
-                        desc: "เมนูแนะนำ: ก๋วยเตี๋ยวต้มยำสุโขทัย ผัดไทย และของทานเล่นริมแม่น้ำน่าน ใกล้วัดใหญ่"
+                        day: 6,
+                        date: "9 ธ.ค.",
+                        shortRoute: "ดอยตุง-ผาฮี้-แม่สาย",
+                        fullDate: "วันที่ 9 ธันวาคม",
+                        phase: "เที่ยวโซนเหนือสุดแดนสยาม",
+                        title: "เชียงราย – ดอยตุง – แม่สาย – ดอยผาฮี้",
+                        distance: "~140 กม.",
+                        duration: "~3.5 ชม.",
+                        highways: "ทล. 1 ➔ ทล. 1149 (เส้นทางเลียบชายแดนดอยตุง - ผาฮี้)",
+                        highlightTip: "เส้นทาง ทล. 1149 เลียบชายแดนไทย–เมียนมาจากดอยตุงไปดอยช้างมูบและหมู่บ้านผาฮี้ วิวสันเขาสวยมาก ถนนแคบและโค้งชันบางช่วง ควรเปิดไฟหน้าและบีบแตรในโค้งอับ",
+                        originQuery: "อำเภอเมืองเชียงราย เชียงราย",
+                        destQuery: "อำเภอเมืองเชียงราย เชียงราย",
+                        waypoints: ["พระตำหนักดอยตุง เชียงราย", "จุดชมวิวดอยช้างมูบ เชียงราย", "บ้านผาฮี้ เชียงราย", "ด่านพรมแดนแม่สาย เชียงราย"],
+                        places: [
+                            {
+                                id: "kan-d6-1",
+                                cat: "view",
+                                timeKm: "09:00 น. | กม. 55",
+                                name: "พระตำหนักดอยตุง & สวนแม่ฟ้าหลวง",
+                                location: "อ.แม่ฟ้าหลวง จ.เชียงราย",
+                                query: "พระตำหนักดอยตุง เชียงราย",
+                                image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
+                                desc: "ชมสวนดอกไม้เมืองหนาวนานาพันธุ์ที่บานสะพรั่งเต็มที่ในเดือนธันวาคม ท่ามกลางอากาศเย็นสบาย"
+                            },
+                            {
+                                id: "kan-d6-2",
+                                cat: "view",
+                                timeKm: "10:45 น. | กม. 65",
+                                name: "จุดชมวิวดอยช้างมูบ",
+                                location: "ทล. 1149 อ.แม่ฟ้าหลวง จ.เชียงราย",
+                                query: "จุดชมวิวดอยช้างมูบ เชียงราย",
+                                image: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=80",
+                                desc: "จุดชมวิวสันเขาชายแดนไทย–เมียนมา มองเห็นทิวเขาสลับซับซ้อนสุดลูกหูลูกตา"
+                            },
+                            {
+                                id: "kan-d6-3",
+                                cat: "food",
+                                timeKm: "11:30 น. | กม. 70",
+                                name: "หมู่บ้านผาฮี้ & คาเฟ่กาแฟผาฮี้",
+                                location: "อ.แม่สาย จ.เชียงราย",
+                                query: "กาแฟผาฮี้ เชียงราย",
+                                image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
+                                desc: "จิบกาแฟดริปอาราบิก้าแท้บนระเบียงไม้ห้อยขา ชมวิวหมู่บ้านกลางหุบเขาผาฮี้"
+                            },
+                            {
+                                id: "kan-d6-4",
+                                cat: "view",
+                                timeKm: "13:30 น. | กม. 85",
+                                name: "ด่านพรมแดนแม่สาย",
+                                location: "อ.แม่สาย จ.เชียงราย",
+                                query: "ด่านพรมแดนแม่สาย เชียงราย",
+                                image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
+                                desc: "ถ่ายรูปเช็กอินป้ายเหนือสุดแดนสยาม ก่อนขี่กลับเข้าตัวเมืองเชียงรายบนทางหลวงหมายเลข 1"
+                            },
+                            {
+                                id: "kan-d6-5",
+                                cat: "food",
+                                timeKm: "18:00 น. | กม. 138",
+                                name: "ร้านอาหารเหนือเชียงราย",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "ร้านหลู้ลำ เชียงราย",
+                                image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ออเดิร์ฟเมือง แกงฮังเล ลาบหมูคั่ว และตำขนุน ริมแม่น้ำกก"
+                            },
+                            {
+                                id: "kan-d6-6",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 140",
+                                name: "ที่พักตัวเมืองเชียงราย",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "โรงแรมในตัวเมืองเชียงราย",
+                                image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนคืนที่สองในเชียงราย พรุ่งนี้เช้าแวะศูนย์ฮอนด้าเปลี่ยนน้ำมันเครื่องก่อนเริ่มขาล่องกลับ"
+                            }
+                        ]
                     },
                     {
-                        id: "d2-7",
-                        cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 660",
-                        name: "ที่พักตัวเมืองพิษณุโลก",
-                        location: "อ.เมือง จ.พิษณุโลก",
-                        query: "โรงแรมในตัวเมืองพิษณุโลก",
-                        image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80",
-                        desc: "พักผ่อนให้เต็มที่หลังขี่ระยะไกล 660 กม. พรุ่งนี้เช้าควรเช็กลมยางและระบบเบรกก่อนขึ้นเขาเข้าจังหวัดน่าน"
-                    }
-                ]
-            },
-            {
-                day: 3,
-                date: "6 ธ.ค.",
-                shortRoute: "พิษณุโลก-บ่อเกลือ",
-                fullDate: "วันที่ 6 ธันวาคม",
-                phase: "เข้าสู่เมืองน่าน & โค้งภูเขา",
-                title: "พิษณุโลก – น่าน – บ่อเกลือ",
-                distance: "~430 กม.",
-                duration: "~6.5 ชม.",
-                highways: "ทล. 11 ➔ ทล. 101 ➔ ทล. 1169 ➔ ทล. 1081",
-                highlightTip: "เริ่มเข้าสู่เส้นทางโค้งภูเขาช่วงเขาพลึงและถนนลอยฟ้าสันติสุข–บ่อเกลือ เปิดระบบ HSTC (Traction Control) ไว้เสมอ และเตรียมเสื้อกันหนาวสำหรับบ่อเกลือ",
-                originQuery: "อำเภอเมืองพิษณุโลก พิษณุโลก",
-                destQuery: "อำเภอบ่อเกลือ น่าน",
-                waypoints: ["อำเภอเมืองอุตรดิตถ์", "อำเภอเมืองแพร่", "โค้งหมายเลข 3 สันติสุข น่าน"],
-                places: [
-                    {
-                        id: "d3-1",
-                        cat: "fuel",
-                        timeKm: "08:00 น. | กม. 110",
-                        name: "ปตท.อุตรดิตถ์",
-                        location: "อ.เมือง จ.อุตรดิตถ์",
-                        query: "PTT Station ปตท.อุตรดิตถ์",
-                        desc: "แวะพักยืดเส้นก่อนขึ้นเขาพลึงเข้าสู่จังหวัดแพร่ ระวังโค้งลงเขาพลึงที่มีรถบรรทุกใช้ความเร็วต่ำ"
+                        day: 7,
+                        date: "10 ธ.ค.",
+                        shortRoute: "เชียงราย-พิษณุโลก",
+                        fullDate: "วันที่ 10 ธันวาคม",
+                        phase: "เช็กระยะ & เริ่มต้นขาล่องกลับ",
+                        title: "เชียงราย – พะเยา – พิษณุโลก",
+                        distance: "~450 กม.",
+                        duration: "~6.5 ชม.",
+                        highways: "ทล. 1 ➔ ทล. 103 ➔ ทล. 101 ➔ ทล. 11",
+                        highlightTip: "เริ่มต้นวันด้วยการนำ Forza 350 เข้าศูนย์ฮอนด้าในเชียงรายเพื่อเปลี่ยนน้ำมันเครื่องและตรวจผ้าเบรก จากนั้นล่องลงผ่านพะเยา–งาว–แพร่–อุตรดิตถ์ สู่พิษณุโลก",
+                        originQuery: "อำเภอเมืองเชียงราย เชียงราย",
+                        destQuery: "อำเภอเมืองพิษณุโลก พิษณุโลก",
+                        waypoints: ["กว๊านพะเยา พะเยา", "อำเภองาว ลำปาง", "อำเภอเมืองอุตรดิตถ์"],
+                        places: [
+                            {
+                                id: "kan-d7-1",
+                                cat: "fuel",
+                                timeKm: "08:00 น. | กม. 5",
+                                name: "ศูนย์บริการฮอนด้า เชียงราย (เช็กระยะ)",
+                                location: "อ.เมือง จ.เชียงราย",
+                                query: "Honda BigWing เชียงราย",
+                                desc: "เปลี่ยนถ่ายน้ำมันเครื่อง ตรวจความหนาผ้าเบรก และเช็กลมยางให้พร้อมสมบูรณ์สำหรับเส้นทางขาล่องกลับ"
+                            },
+                            {
+                                id: "kan-d7-2",
+                                cat: "view",
+                                timeKm: "10:15 น. | กม. 95",
+                                name: "กว๊านพะเยา",
+                                location: "อ.เมือง จ.พะเยา",
+                                query: "กว๊านพะเยา พะเยา",
+                                image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะพักยืดเส้นริมกว๊านพะเยา จิบกาแฟรับลมเย็นก่อนตัดเข้าเส้นทางงาว–ร้องกวาง"
+                            },
+                            {
+                                id: "kan-d7-3",
+                                cat: "fuel",
+                                timeKm: "11:15 น. | กม. 145",
+                                name: "ปตท.งาว ลำปาง",
+                                location: "อ.งาว จ.ลำปาง",
+                                query: "PTT Station ปตท.งาว ลำปาง",
+                                desc: "เติมน้ำมันเต็มถังก่อนเข้าทางหลวงหมายเลข 103 (งาว–สอง–ร้องกวาง) เส้นทางโค้งร่มรื่นผ่านอุทยานฯ แม่ยม"
+                            },
+                            {
+                                id: "kan-d7-4",
+                                cat: "fuel",
+                                timeKm: "14:00 น. | กม. 340",
+                                name: "ปตท.อุตรดิตถ์",
+                                location: "อ.เมือง จ.อุตรดิตถ์",
+                                query: "PTT Station ปตท.อุตรดิตถ์",
+                                desc: "ลงจากเขาพลึงเข้าสู่จังหวัดอุตรดิตถ์ แวะเติมน้ำมันและพักดื่มน้ำก่อนยิงตรงเข้าพิษณุโลก"
+                            },
+                            {
+                                id: "kan-d7-5",
+                                cat: "view",
+                                timeKm: "15:45 น. | กม. 448",
+                                name: "วัดใหญ่ พิษณุโลก",
+                                location: "อ.เมือง จ.พิษณุโลก",
+                                query: "วัดพระศรีรัตนมหาธาตุวรมหาวิหาร พิษณุโลก",
+                                image: "https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะสักการะพระพุทธชินราชให้เดินทางกลับภาคใต้โดยสวัสดิภาพ"
+                            },
+                            {
+                                id: "kan-d7-6",
+                                cat: "food",
+                                timeKm: "17:30 น. | มื้อเย็น",
+                                name: "ร้านก๋วยเตี๋ยวห้อยขาริมน่าน",
+                                location: "อ.เมือง จ.พิษณุโลก",
+                                query: "ก๋วยเตี๋ยวห้อยขาริมน่าน พิษณุโลก",
+                                image: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+                                desc: "แวะทานก๋วยเตี๋ยวต้มยำและผัดไทยริมแม่น้ำน่าน"
+                            },
+                            {
+                                id: "kan-d7-7",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 450",
+                                name: "ที่พักพิษณุโลก",
+                                location: "อ.เมือง จ.พิษณุโลก",
+                                query: "โรงแรมในตัวเมืองพิษณุโลก",
+                                image: "https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักค้างคืนในตัวเมืองพิษณุโลก เตรียมล่องลงหัวหินในวันพรุ่งนี้"
+                            }
+                        ]
                     },
                     {
-                        id: "d3-2",
-                        cat: "fuel",
-                        timeKm: "09:45 น. | กม. 215",
-                        name: "ปตท.แพร่",
-                        location: "อ.เมือง จ.แพร่",
-                        query: "PTT Station ปตท.แพร่",
-                        desc: "เติมน้ำมันเต็มถังและพักดื่มกาแฟ ก่อนวิ่งต่อบน ทล. 101 ผ่านอำเภอร้องกวาง–เวียงสา เข้าสู่ตัวเมืองน่าน"
+                        day: 8,
+                        date: "11 ธ.ค.",
+                        shortRoute: "พิษณุโลก-หัวหิน",
+                        fullDate: "วันที่ 11 ธันวาคม",
+                        phase: "ล่องใต้สู่ชายทะเลหัวหิน",
+                        title: "พิษณุโลก – นครสวรรค์ – หัวหิน",
+                        distance: "~480 กม.",
+                        duration: "~6.5 ชม.",
+                        highways: "ทล. 117 ➔ ทล. 32 ➔ ทล. 340 ➔ ทล. 321 ➔ ทล. 4",
+                        highlightTip: "ใช้เส้นทางเลี่ยงเมืองสุพรรณบุรี–กำแพงแสน–ราชบุรี เพื่อหลบรถติดในเขตกรุงเทพฯ และเข้าสู่บรรยากาศชายทะเลหัวหินช่วงเย็น",
+                        originQuery: "อำเภอเมืองพิษณุโลก พิษณุโลก",
+                        destQuery: "อำเภอหัวหิน ประจวบคีรีขันธ์",
+                        waypoints: ["อำเภอเมืองนครสวรรค์", "อำเภอเมืองสุพรรณบุรี", "อำเภอกำแพงแสน นครปฐม"],
+                        places: [
+                            {
+                                id: "kan-d8-1",
+                                cat: "fuel",
+                                timeKm: "08:30 น. | กม. 130",
+                                name: "ปตท.นครสวรรค์",
+                                location: "อ.เมือง จ.นครสวรรค์",
+                                query: "PTT Station ปตท.สายเอเซียเมืองนครสวรรค์",
+                                desc: "เติมน้ำมันเต็มถังและพักดื่มกาแฟก่อนเข้าสายเอเชีย (ทล. 32)"
+                            },
+                            {
+                                id: "kan-d8-2",
+                                cat: "fuel",
+                                timeKm: "10:30 น. | กม. 260",
+                                name: "ปตท.สุพรรณบุรี",
+                                location: "อ.เมือง จ.สุพรรณบุรี",
+                                query: "PTT Station ปตท.สุพรรณบุรี",
+                                desc: "แวะพักยืดขาบนทางหลวง 340 ฝั่งขาล่องใต้"
+                            },
+                            {
+                                id: "kan-d8-3",
+                                cat: "fuel",
+                                timeKm: "12:00 น. | กม. 345",
+                                name: "ปตท.กำแพงแสน นครปฐม",
+                                location: "อ.กำแพงแสน จ.นครปฐม",
+                                query: "PTT Station ปตท.กำแพงแสน นครปฐม",
+                                desc: "เติมน้ำมันเต็มถังและพักทานมื้อเที่ยง ก่อนตัดเข้าถนนเพชรเกษม (ทล. 4) มุ่งหน้าหัวหิน"
+                            },
+                            {
+                                id: "kan-d8-4",
+                                cat: "view",
+                                timeKm: "16:30 น. | กม. 478",
+                                name: "ตลาดโต้รุ่งหัวหิน",
+                                location: "อ.หัวหิน จ.ประจวบคีรีขันธ์",
+                                query: "ตลาดโต้รุ่งหัวหิน ประจวบคีรีขันธ์",
+                                image: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=800&q=80",
+                                desc: "เดินเล่นชิลล์ๆ ในตัวเมืองหัวหิน หาของหวานและโรตีขึ้นชื่อ"
+                            },
+                            {
+                                id: "kan-d8-5",
+                                cat: "food",
+                                timeKm: "18:30 น. | มื้อเย็น",
+                                name: "ร้านอาหารทะเลหัวหิน",
+                                location: "สะพานปลาหัวหิน อ.หัวหิน จ.ประจวบคีรีขันธ์",
+                                query: "ร้านอาหารชาวเล หัวหิน ประจวบคีรีขันธ์",
+                                image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: กุ้งลายเสือเผา หอยตลับผัดน้ำพริกเผา และต้มยำรวมมิตรทะเล"
+                            },
+                            {
+                                id: "kan-d8-6",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 480",
+                                name: "ที่พักหัวหิน",
+                                location: "อ.หัวหิน จ.ประจวบคีรีขันธ์",
+                                query: "โรงแรมในตัวเมืองหัวหิน ประจวบคีรีขันธ์",
+                                image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนริมทะเลหัวหิน"
+                            }
+                        ]
                     },
                     {
-                        id: "d3-3",
-                        cat: "view",
-                        timeKm: "14:15 น. | กม. 385",
-                        name: "โค้งหมายเลข 3 สันติสุข",
-                        location: "ทล. 1081 อ.สันติสุข จ.น่าน",
-                        query: "โค้งหมายเลข 3 น่าน",
-                        image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80",
-                        desc: "จุดถ่ายรูปโค้งเลข 3 ยอดนิยมของนักบิดทัวร์ริ่ง ระวังรถที่จอดแวะถ่ายรูปริมทางและใช้แตรให้สัญญาณในโค้งอับสายตา"
+                        day: 9,
+                        date: "12 ธ.ค.",
+                        shortRoute: "หัวหิน-ชุมพร",
+                        fullDate: "วันที่ 12 ธันวาคม",
+                        phase: "ช่วงเดินทางขาล่องกลับ",
+                        title: "หัวหิน – ชุมพร",
+                        distance: "~290 กม.",
+                        duration: "~4 ชม.",
+                        highways: "ทล. 4 (เพชรเกษม) ล่องใต้",
+                        highlightTip: "ระยะทางสบายๆ 290 กม. แวะชมวิวทะเลมุมสูงที่เขามัทรี ปากน้ำชุมพร และทานอาหารทะเลสดๆ ก่อนกลับกระบี่ในวันสุดท้าย",
+                        originQuery: "อำเภอหัวหิน ประจวบคีรีขันธ์",
+                        destQuery: "อำเภอเมืองชุมพร ชุมพร",
+                        waypoints: ["อำเภอกุยบุรี ประจวบคีรีขันธ์", "อำเภอบางสะพาน ประจวบคีรีขันธ์", "จุดชมวิวเขามัทรี ชุมพร"],
+                        places: [
+                            {
+                                id: "kan-d9-1",
+                                cat: "fuel",
+                                timeKm: "09:15 น. | กม. 65",
+                                name: "ปตท.กุยบุรี",
+                                location: "อ.กุยบุรี จ.ประจวบคีรีขันธ์",
+                                query: "PTT Station ปตท.กุยบุรี ประจวบคีรีขันธ์",
+                                desc: "แวะพักยืดเส้นและจิบกาแฟริมถนนเพชรเกษม"
+                            },
+                            {
+                                id: "kan-d9-2",
+                                cat: "fuel",
+                                timeKm: "11:00 น. | กม. 175",
+                                name: "ปตท.บางสะพาน",
+                                location: "อ.บางสะพาน จ.ประจวบคีรีขันธ์",
+                                query: "PTT Station ปตท.บางสะพาน ประจวบคีรีขันธ์",
+                                desc: "เติมน้ำมันเต็มถังและพักทานมื้อเที่ยงก่อนเข้าเขตจังหวัดชุมพร"
+                            },
+                            {
+                                id: "kan-d9-3",
+                                cat: "view",
+                                timeKm: "14:30 น. | กม. 285",
+                                name: "จุดชมวิวเขามัทรี ชุมพร",
+                                location: "ปากน้ำชุมพร อ.เมือง จ.ชุมพร",
+                                query: "จุดชมวิวเขามัทรี ชุมพร",
+                                image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=800&q=80",
+                                desc: "ขึ้นชมวิวทะเลปากน้ำชุมพรและหมู่บ้านชาวประมงมุมสูง 360 องศา สวยงามมากช่วงแสงบ่าย"
+                            },
+                            {
+                                id: "kan-d9-4",
+                                cat: "food",
+                                timeKm: "18:00 น. | มื้อเย็น",
+                                name: "ร้านอาหารทะเลปากน้ำชุมพร",
+                                location: "ปากน้ำชุมพร อ.เมือง จ.ชุมพร",
+                                query: "ร้านอาหารลุย ปากน้ำชุมพร ชุมพร",
+                                image: "https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80",
+                                desc: "เมนูแนะนำ: ปลาทรายทอดขมิ้น หมึกไข่ต้มหวาน และแกงส้มปักษ์ใต้รสเข้มข้น"
+                            },
+                            {
+                                id: "kan-d9-5",
+                                cat: "stay",
+                                timeKm: "พักค้างคืน | กม. 290",
+                                name: "ที่พักตัวเมืองชุมพร",
+                                location: "อ.เมือง จ.ชุมพร",
+                                query: "โรงแรมในตัวเมืองชุมพร",
+                                image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80",
+                                desc: "พักผ่อนเต็มที่ เตรียมยิงยาวช่วงสุดท้ายกลับ อ.เหนือคลอง จ.กระบี่ ในวันพรุ่งนี้"
+                            }
+                        ]
                     },
                     {
-                        id: "d3-4",
-                        cat: "view",
-                        timeKm: "14:45 น. | กม. 405",
-                        name: "ถนนลอยฟ้าบ่อเกลือ",
-                        location: "ทล. 1081 สันติสุข - บ่อเกลือ จ.น่าน",
-                        query: "ถนนลอยฟ้า บ่อเกลือ น่าน",
-                        image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80",
-                        desc: "ขี่ลัดเลาะไปตามสันเขาที่ทอดยาวสลับซับซ้อน วิวทิวทัศน์สวยงามตลอดสองข้างทาง"
-                    },
-                    {
-                        id: "d3-5",
-                        cat: "view",
-                        timeKm: "15:30 น. | กม. 428",
-                        name: "บ่อเกลือสินเธาว์ภูเขา",
-                        location: "อ.บ่อเกลือ จ.น่าน",
-                        query: "บ่อเกลือสินเธาว์ภูเขา น่าน",
-                        image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80",
-                        desc: "ชมบ่อเกลือโบราณบนภูเขาแห่งเดียวในโลก สัมผัสวิถีการต้มเกลือสินเธาว์และอากาศเย็นสบายกลางหุบเขา"
-                    },
-                    {
-                        id: "d3-6",
-                        cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 430",
-                        name: "ที่พักริมลำธาร อ.บ่อเกลือ",
-                        location: "อ.บ่อเกลือ จ.น่าน",
-                        query: "บ่อเกลือวิว รีสอร์ท น่าน",
-                        image: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80",
-                        desc: "พักผ่อนริมลำธารน้ำมางท่ามกลางสายหมอก กลางคืนอุณหภูมิลดลงถึง 12–15 องศาเซลเซียส"
-                    }
-                ]
-            },
-            {
-                day: 4,
-                date: "7 ธ.ค.",
-                shortRoute: "บ่อเกลือ-ภูชี้ฟ้า",
-                fullDate: "วันที่ 7 ธันวาคม",
-                phase: "โค้งไฮไลต์ น่าน ➔ เชียงราย",
-                title: "บ่อเกลือ – ดอยภูคา – ภูชี้ฟ้า",
-                distance: "~235 กม.",
-                duration: "~5 ชม.",
-                highways: "ทล. 1256 (ดอยภูคา) ➔ ทล. 1148 ➔ ทล. 1093",
-                highlightTip: "ไฮไลต์เส้นทางโค้งระดับประเทศ! ขาลงดอยภูคาไป อ.ปัว ห้ามกำเบรกแช่ยาว ให้กดเบรกหน้า-หลังสลับเป็นจังหวะป้องกันเบรกเฟด และขึ้นภูชี้ฟ้าก่อน 16:30 น.",
-                originQuery: "อำเภอบ่อเกลือ น่าน",
-                destQuery: "อุทยานแห่งชาติภูชี้ฟ้า เชียงราย",
-                waypoints: ["จุดชมวิวดอยภูคา 1715", "อำเภอปัว น่าน", "อำเภอสองแคว น่าน", "อำเภอเทิง เชียงราย"],
-                places: [
-                    {
-                        id: "d4-1",
-                        cat: "view",
-                        timeKm: "08:30 น. | กม. 22",
-                        name: "ถนนลอยฟ้า 1256 จุดชมวิวดอยภูคา 1715",
-                        location: "อุทยานแห่งชาติดอยภูคา จ.น่าน",
-                        query: "จุดชมวิวดอยภูคา 1715 น่าน",
-                        image: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80",
-                        desc: "จุดสูงสุดของเส้นทาง ทล. 1256 ที่ความสูง 1,715 เมตรจากระดับน้ำทะเล พักเครื่องยนต์และชมทะเลหมอกยามเช้า"
-                    },
-                    {
-                        id: "d4-2",
-                        cat: "food",
-                        timeKm: "10:00 น. | กม. 48",
-                        name: "ร้านข้าวซอยไทลื้อ อ.ปัว",
-                        location: "อ.ปัว จ.น่าน",
-                        query: "กาแฟไทลื้อ ปัว น่าน",
-                        image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80",
-                        desc: "เมนูแนะนำ: ข้าวซอยไทลื้อ น้ำเงี้ยว และกาแฟดริปชมวิวทุ่งนาหลังลงจากดอยภูคา"
-                    },
-                    {
-                        id: "d4-3",
-                        cat: "fuel",
-                        timeKm: "10:45 น. | กม. 50",
-                        name: "ปตท.ปัว / ปตท.ท่าวังผา",
-                        location: "อ.ปัว - อ.ท่าวังผา จ.น่าน",
-                        query: "PTT Station ปตท.ปัว น่าน",
-                        desc: "จุดเติมน้ำมันสำคัญ! ต้องเติมให้เต็มถังก่อนเลี้ยวซ้ายเข้า ทล. 1148 เพราะช่วงข้ามเขาไปเชียงคำจะไม่มีปั๊มขนาดใหญ่"
-                    },
-                    {
-                        id: "d4-4",
-                        cat: "view",
-                        timeKm: "12:15 น. | กม. 115",
-                        name: "เส้นทางโค้งทางหลวงหมายเลข 1148",
-                        location: "ท่าวังผา - สองแคว - เชียงคำ จ.น่าน",
-                        query: "ทางหลวงแผ่นดินหมายเลข 1148 น่าน",
-                        image: "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80",
-                        desc: "เส้นทางขี่มอเตอร์ไซค์ยอดนิยมอันดับต้นๆ ของไทย โค้งกว้างรับความเร็วได้ดี วิวสันเขาสวยงามตลอดแนว"
-                    },
-                    {
-                        id: "d4-5",
-                        cat: "fuel",
-                        timeKm: "14:30 น. | กม. 185",
-                        name: "ปตท.เทิง",
-                        location: "อ.เทิง จ.เชียงราย",
-                        query: "PTT Station ปตท.เทิง เชียงราย",
-                        desc: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนขึ้นภูชี้ฟ้า (ทางขึ้นช่วง 20 กม. สุดท้ายบน ทล. 1093 ชันและโค้งพับผ้าหลายจุด)"
-                    },
-                    {
-                        id: "d4-6",
-                        cat: "stay",
-                        timeKm: "16:00 น. | กม. 235",
-                        name: "โฮมสเตย์ภูชี้ฟ้า",
-                        location: "อ.เทิง จ.เชียงราย",
-                        query: "ที่พักภูชี้ฟ้า เชียงราย",
-                        image: "https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=800&q=80",
-                        desc: "ควรขึ้นถึงที่พักก่อน 16:30 น. เพื่อหลีกเลี่ยงหมอกลงจัดและความมืด จอดรถ Forza 350 หันหน้ารถขึ้นเนินเสมอ"
-                    }
-                ]
-            },
-            {
-                day: 5,
-                date: "8 ธ.ค.",
-                shortRoute: "ภูชี้ฟ้า-ดอยแม่สลอง",
-                fullDate: "วันที่ 8 ธันวาคม",
-                phase: "เที่ยวเชียงราย & ดอยแม่สลอง",
-                title: "ภูชี้ฟ้า – เชียงราย – ดอยแม่สลอง",
-                distance: "~160 กม.",
-                duration: "~3.5 ชม.",
-                highways: "ทล. 1093 ➔ ทล. 1020 ➔ ทล. 1130",
-                highlightTip: "ตื่นเช้ามืดชมทะเลหมอกยอดภูชี้ฟ้า จากนั้นลงเข้าตัวเมืองเชียงราย เติมน้ำมันเต็มถังในเมืองก่อนไต่ขึ้นดอยแม่สลองช่วงบ่าย",
-                originQuery: "อุทยานแห่งชาติภูชี้ฟ้า เชียงราย",
-                destQuery: "ดอยแม่สลอง เชียงราย",
-                waypoints: ["วัดร่องขุ่น เชียงราย", "อำเภอเมืองเชียงราย เชียงราย", "อำเภอแม่จัน เชียงราย"],
-                places: [
-                    {
-                        id: "d5-1",
-                        cat: "view",
-                        timeKm: "05:30 น. | กม. 2",
-                        name: "ยอดภูชี้ฟ้าชมทะเลหมอก",
-                        location: "อ.เทิง จ.เชียงราย",
-                        query: "ภูชี้ฟ้า เชียงราย",
-                        image: "https://images.unsplash.com/photo-1483728642387-6c3bdd6c93e5?auto=format&fit=crop&w=800&q=80",
-                        desc: "เดินเท้าขึ้นยอดภูชี้ฟ้าชมแสงแรกและทะเลหมอกสุดอลังการ เตรียมไฟฉายและเสื้อกันหนาวจัดเต็ม (อุณหภูมิประมาณ 10–13°C)"
-                    },
-                    {
-                        id: "d5-2",
-                        cat: "view",
-                        timeKm: "10:30 น. | กม. 95",
-                        name: "วัดร่องขุ่น เชียงราย",
-                        location: "อ.เมือง จ.เชียงราย",
-                        query: "วัดร่องขุ่น เชียงราย",
-                        image: "https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80",
-                        desc: "ลงจากภูชี้ฟ้าเข้าสู่ตัวเมืองเชียงราย แวะชมความวิจิตรตระการตาของพุทธศิลป์สีขาวระดับโลก"
-                    },
-                    {
-                        id: "d5-3",
-                        cat: "food",
-                        timeKm: "12:00 น. | กม. 108",
-                        name: "ร้านอาหารเหนือในเมืองเชียงราย",
-                        location: "อ.เมือง จ.เชียงราย",
-                        query: "ข้าวซอยพอใจ เชียงราย",
-                        image: "https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80",
-                        desc: "เมนูแนะนำ: ข้าวซอยไก่ ขนมจีนน้ำเงี้ยว ไส้อั่ว และอย่าลืมเติมน้ำมันให้เต็มถังในเมืองเชียงรายก่อนขึ้นดอยแม่สลอง"
-                    },
-                    {
-                        id: "d5-4",
-                        cat: "view",
-                        timeKm: "15:00 น. | กม. 158",
-                        name: "ดอยแม่สลอง หมู่บ้านสันติคีรี",
-                        location: "อ.แม่ฟ้าหลวง จ.เชียงราย",
-                        query: "ดอยแม่สลอง หมู่บ้านสันติคีรี เชียงราย",
-                        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80",
-                        desc: "ขึ้นสักการะพระบรมธาตุเจดีย์ศรีนครินทราสถิตมหาสันติคีรี ชมวิวไร่ชาขั้นบันไดและหมู่บ้านสันติคีรีแบบ 360 องศา"
-                    },
-                    {
-                        id: "d5-5",
-                        cat: "food",
-                        timeKm: "17:30 น. | มื้อเย็น",
-                        name: "ร้านขาหมูหมั่นโถวดอยแม่สลอง",
-                        location: "หมู่บ้านสันติคีรี ดอยแม่สลอง จ.เชียงราย",
-                        query: "ร้านอาหารอิ่มโภชนา ดอยแม่สลอง เชียงราย",
-                        image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
-                        desc: "เมนูแนะนำ: ขาหมูยูนนานหมั่นโถวร้อนๆ ยำยอดใบชาสด และจิบชาอู่หลงก้านอ่อนคลายหนาว"
-                    },
-                    {
-                        id: "d5-6",
-                        cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 160",
-                        name: "รีสอร์ทบนดอยแม่สลอง",
-                        location: "ดอยแม่สลอง จ.เชียงราย",
-                        query: "ที่พักดอยแม่สลอง เชียงราย",
-                        image: "https://images.unsplash.com/photo-1542718610-a1d656d1884c?auto=format&fit=crop&w=800&q=80",
-                        desc: "พักผ่อนท่ามกลางไร่ชาและอากาศหนาวเย็นบนดอยแม่สลอง"
-                    }
-                ]
-            },
-            {
-                day: 6,
-                date: "9 ธ.ค.",
-                shortRoute: "พักผ่อน & เช็กรถ",
-                fullDate: "วันที่ 9 ธันวาคม",
-                phase: "วันพักผ่อน & เซอร์วิสรถ",
-                title: "เก็บตกเชียงราย – พักผ่อนและเช็กรถ",
-                distance: "~100 กม.",
-                duration: "~2.5 ชม.",
-                highways: "ทล. 1130 ➔ ทล. 1 (พหลโยธิน)",
-                highlightTip: "วันขี่สบายๆ ระยะทางสั้นเพื่อพักฟื้นร่างกาย และนำ Forza 350 เข้าศูนย์บริการฮอนด้าในตัวเมืองเชียงรายเพื่อเปลี่ยนถ่ายน้ำมันเครื่องและเช็กผ้าเบรกก่อนขาล่องกลับ",
-                originQuery: "ดอยแม่สลอง เชียงราย",
-                destQuery: "อำเภอเมืองเชียงราย เชียงราย",
-                waypoints: ["ไร่ชาฉุยฟง เชียงราย", "วัดร่องเสือเต้น เชียงราย", "พิพิธภัณฑ์บ้านดำ เชียงราย"],
-                places: [
-                    {
-                        id: "d6-1",
-                        cat: "view",
-                        timeKm: "09:30 น. | กม. 30",
-                        name: "ไร่ชาฉุยฟง แม่จัน",
-                        location: "อ.แม่จัน จ.เชียงราย",
-                        query: "ไร่ชาฉุยฟง เชียงราย",
-                        image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80",
-                        desc: "ลงจากดอยแม่สลองแวะถ่ายรูปกับไร่ชาโค้งขั้นบันได จิบชาเขียวและทานเค้กชาเขียวสูตรขึ้นชื่อ"
-                    },
-                    {
-                        id: "d6-2",
-                        cat: "view",
-                        timeKm: "11:15 น. | กม. 58",
-                        name: "พิพิธภัณฑ์บ้านดำ",
-                        location: "อ.เมือง จ.เชียงราย",
-                        query: "พิพิธภัณฑ์บ้านดำ เชียงราย",
-                        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-                        desc: "ชมกลุ่มเรือนศิลปะล้านนาสีดำและผลงานศิลปะของ อ.ถวัลย์ ดัชนี ท่ามกลางบรรยากาศร่มรื่น"
-                    },
-                    {
-                        id: "d6-3",
-                        cat: "view",
-                        timeKm: "13:30 น. | กม. 70",
-                        name: "วัดร่องเสือเต้น",
-                        location: "อ.เมือง จ.เชียงราย",
-                        query: "วัดร่องเสือเต้น เชียงราย",
-                        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80",
-                        desc: "ชมวิหารสีน้ำเงินตัดทองสุดวิจิตร และชิมไอศกรีมอัญชันกะทิสดหน้าวัด"
-                    },
-                    {
-                        id: "d6-4",
-                        cat: "fuel",
-                        timeKm: "15:00 น. | กม. 75",
-                        name: "ศูนย์บริการฮอนด้า เชียงราย (เช็กระยะ Forza 350)",
-                        location: "อ.เมือง จ.เชียงราย",
-                        query: "Honda BigWing เชียงราย",
-                        desc: "เปลี่ยนถ่ายน้ำมันเครื่อง ตรวจเช็กความหนาผ้าเบรกหน้า-หลัง และเช็กลมยาง หลังจากขี่ขึ้น-ลงเขามาแล้วกว่า 2,000 กม."
-                    },
-                    {
-                        id: "d6-5",
-                        cat: "food",
-                        timeKm: "18:30 น. | กม. 82",
-                        name: "เชียงรายไนท์บาร์ซาร์ / ถนนคนเดิน",
-                        location: "อ.เมือง จ.เชียงราย",
-                        query: "เชียงรายไนท์บาร์ซาร์ เชียงราย",
-                        image: "https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=800&q=80",
-                        desc: "เดินช้อปปิ้งของฝากพื้นเมือง ชมการแสดงแสงสีเสียงหอนาฬิกา และทานอาหารพื้นเมือง/ขันโตก"
-                    },
-                    {
-                        id: "d6-6",
-                        cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 100",
-                        name: "โรงแรมในตัวเมืองเชียงราย",
-                        location: "อ.เมือง จ.เชียงราย",
-                        query: "โรงแรมในตัวเมืองเชียงราย",
-                        image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80",
-                        desc: "พักผ่อนเต็มอิ่ม เตรียมพร้อมออกเดินทางขาล่องกลับในวันพรุ่งนี้เช้า"
-                    }
-                ]
-            },
-            {
-                day: 7,
-                date: "10 ธ.ค.",
-                shortRoute: "เชียงราย-นครสวรรค์",
-                fullDate: "วันที่ 10 ธันวาคม",
-                phase: "ช่วงเดินทางขาล่องกลับ",
-                title: "เชียงราย – นครสวรรค์",
-                distance: "~550 กม.",
-                duration: "~7.5 ชม.",
-                highways: "ทล. 1 (พหลโยธิน) ตลอดสาย",
-                highlightTip: "เริ่มต้นขาล่องกลับใช้ทางหลวงหมายเลข 1 พหลโยธิน 4 เลนตลอดสาย ทำเวลาได้ต่อเนื่อง แวะพักทุกๆ 150–180 กม.",
-                originQuery: "อำเภอเมืองเชียงราย เชียงราย",
-                destQuery: "อำเภอเมืองนครสวรรค์ นครสวรรค์",
-                waypoints: ["กว๊านพะเยา พะเยา", "อำเภอเมืองลำปาง", "อำเภอเมืองตาก", "อำเภอเมืองกำแพงเพชร"],
-                places: [
-                    {
-                        id: "d7-1",
-                        cat: "view",
-                        timeKm: "08:00 น. | กม. 95",
-                        name: "จุดชมวิวกว๊านพะเยา",
-                        location: "อ.เมือง จ.พะเยา",
-                        query: "กว๊านพะเยา พะเยา",
-                        image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80",
-                        desc: "แวะพักยืดเส้นจุดแรกริมทะเลสาบน้ำจืดที่ใหญ่ที่สุดในภาคเหนือ จิบกาแฟรับลมเย็นยามเช้า"
-                    },
-                    {
-                        id: "d7-2",
-                        cat: "fuel",
-                        timeKm: "10:15 น. | กม. 210",
-                        name: "ปตท.ลำปาง",
-                        location: "อ.เมือง จ.ลำปาง",
-                        query: "PTT Station ปตท.ลำปาง",
-                        desc: "เติมน้ำมันเต็มถังและพักดื่มน้ำ ก่อนยิงยาวลงใต้ผ่านอำเภอเถินเข้าสู่จังหวัดตาก"
-                    },
-                    {
-                        id: "d7-3",
-                        cat: "fuel",
-                        timeKm: "12:45 น. | กม. 390",
-                        name: "ปตท.ตาก",
-                        location: "อ.เมือง จ.ตาก",
-                        query: "PTT Station ปตท.ตาก",
-                        desc: "แวะพักทานมื้อเที่ยงและเติมน้ำมัน ถนนช่วงตาก–กำแพงเพชรเป็นทางตรงยาว 4 เลน ขี่สบาย"
-                    },
-                    {
-                        id: "d7-4",
-                        cat: "fuel",
-                        timeKm: "14:15 น. | กม. 455",
-                        name: "ปตท.กำแพงเพชร",
-                        location: "อ.เมือง จ.กำแพงเพชร",
-                        query: "PTT Station ปตท.กำแพงเพชร",
-                        desc: "เติมน้ำมันเต็มถังครั้งสุดท้ายก่อนเข้าสู่ตัวเมืองนครสวรรค์"
-                    },
-                    {
-                        id: "d7-5",
-                        cat: "food",
-                        timeKm: "17:30 น. | กม. 548",
-                        name: "ร้านอาหารริมแม่น้ำเจ้าพระยา นครสวรรค์",
-                        location: "อ.เมือง จ.นครสวรรค์",
-                        query: "ร้านอาหารริมแม่น้ำเจ้าพระยา นครสวรรค์",
-                        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80",
-                        desc: "เมนูแนะนำ: ทอดมันปลากราย ต้มยำปลาคัง และฉู่ฉี่ปลาเนื้ออ่อนสดๆ ริมแม่น้ำเจ้าพระยา"
-                    },
-                    {
-                        id: "d7-6",
-                        cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 550",
-                        name: "ที่พักตัวเมืองนครสวรรค์",
-                        location: "อ.เมือง จ.นครสวรรค์",
-                        query: "โรงแรมในตัวเมืองนครสวรรค์",
-                        image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80",
-                        desc: "พักผ่อนค้างคืนริมแม่น้ำเจ้าพระยา เตรียมมุ่งหน้าลงสู่ชายทะเลชะอำในวันพรุ่งนี้"
-                    }
-                ]
-            },
-            {
-                day: 8,
-                date: "11 ธ.ค.",
-                shortRoute: "นครสวรรค์-ชะอำ",
-                fullDate: "วันที่ 11 ธันวาคม",
-                phase: "ล่องใต้สู่ชายทะเล",
-                title: "นครสวรรค์ – ชะอำ",
-                distance: "~410 กม.",
-                duration: "~5.5 ชม.",
-                highways: "ทล. 32 ➔ ทล. 340 ➔ ทล. 321 ➔ ทล. 4",
-                highlightTip: "กลับมาใช้เส้นทางเลี่ยงเมืองสุพรรณบุรี–นครปฐม–ราชบุรี เพื่อหลีกเลี่ยงการจราจรติดขัดในกรุงเทพฯ และเข้าสู่บรรยากาศชายทะเลชะอำช่วงบ่าย",
-                originQuery: "อำเภอเมืองนครสวรรค์ นครสวรรค์",
-                destQuery: "อำเภอชะอำ เพชรบุรี",
-                waypoints: ["อำเภอเมืองสุพรรณบุรี", "อำเภอเมืองนครปฐม", "อำเภอเมืองราชบุรี"],
-                places: [
-                    {
-                        id: "d8-1",
-                        cat: "fuel",
-                        timeKm: "09:15 น. | กม. 155",
-                        name: "ปตท.สุพรรณบุรี (ขาล่อง)",
-                        location: "อ.เมือง จ.สุพรรณบุรี",
-                        query: "PTT Station ปตท.สุพรรณบุรี",
-                        desc: "แวะพักยืดเส้นและเติมน้ำมันบนทางหลวง 340 ฝั่งขาล่องใต้"
-                    },
-                    {
-                        id: "d8-2",
-                        cat: "fuel",
-                        timeKm: "11:00 น. | กม. 245",
-                        name: "ปตท.นครปฐม (เลี่ยงเมือง)",
-                        location: "อ.เมือง จ.นครปฐม",
-                        query: "PTT Station ปตท.นครปฐม",
-                        desc: "แวะพักมื้อเที่ยงและเติมน้ำมัน ก่อนตัดเข้าถนนเพชรเกษม (ทล. 4) ผ่านราชบุรี–เพชรบุรี"
-                    },
-                    {
-                        id: "d8-3",
-                        cat: "view",
-                        timeKm: "14:30 น. | กม. 408",
-                        name: "ชายหาดชะอำ",
-                        location: "อ.ชะอำ จ.เพชรบุรี",
-                        query: "หาดชะอำ เพชรบุรี",
-                        image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80",
-                        desc: "ปรับโหมดจากอากาศหนาวภาคเหนือกลับมาสู่ลมทะเลอบอุ่น เดินเล่นพักผ่อนริมชายหาดชะอำ"
-                    },
-                    {
-                        id: "d8-4",
-                        cat: "food",
-                        timeKm: "18:00 น. | มื้อเย็น",
-                        name: "ร้านอาหารทะเลสะพานปลาชะอำ",
-                        location: "สะพานปูชัก อ.ชะอำ จ.เพชรบุรี",
-                        query: "สะพานปูชัก ชะอำ เพชรบุรี",
-                        image: "https://images.unsplash.com/photo-1534080564583-6be75777b70a?auto=format&fit=crop&w=800&q=80",
-                        desc: "เมนูแนะนำ: ปูม้านึ่งสดๆ กุ้งเผา หอยเชลล์อบเนยกระเทียม อาหารทะเลสดราคาชาวบ้าน"
-                    },
-                    {
-                        id: "d8-5",
-                        cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 410",
-                        name: "ที่พักริมหาดชะอำ",
-                        location: "อ.ชะอำ จ.เพชรบุรี",
-                        query: "ที่พักริมหาดชะอำ เพชรบุรี",
-                        image: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80",
-                        desc: "พักผ่อนฟังเสียงคลื่นริมทะเลชะอำ"
-                    }
-                ]
-            },
-            {
-                day: 9,
-                date: "12 ธ.ค.",
-                shortRoute: "ชะอำ-ชุมพร",
-                fullDate: "วันที่ 12 ธันวาคม",
-                phase: "ช่วงเดินทางขาล่องกลับ",
-                title: "ชะอำ – ชุมพร",
-                distance: "~310 กม.",
-                duration: "~4.5 ชม.",
-                highways: "ทล. 4 (เพชรเกษม) ล่องใต้",
-                highlightTip: "ระยะทางสบายๆ เพียง 310 กม. ออกสายหน่อยได้ แวะชมวิวทะเลอ่าวมะนาวและพักผ่อนเต็มที่ริมหาดทุ่งวัวแล่น จ.ชุมพร",
-                originQuery: "อำเภอชะอำ เพชรบุรี",
-                destQuery: "หาดทุ่งวัวแล่น ชุมพร",
-                waypoints: ["อ่าวมะนาว ประจวบคีรีขันธ์", "อำเภอบางสะพาน ประจวบคีรีขันธ์"],
-                places: [
-                    {
-                        id: "d9-1",
-                        cat: "view",
-                        timeKm: "09:45 น. | กม. 120",
-                        name: "จุดชมวิวอ่าวมะนาว ประจวบฯ",
-                        location: "กองบิน 5 อ.เมือง จ.ประจวบคีรีขันธ์",
-                        query: "อ่าวมะนาว ประจวบคีรีขันธ์",
-                        image: "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=800&q=80",
-                        desc: "แวะพักจิบกาแฟ ชมวิวโค้งอ่าวมะนาวและเขาล้อมหมวก ก่อนเดินทางต่อลงสู่ภาคใต้"
-                    },
-                    {
-                        id: "d9-2",
-                        cat: "fuel",
-                        timeKm: "11:15 น. | กม. 195",
-                        name: "ปตท.บางสะพาน",
-                        location: "อ.บางสะพาน จ.ประจวบคีรีขันธ์",
-                        query: "PTT Station ปตท.บางสะพาน ประจวบคีรีขันธ์",
-                        desc: "เติมน้ำมันเต็มถังและพักทานมื้อเที่ยงริมทางหลวงหมายเลข 4 ก่อนเข้าเขตจังหวัดชุมพร"
-                    },
-                    {
-                        id: "d9-3",
-                        cat: "view",
-                        timeKm: "14:00 น. | กม. 308",
-                        name: "หาดทุ่งวัวแล่น ชุมพร",
-                        location: "อ.ปะทิว จ.ชุมพร",
-                        query: "หาดทุ่งวัวแล่น ชุมพร",
-                        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80",
-                        desc: "ชายหาดทรายขาวละเอียดที่สวยที่สุดแห่งหนึ่งของชุมพร บรรยากาศเงียบสงบเหมาะกับการพักผ่อนก่อนกลับบ้าน"
-                    },
-                    {
-                        id: "d9-4",
-                        cat: "food",
-                        timeKm: "18:00 น. | มื้อเย็น",
-                        name: "ร้านอาหารทะเลหาดทุ่งวัวแล่น",
-                        location: "อ.ปะทิว จ.ชุมพร",
-                        query: "ร้านอาหารริมหาดทุ่งวัวแล่น ชุมพร",
-                        image: "https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=800&q=80",
-                        desc: "เมนูแนะนำ: แกงส้มปลากะพงยอดมะพร้าว ใบเหลียงผัดไข่ และอาหารทะเลสดริมชายหาด"
-                    },
-                    {
-                        id: "d9-5",
-                        cat: "stay",
-                        timeKm: "พักค้างคืน | กม. 310",
-                        name: "ที่พักหาดทุ่งวัวแล่น",
-                        location: "อ.ปะทิว จ.ชุมพร",
-                        query: "ที่พักหาดทุ่งวัวแล่น ชุมพร",
-                        image: "https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=80",
-                        desc: "พักผ่อนเก็บแรงให้เต็มที่ พรุ่งนี้ยิงยาวช่วงสุดท้ายกลับกระบี่"
-                    }
-                ]
-            },
-            {
-                day: 10,
-                date: "13 ธ.ค.",
-                shortRoute: "ชุมพร-เหนือคลอง",
-                fullDate: "วันที่ 13 ธันวาคม",
-                phase: "วันสุดท้าย • กลับสู่จุดหมาย",
-                title: "ชุมพร – เหนือคลอง กระบี่",
-                distance: "~290 กม.",
-                duration: "~4 ชม.",
-                highways: "ทล. 41 ➔ ทล. 401 ➔ ทล. 4",
-                highlightTip: "วันสุดท้ายของการเดินทาง ระยะทาง 290 กม. ใช้เส้นทางท่าชนะ–พุนพิน–พนม–ทับปุด กลับถึง อ.เหนือคลอง จ.กระบี่ ช่วงบ่ายโดยสวัสดิภาพ",
-                originQuery: "หาดทุ่งวัวแล่น ชุมพร",
-                destQuery: "อำเภอเหนือคลอง กระบี่",
-                waypoints: ["อำเภอท่าชนะ สุราษฎร์ธานี", "อำเภอพุนพิน สุราษฎร์ธานี", "อำเภอทับปุด พังงา"],
-                places: [
-                    {
-                        id: "d10-1",
-                        cat: "fuel",
-                        timeKm: "09:30 น. | กม. 105",
-                        name: "ปตท.ท่าชนะ สุราษฎร์ธานี",
-                        location: "อ.ท่าชนะ จ.สุราษฎร์ธานี",
-                        query: "PTT Station ปตท.ท่าชนะ สุราษฎร์ธานี",
-                        desc: "แวะพักยืดเส้น เติมน้ำมัน และดื่มกาแฟริมทางหลวงหมายเลข 41 ก่อนเข้าเขตพุนพิน"
-                    },
-                    {
-                        id: "d10-2",
-                        cat: "fuel",
-                        timeKm: "10:45 น. | กม. 170",
-                        name: "ปตท.พุนพิน (ขาล่อง)",
-                        location: "อ.พุนพิน จ.สุราษฎร์ธานี",
-                        query: "PTT Station ปตท.พุนพิน สุราษฎร์ธานี",
-                        desc: "จุดพักแยกเข้าทางหลวงหมายเลข 401 มุ่งหน้าอำเภอพนม ระวังช่วงโค้งเขาสก–พนมหากมีฝนตก"
-                    },
-                    {
-                        id: "d10-3",
-                        cat: "view",
-                        timeKm: "13:00 น. | กม. 290",
-                        name: "จุดหมายปลายทาง อ.เหนือคลอง จ.กระบี่",
-                        location: "อ.เหนือคลอง จ.กระบี่",
-                        query: "อำเภอเหนือคลอง กระบี่",
-                        image: "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=800&q=80",
-                        desc: "จบทริปโดยสวัสดิภาพ! รวมระยะทางไป–กลับประมาณ 3,500 กม. อย่าลืมล้างรถทำความสะอาดคราบฝุ่นดอยและตรวจเช็กสภาพ Forza 350 หลังจบทริป"
+                        day: 10,
+                        date: "13 ธ.ค.",
+                        shortRoute: "ชุมพร-เหนือคลอง",
+                        fullDate: "วันที่ 13 ธันวาคม",
+                        phase: "วันสุดท้าย • กลับสู่จุดหมาย",
+                        title: "ชุมพร – เหนือคลอง กระบี่",
+                        distance: "~290 กม.",
+                        duration: "~4 ชม.",
+                        highways: "ทล. 41 ➔ ทล. 401 ➔ ทล. 4",
+                        highlightTip: "วันสุดท้ายของการเดินทาง ระยะทาง 290 กม. ใช้เส้นทางหลังสวน–พุนพิน–พนม–ทับปุด กลับถึง อ.เหนือคลอง จ.กระบี่ และฉลองจบทริปด้วยขนมจีนโกจ้อย",
+                        originQuery: "อำเภอเมืองชุมพร ชุมพร",
+                        destQuery: "อำเภอเหนือคลอง กระบี่",
+                        waypoints: ["อำเภอหลังสวน ชุมพร", "อำเภอพุนพิน สุราษฎร์ธานี"],
+                        places: [
+                            {
+                                id: "kan-d10-1",
+                                cat: "fuel",
+                                timeKm: "09:15 น. | กม. 75",
+                                name: "ปตท.หลังสวน",
+                                location: "อ.หลังสวน จ.ชุมพร",
+                                query: "PTT Station ปตท.หลังสวน ชุมพร",
+                                desc: "แวะพักยืดเส้น เติมน้ำมัน และดื่มกาแฟริมทางหลวงหมายเลข 41"
+                            },
+                            {
+                                id: "kan-d10-2",
+                                cat: "fuel",
+                                timeKm: "10:45 น. | กม. 170",
+                                name: "ปตท.พุนพิน สุราษฎร์ฯ",
+                                location: "อ.พุนพิน จ.สุราษฎร์ธานี",
+                                query: "PTT Station ปตท.พุนพิน สุราษฎร์ธานี",
+                                desc: "จุดพักเติมน้ำมันครั้งสุดท้ายก่อนตัดเข้าทางหลวงหมายเลข 401 ผ่านเขาสก–พนม–ทับปุด สู่กระบี่"
+                            },
+                            {
+                                id: "kan-d10-3",
+                                cat: "food",
+                                timeKm: "12:30 น. | กม. 290 (ฉลองจบทริป)",
+                                name: "ร้านขนมจีนโกจ้อย เหนือคลอง กระบี่",
+                                location: "อ.เหนือคลอง จ.กระบี่",
+                                query: "ขนมจีนโกจ้อย เหนือคลอง กระบี่",
+                                image: "https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80",
+                                desc: "จบทริปโดยสวัสดิภาพ! ฉลองปิดทริปวงรอบตะวันตก–เหนือด้วยขนมจีนน้ำยาปักษ์ใต้และไก่ทอดขึ้นชื่อประจำ อ.เหนือคลอง"
+                            }
+                        ]
                     }
                 ]
             }
-        ];
+        };
 
         // ==========================================
         // 2. PRE-RIDE CHECKLIST DATA
@@ -1004,15 +1794,19 @@
         // ==========================================
         // 3. STATE MANAGEMENT (LOCALSTORAGE)
         // ==========================================
+        let currentRoute = localStorage.getItem('forza_active_route') || 'nan';
+        if (!routesCatalog[currentRoute]) currentRoute = 'nan';
+        
         let currentDay = 1;
         let currentFilter = 'all';
-        let visitedPlaces = JSON.parse(localStorage.getItem('forza_visited_places')) || {};
+        let visitedPlaces = JSON.parse(localStorage.getItem('forza_visited_places_v2')) || {};
         let checkedItems = JSON.parse(localStorage.getItem('forza_checklist_items')) || {};
 
         // ==========================================
         // 4. INITIALIZATION & RENDER FUNCTIONS
         // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
+            updateRouteSwitcherUI();
             renderDayTabs();
             setupFilterListeners();
             renderDayContent(currentDay);
@@ -1020,14 +1814,51 @@
             lucide.createIcons();
         });
 
-        // Render Day Tabs (4 ธ.ค. - 13 ธ.ค.)
+        // Switch Route (Route A: 'nan' vs Route B: 'kan')
+        function selectRoute(routeKey) {
+            if (!routesCatalog[routeKey] || currentRoute === routeKey) return;
+            currentRoute = routeKey;
+            localStorage.setItem('forza_active_route', routeKey);
+            currentDay = 1;
+            
+            updateRouteSwitcherUI();
+            renderDayTabs();
+            renderDayContent(currentDay);
+            
+            const firstTab = document.getElementById('tab-day-1');
+            if (firstTab) {
+                firstTab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'start' });
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`สลับเป็น ${routesCatalog[routeKey].name}`);
+        }
+
+        function updateRouteSwitcherUI() {
+            const btnNan = document.getElementById('btn-route-nan');
+            const btnKan = document.getElementById('btn-route-kan');
+            const subtitle = document.getElementById('header-subtitle');
+
+            subtitle.textContent = routesCatalog[currentRoute].subtitle;
+
+            if (currentRoute === 'nan') {
+                btnNan.className = "py-2 px-2.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center space-x-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow";
+                btnKan.className = "py-2 px-2.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center space-x-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60";
+            } else {
+                btnKan.className = "py-2 px-2.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center space-x-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-white shadow";
+                btnNan.className = "py-2 px-2.5 rounded-lg text-[11px] sm:text-xs font-semibold transition-all duration-200 flex items-center justify-center space-x-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800/60";
+            }
+        }
+
+        // Render Day Tabs (4 ธ.ค. - 13 ธ.ค.) for Active Route
         function renderDayTabs() {
             const container = document.getElementById('day-tabs');
-            container.innerHTML = tripData.map(item => {
+            const daysList = routesCatalog[currentRoute].days;
+
+            container.innerHTML = daysList.map(item => {
                 const isActive = item.day === currentDay;
                 return `
                     <button onclick="selectDay(${item.day})" id="tab-day-${item.day}"
-                        class="flex-shrink-0 px-3 py-2 rounded-xl border transition-all duration-200 flex flex-col items-center min-w-[96px] ${
+                        class="flex-shrink-0 px-3 py-2 rounded-xl border transition-all duration-200 flex flex-col items-center min-w-[98px] ${
                             isActive 
                             ? 'bg-gradient-to-br from-orange-500 to-amber-500 text-white border-orange-400 shadow-lg shadow-orange-500/25' 
                             : 'bg-slate-900 text-slate-400 border-slate-800 hover:bg-slate-800 hover:text-slate-200'
@@ -1054,8 +1885,9 @@
 
         // Prev / Next Day
         function changeDay(delta) {
+            const daysList = routesCatalog[currentRoute].days;
             const next = currentDay + delta;
-            if (next >= 1 && next <= tripData.length) {
+            if (next >= 1 && next <= daysList.length) {
                 selectDay(next);
             }
         }
@@ -1073,14 +1905,16 @@
                     btn.classList.remove('bg-slate-800', 'text-slate-300', 'border', 'border-slate-700');
                     
                     currentFilter = btn.getAttribute('data-cat');
-                    renderPlacesList(tripData.find(d => d.day === currentDay));
+                    const daysList = routesCatalog[currentRoute].days;
+                    renderPlacesList(daysList.find(d => d.day === currentDay));
                 });
             });
         }
 
         // Render Day Summary & Places
         function renderDayContent(dayNum) {
-            const data = tripData.find(d => d.day === dayNum);
+            const daysList = routesCatalog[currentRoute].days;
+            const data = daysList.find(d => d.day === dayNum);
             if (!data) return;
 
             document.getElementById('summary-date-badge').textContent = `${data.fullDate} • Day ${data.day}`;
@@ -1099,7 +1933,7 @@
             document.getElementById('full-day-route-btn').href = dirUrl;
 
             document.getElementById('prev-day-btn').disabled = (dayNum === 1);
-            document.getElementById('next-day-btn').disabled = (dayNum === tripData.length);
+            document.getElementById('next-day-btn').disabled = (dayNum === daysList.length);
 
             renderPlacesList(data);
             lucide.createIcons();
@@ -1140,8 +1974,28 @@
             }
         }
 
+        // Reliable Inline SVG Data URI Fallback (works 100% offline without external URLs)
+        function createSvgFallback(title) {
+            const safeTitle = title.replace(/[<>&"']/g, '');
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                <defs>
+                    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#1e293b"/>
+                        <stop offset="100%" stop-color="#0f172a"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="450" fill="url(#bg)"/>
+                <circle cx="650" cy="110" r="65" fill="#f97316" fill-opacity="0.18"/>
+                <polygon points="0,450 240,210 470,450" fill="#334155" fill-opacity="0.55"/>
+                <polygon points="290,450 540,180 800,450" fill="#1e293b" fill-opacity="0.85"/>
+                <text x="400" y="230" font-family="sans-serif" font-size="24" font-weight="bold" fill="#fbbf24" text-anchor="middle">${safeTitle}</text>
+                <text x="400" y="268" font-family="sans-serif" font-size="16" fill="#94a3b8" text-anchor="middle">FORZA 350 TOURING GUIDE</text>
+            </svg>`;
+            return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+        }
+
         // Render Place Cards:
-        // - 'view', 'food', 'stay' -> Show 16:9 photo with fallback
+        // - 'view', 'food', 'stay' -> Show 16:9 photo with SVG fallback
         // - 'fuel' -> Compact card with NO photo
         function renderPlacesList(dayData) {
             const container = document.getElementById('places-container');
@@ -1173,7 +2027,7 @@
                 const isVisited = !!visitedPlaces[place.id];
                 const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.query)}`;
                 const showPhoto = (place.cat === 'view' || place.cat === 'food' || place.cat === 'stay') && place.image;
-                const fallbackImg = `https://placehold.co/800x450/161f33/f59e0b?text=${encodeURIComponent(place.name)}`;
+                const fallbackSvg = createSvgFallback(place.name);
 
                 return `
                     <article class="glass-card ${isVisited ? 'visited-card' : ''} rounded-2xl overflow-hidden transition-all duration-200 shadow-md">
@@ -1183,7 +2037,7 @@
                                 <img src="${place.image}" 
                                      alt="${place.name}" 
                                      loading="lazy"
-                                     onerror="this.onerror=null;this.src='${fallbackImg}';"
+                                     onerror="this.onerror=null;this.src='${fallbackSvg}';"
                                      class="w-full h-full object-cover transition duration-300">
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none"></div>
                                 
@@ -1275,8 +2129,9 @@
                 visitedPlaces[placeId] = true;
                 showToast("บันทึก: เช็กอินจุดหมายนี้แล้ว!");
             }
-            localStorage.setItem('forza_visited_places', JSON.stringify(visitedPlaces));
-            renderPlacesList(tripData.find(d => d.day === currentDay));
+            localStorage.setItem('forza_visited_places_v2', JSON.stringify(visitedPlaces));
+            const daysList = routesCatalog[currentRoute].days;
+            renderPlacesList(daysList.find(d => d.day === currentDay));
         }
 
         // ==========================================
